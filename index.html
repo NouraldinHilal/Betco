@@ -1158,7 +1158,7 @@ load().then(d=>{
         if(viewing){await showVer(curMeta(),true)}
         const reqs=got.rows.map(M.one);
         const d=diff(D.reqs,reqs);d.raw=true;
-        pend={rows:got.rows,reqs,d,file:f.name,warn:got.cols.includes('sd')?'':'الملف ده مفيهوش عمود تاريخ تقديم (Created at)، فمدة الريكوست عند الاستشاري مش هتتحسب.'};
+        pend={rows:got.rows,reqs,d,file:f.name,fobj:f,warn:got.cols.includes('sd')?'':'الملف ده مفيهوش عمود تاريخ تقديم (Created at)، فمدة الريكوست عند الاستشاري مش هتتحسب.'};
         $('upN').textContent='';showDiff(d,true);
       }catch(e){$('upN').textContent='⚠ '+(e.message||e)}
     };
@@ -1168,10 +1168,11 @@ load().then(d=>{
       const dz=Object.assign(slim(P.d),{at:asof});chg(dz);
       $('upN').textContent='اتحدث ✓ جاري الحفظ في الأرشيف…';
       const meta={ver:'u'+now.getTime(),asof,date:now.toISOString().slice(0,10),at:now.toISOString(),file:String(P.file),stats:PROC.stats(D,P.reqs),diff:dz};
-      try{await persist(P.rows,meta);$('upN').textContent='اتحدث واتحفظ في الأرشيف ✓ ('+P.reqs.length.toLocaleString('en')+' ريكوست)'}
+      try{await persist(P.rows,meta,P.fobj);$('upN').textContent='اتحدث واتحفظ في الأرشيف ✓ ('+P.reqs.length.toLocaleString('en')+' ريكوست)'}
       catch(e){$('upN').textContent='اتحدث عندك، بس الحفظ ما نجحش: '+(e.message||e)}
     };
-    async function persist(rows,meta){
+    async function persist(rows,meta,fobj){
+      if(window.GH&&GH.on&&fobj){await GH.putLog(fobj);remote.push(Object.assign({},meta,{n:0,count:rows.length,rowsMem:rows}));cur=meta.ver;viewing=null;banner();TREND();return}
       if(!db)throw new Error('الحفظ مش متاح هنا');
       const N=600,n=Math.ceil(rows.length/N);
       for(let i=0;i<n;i++)await db.doc(`logs/${meta.ver}/chunks/c${i}`).set({rows:JSON.stringify(rows.slice(i*N,(i+1)*N).map(toArr))});
@@ -1183,6 +1184,7 @@ load().then(d=>{
     function versions(){return [...D.hist.map(h=>Object.assign({count:h.stats.n},h)),...remote].sort((a,b)=>(a.date+(a.at||'')).localeCompare(b.date+(b.at||'')))}
     const curMeta=()=>versions().find(v=>v.ver===cur)||versions().slice(-1)[0];
     async function rowsOf(v){
+      if(v.rowsMem)return v.rowsMem.map(toArr);
       if(v.builtin){if(window.__HIST&&window.__HIST[v.ver])return window.__HIST[v.ver];const r=await fetch('hist-'+v.ver+'.json');if(!r.ok)throw new Error('ملف النسخة مش موجود');return r.json()}
       if(!db)throw new Error('الأرشيف مش متاح هنا');
       const out=[];
@@ -1277,7 +1279,7 @@ load().then(d=>{
   window.OWNER=false;
   async function ownerCheck(){
     let o=false;
-    try{if(window.claude&&claude.use){const u=await claude.use('user');o=!!(u&&await u.isOwner())}else o=false}catch(e){o=false}
+    try{if(window.claude&&claude.use){const u=await claude.use('user');o=!!(u&&await u.isOwner())}else o=!!(window.GH&&await GH.check())}catch(e){o=false}
     window.OWNER=o;document.documentElement.classList.toggle('owner',o);
     try{NOTES.refresh()}catch(e){}
   }

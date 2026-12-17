@@ -6,7 +6,7 @@ const host=location.hostname,seg=location.pathname.split('/').filter(Boolean);
 const OWNER_GH=/\.github\.io$/i.test(host)?host.split('.')[0]:'NouraldinHilal';
 const REPO=/\.github\.io$/i.test(host)&&seg.length?seg[0]:'Betco-';
 const API=`https://api.github.com/repos/${OWNER_GH}/${REPO}/contents/`;
-const docs=new Map(),cols={};
+const docs=new Map(),cols={},fmap={};
 const note=t=>{const e=document.getElementById('upN');if(e)e.textContent=t};
 const KEY=r=>/unspecified/i.test(r.no)?r.no+'|'+r.ds:r.no;
 const toArr=r=>[r.no,r.status,r.rv==null?null:r.rv,r.pk,r.fr==null?null:String(r.fr),r.ds==null?null:String(r.ds),r.sd||null,r.rd||null,r.dd||null];
@@ -67,7 +67,7 @@ async function build(){
     const dz=Object.assign(diff(prevK,o.k),{at:dmy(date)});prevK=o.k;
     docs.set(`logs/${ver}/chunks/c0`,{rows:JSON.stringify(o.rows)});
     const m={ver,asof:dmy(date),date,at,file:f.name,n:1,count:o.rows.length,stats:JSON.stringify(o.stats),diff:JSON.stringify(dz)};
-    metas.push(m);
+    metas.push(m);fmap[ver]=f.name;
   });
   cols.logs=metas.map(m=>({id:m.ver,data:()=>m}));
   let curVer=metas.length?metas[metas.length-1].ver:null;
@@ -86,10 +86,85 @@ async function notes(){
   }catch(e){}
   return out;
 }
+
+/* ---------- owner mode: writes go to the repo with the owner's own GitHub key (kept only in his browser) ---------- */
+const TK='betco-gh-key';
+const tok=()=>{try{return localStorage.getItem(TK)||''}catch(e){return ''}};
+const b64txt=s=>btoa(unescape(encodeURIComponent(s)));
+const b64buf=buf=>{const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
+async function gh(path,opt){opt=opt||{};const r=await fetch(API.replace(/contents\/$/,'')+path,Object.assign({},opt,{headers:Object.assign({Accept:'application/vnd.github+json',Authorization:'Bearer '+tok()},opt.headers||{})}));
+  if(r.status===401)throw new Error('المفتاح مش شغال أو انتهى، ادخل بمفتاح جديد');
+  if(r.status===403)throw new Error('المفتاح ملوش صلاحية كتابة على المستودع');
+  return r}
+async function shaOf(path){const r=await gh('contents/'+path.split('/').map(encodeURIComponent).join('/')+'?ref=main');if(r.status===404)return null;if(!r.ok)throw new Error('GitHub '+r.status);return (await r.json()).sha}
+async function put(path,b64,msg){
+  const sha=await shaOf(path);
+  const r=await gh('contents/'+path.split('/').map(encodeURIComponent).join('/'),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({message:msg,content:b64,branch:'main'},sha?{sha}:{}))});
+  if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}throw new Error('GitHub '+r.status+' '+m)}
+}
+let okP=null;
+const GH={
+  get on(){return !!tok()&&GH.ok},ok:false,
+  check(){if(!tok())return Promise.resolve(false);
+    return okP||(okP=(async()=>{try{const r=await gh('');if(!r.ok)return false;const j=await r.json();GH.ok=!!(j.permissions&&j.permissions.push);return GH.ok}catch(e){return false}})())},
+  async putLog(file){
+    const safe=String(file.name).replace(/[\\/:*?"<>|#%]/g,'-');
+    let name=safe;if(await shaOf('logs/'+name)){const d=new Date();name=safe.replace(/(\.[^.]+)?$/,m=>' '+d.toISOString().slice(0,16).replace(/[T:]/g,'-')+m)}
+    await put('logs/'+name,b64buf(await file.arrayBuffer()),'Log upload: '+name);
+    const cs=await shaOf('logs/current.txt');
+    if(cs){const r=await gh('contents/logs/current.txt',{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'Newest log is current again',sha:cs,branch:'main'})});if(!r.ok)throw new Error('GitHub '+r.status)}
+    return name;
+  },
+  async setCurrent(ver){
+    const D=window.__D;let name=null;
+    const b=D.hist.find(h=>h.ver===ver);if(b)name=b.date;else{const m=fmap[ver];if(m)name=m}
+    if(!name)throw new Error('النسخة دي مش لاقيها');
+    await put('logs/current.txt',b64txt(name+'\n'),'Current log: '+name);
+  },
+  async setNote(pid,t){
+    const D=window.__D;const p=D.plots.find(x=>x.id===pid);if(!p)throw new Error('بلوت مش معروف');
+    let txt='';try{const r=await gh('contents/notes.txt?ref=main',{headers:{Accept:'application/vnd.github.raw'}});if(r.ok)txt=await r.text()}catch(e){}
+    const lines=txt.split(/\r?\n/).filter(ln=>{const m=ln.match(/^\s*(\d{4})/);return !(m&&p.v.includes(+m[1]))});
+    while(lines.length&&!lines[lines.length-1].trim())lines.pop();
+    if(t)lines.push(p.v[0]+': '+t.replace(/\s*\n\s*/g,' '));
+    await put('notes.txt',b64txt(lines.join('\n')+'\n'),'Note for plot '+p.v[0]+'-'+p.v[3]);
+  },
+  login(){showLogin()},
+  logout(){try{localStorage.removeItem(TK)}catch(e){}location.hash='';location.reload()}
+};
+window.GH=GH;
+function showLogin(){
+  if(document.getElementById('ghL'))return;
+  const w=document.createElement('div');w.id='ghL';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
+  w.style.cssText='position:fixed;inset:0;z-index:80;background:rgba(3,8,18,.78);display:flex;align-items:center;justify-content:center;padding:16px';
+  w.innerHTML=`<div style="background:var(--bg,#0b1426);color:var(--ink,#e6edf7);border:1px solid var(--line,#22324d);border-radius:14px;max-width:520px;width:100%;padding:20px;font:inherit;direction:rtl">
+   <h2 style="margin:0 0 8px;font-size:22px">🔑 دخول المالك</h2>
+   <p style="margin:0 0 12px;color:var(--mut,#9fb0c8);font-size:14px">حط مفتاح GitHub بتاعك (بيبدأ بـ github_pat_). بيتحفظ في المتصفح ده بس، ومحدش غيرك يقدر يعدّل من غيره.</p>
+   <input id="ghK" type="password" autocomplete="off" placeholder="github_pat_…" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid var(--line,#22324d);background:var(--card,#13213a);color:inherit;font:inherit;direction:ltr">
+   <div style="display:flex;gap:8px;margin-top:12px;align-items:center"><button type="button" id="ghOK" class="chip">دخول</button><button type="button" id="ghNo" class="chip">إلغاء</button><span id="ghM" style="color:var(--mut,#9fb0c8);font-size:13px"></span></div></div>`;
+  document.body.appendChild(w);
+  const close=()=>{w.remove();if(location.hash==='#owner')history.replaceState(null,'',location.pathname)};
+  w.querySelector('#ghNo').onclick=close;
+  w.querySelector('#ghOK').onclick=async()=>{const k=w.querySelector('#ghK').value.trim();const m=w.querySelector('#ghM');if(!k)return;
+    m.textContent='بتأكد من المفتاح…';
+    try{localStorage.setItem(TK,k)}catch(e){}okP=null;
+    if(await GH.check()){m.textContent='تمام ✓';history.replaceState(null,'',location.pathname);setTimeout(()=>location.reload(),400)}
+    else{try{localStorage.removeItem(TK)}catch(e){}okP=null;m.textContent='المفتاح ده مش شغال أو ملوش صلاحية كتابة على Betco-'}};
+}
+const wantLogin=location.hash==='#owner';
+window.addEventListener('DOMContentLoaded',()=>{
+  if(wantLogin&&!tok())showLogin();
+  GH.check().then(ok=>{if(!ok)return;const h=document.querySelector('.htools');if(!h)return;
+    const b=document.createElement('button');b.type='button';b.className='chip';b.textContent='🔓 خروج المالك';b.onclick=()=>GH.logout();h.appendChild(b)});
+});
+
 let ready=null;
 window.LDB={
   doc(p){return {get:async()=>{if(p.startsWith('log'))await (ready||(ready=build()));const v=docs.get(p);return {exists:v!==undefined,data:()=>v}},
-    set:async()=>{throw new Error('التعديل من GitHub بس')}}},
+    set:async v=>{if(!GH.on)throw new Error('التعديل للمالك بس');
+      if(p==='log/meta')return GH.setCurrent(v.cur);
+      const m=p.match(/^notes\/p(\d+)$/);if(m)return GH.setNote(+m[1],v.t||'');
+      throw new Error('مش مدعوم')}}},
   collection(c){return {get:async()=>{
     if(c==='logs'){await (ready||(ready=build()));return {docs:cols.logs||[]}}
     if(c==='notes')return {docs:await notes()};
