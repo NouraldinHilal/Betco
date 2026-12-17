@@ -154,6 +154,9 @@ function showLogin(){
 const wantLogin=location.hash==='#owner';
 window.addEventListener('DOMContentLoaded',()=>{
   if(wantLogin&&!tok())showLogin();
+  /* inside the installed app there is no address bar: tap the title 5 times to open the owner sign-in */
+  let taps=0,tt=0;const h1=document.querySelector('h1');
+  if(h1)h1.addEventListener('click',()=>{const n=Date.now();taps=n-tt<700?taps+1:1;tt=n;if(taps>=5){taps=0;if(!tok())showLogin();}});
   GH.check().then(ok=>{if(!ok)return;const h=document.querySelector('.htools');if(!h)return;
     const b=document.createElement('button');b.type='button';b.className='chip';b.textContent='🔓 خروج المالك';b.onclick=()=>GH.logout();h.appendChild(b)});
 });
