@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#10191e">
+<meta name="theme-color" content="#15110d">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -147,9 +147,9 @@ td.l{direction:ltr;text-align:left}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* ---- professional dark theme ---- */
-:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#0d1626;--pan:#111d31;--card:#16243b;--ink:#e8eef6;--mut:#94a6bf;--line:#22334f;--red:#ff4d3d;--sl:#4c8bf5;--N:#34445e;--A:#22a447;--B:#8fd16a;--IR:#4c8bf5;--SB:#7cc4f0;--C:#f5a524;--D:#ef4444;--R:#b06ae6}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#15110d;--pan:#1c1712;--card:#261f18;--ink:#f3ece2;--mut:#bcab94;--line:#3b3026;--red:#d08a4a;--sl:#4c8bf5;--N:#6b5a48;--A:#22a447;--B:#8fd16a;--IR:#4c8bf5;--SB:#7cc4f0;--C:#f5a524;--D:#ef4444;--R:#b06ae6}
 body{background:var(--bg);font-size:15px}
-header{background:linear-gradient(180deg,#14223a,#0d1626);border:0;padding:18px max(2vw,16px) 14px;align-items:center}
+header{background:linear-gradient(180deg,#231b13,#15110d);border:0;padding:18px max(2vw,16px) 14px;align-items:center}
 h1{font-size:clamp(22px,2.4vw,30px)}
 h1 span{border-radius:6px;background:var(--red)}
 .sub0{color:var(--mut);font-size:14px;margin-top:6px}
@@ -164,12 +164,12 @@ select,input,#pickB,.ddb{background:var(--card)!important;border-color:var(--lin
 #dup{background:var(--pan);border-color:var(--line)}
 #dup>summary b{border-radius:6px}
 main{gap:0;height:calc(100vh - 150px);min-height:600px}
-#mapw{background:#0d1626;border-color:var(--line)}
+#mapw{background:#15110d;border-color:var(--line)}
 aside{background:var(--pan);border-color:var(--line)}
 aside h2{font-size:28px}
 .rq{border-color:var(--line)}
 .plot button{background:var(--card);border-color:var(--line);color:var(--ink)}
-.legend{background:#111d31e6;border-color:var(--line);color:var(--ink)}
+.legend{background:#1c1712e6;border-color:var(--line);color:var(--ink)}
 .zoom button{background:var(--card);border-color:var(--line);color:var(--ink)}
 section.band{background:var(--bg);border-color:var(--line)}
 .cl{border-color:var(--line)}.cl:hover{background:var(--card)}
@@ -184,12 +184,12 @@ th,td{border-color:var(--line)}
 .vt{position:absolute;top:10px;right:10px;display:flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px;z-index:3}
 .vt button{font:inherit;font-size:14px;border:0;background:none;color:var(--mut);padding:8px 14px;border-radius:8px;cursor:pointer;min-height:40px}
 .vt button[aria-pressed=true]{background:var(--red);color:#fff}
-.hint{position:absolute;top:62px;right:10px;font-size:12px;color:var(--mut);background:#111d31cc;padding:4px 8px;border-radius:6px;pointer-events:none}
+.hint{position:absolute;top:62px;right:10px;font-size:12px;color:var(--mut);background:#1c1712cc;padding:4px 8px;border-radius:6px;pointer-events:none}
 body.v3 #map,body.v2 #v3,body.v2 #lab3,body.v2 .hint{display:none}
-#load{background:#0d1626;color:var(--ink)}
+#load{background:#15110d;color:var(--ink)}
 #mapw #img{filter:invert(.9) hue-rotate(180deg);opacity:.45}
 @media(max-width:900px){main{height:auto}#mapw{height:66vh}}
-.tabs{display:flex;gap:4px;padding:0 max(2vw,16px);background:#0f1a2d;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;padding:0 max(2vw,16px);background:#19140f;border-bottom:1px solid var(--line)}
 .tabs button{font:inherit;font-size:16px;font-weight:700;background:none;border:0;border-bottom:3px solid transparent;color:var(--mut);padding:12px 18px;cursor:pointer;min-height:48px}
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
 .segs{display:flex;flex-wrap:wrap;gap:4px}
@@ -238,7 +238,7 @@ button.kpi:hover,button.kpi:focus-visible{border-color:var(--ink);transform:tran
 #kd .tb{overflow:auto;flex:1}
 #kd table{border-collapse:collapse;width:100%;font-size:13px}
 #kd th,#kd td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
-#kd thead th{position:sticky;top:0;background:#13213a;z-index:1;white-space:nowrap}
+#kd thead th{position:sticky;top:0;background:#231c15;z-index:1;white-space:nowrap}
 #kd tbody tr{cursor:pointer}#kd tbody tr:hover{background:var(--card)}
 #kd td.no{direction:ltr;text-align:left;white-space:nowrap;font-family:ui-monospace,monospace}
 #kd td.ds{direction:ltr;text-align:left;color:var(--mut);min-width:320px;max-width:420px}
@@ -294,7 +294,7 @@ button.kpi:hover,button.kpi:focus-visible{border-color:var(--ink);transform:tran
 #ud .tb{overflow:auto;flex:1}
 #ud table{border-collapse:collapse;width:100%;font-size:13px}
 #ud th,#ud td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
-#ud thead th{position:sticky;top:0;background:#13213a;z-index:1;white-space:nowrap}
+#ud thead th{position:sticky;top:0;background:#231c15;z-index:1;white-space:nowrap}
 #ud tbody tr{cursor:pointer}#ud tbody tr:hover{background:var(--card)}
 #ud td.no{direction:ltr;text-align:left;white-space:nowrap;font-family:ui-monospace,monospace}
 #ud td.ds{direction:ltr;text-align:left;color:var(--mut);max-width:420px}
@@ -313,7 +313,7 @@ button.kpi:hover,button.kpi:focus-visible{border-color:var(--ink);transform:tran
 #hs .tb{overflow:auto;flex:1}
 #hs table{border-collapse:collapse;width:100%;font-size:13px}
 #hs th,#hs td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
-#hs thead th{position:sticky;top:0;background:#13213a;z-index:1;white-space:nowrap}
+#hs thead th{position:sticky;top:0;background:#231c15;z-index:1;white-space:nowrap}
 #hs tbody tr{cursor:pointer}#hs tbody tr:hover{background:var(--card)}
 #hs td.no{direction:ltr;text-align:left;white-space:nowrap;font-family:ui-monospace,monospace}
 #hs td.ds{direction:ltr;text-align:left;color:var(--mut);min-width:320px;max-width:420px}
@@ -360,16 +360,27 @@ button.kpi:hover,button.kpi:focus-visible{border-color:var(--ink);transform:tran
 .kmx{overflow:auto;border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
 .kmx table{border-collapse:collapse;width:100%;font-size:13px}
 .kmx th,.kmx td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:center;white-space:nowrap}
-.kmx thead th{position:sticky;top:0;background:#13213a;z-index:1}
+.kmx thead th{position:sticky;top:0;background:#231c15;z-index:1}
 .kmx thead th.pc{cursor:pointer;color:var(--ink)}.kmx thead th.pc:hover,.kmx thead th.on{background:var(--card);box-shadow:inset 0 -3px 0 var(--A)}
 .kmx td.nm{direction:ltr;text-align:left;white-space:normal;min-width:220px}
 .kmx td.nm small{display:block;color:var(--mut);font-size:11px}
 .kmx tr.sh td{background:var(--pan);font-weight:700;text-align:start;font-size:15px}
 .kc{display:inline-block;min-width:44px;border-radius:6px;padding:3px 6px;font-weight:700;font-size:12px}
-.kc.f{background:var(--A);color:#fff}.kc.p{border:1px solid var(--A);color:var(--A)}.kc.n{color:#5b6b84}
+.kc.f{background:var(--A);color:#fff}.kc.p{border:1px solid var(--A);color:var(--A)}.kc.n{color:#8a7a66}
 .ktot{font-weight:700;color:var(--A)}
 .kpl{margin-top:22px}
 @media(max-width:900px){#kAll{position:static;max-height:none;border:0}}
+
+/* warm theme polish */
+header{background:radial-gradient(1200px 200px at 85% -40%,#3a2a1a 0,transparent 70%),linear-gradient(180deg,#231b13,#15110d)}
+h1 span{background:linear-gradient(135deg,#d08a4a,#9c5f2c);box-shadow:0 2px 10px #d08a4a55}
+.kpi{transition:transform .15s,box-shadow .15s,border-color .15s;box-shadow:0 1px 0 #ffffff08 inset}
+.kpi:hover{transform:translateY(-2px);border-color:#d08a4a88;box-shadow:0 6px 18px #0006}
+.chip{transition:border-color .15s,background .15s}.chip:hover{border-color:#d08a4a}
+.tabs button{transition:color .15s}.tabs button:hover{color:var(--ink)}
+.v .r,.v .an{stroke:#5a3d24;stroke-width:1.4}
+::selection{background:#d08a4a66}
+*{scrollbar-color:#4a3c2e transparent}
 </style>
 </head>
 <body class="v3">
@@ -485,9 +496,9 @@ button.kpi:hover,button.kpi:focus-visible{border-color:var(--ink);transform:tran
 <script src="three.min.js"></script>
 <script src="OrbitControls.js"></script>
 <script src="v3d.js"></script>
-<script src="proc.js?v=601b300d"></script>
-<script src="gdb.js?v=601b300d"></script>
-<script src="pwa.js?v=601b300d"></script>
+<script src="proc.js?v=2e5a9860"></script>
+<script src="gdb.js?v=2e5a9860"></script>
+<script src="pwa.js?v=2e5a9860"></script>
 <script>
 {
 const PK=['Structure','Architecture','Mechanical','Electrical','Survey'];
@@ -812,7 +823,7 @@ function build3d(){
 }
 // ---- النواقص
 const GAP=(()=>{
-  const GS={done:{t:'خلص',c:'var(--A)'},rev:{t:'قيد المراجعة',c:'var(--IR)'},res:{t:'يتقدم تاني (C/D/R)',c:'var(--C)'},gap:{t:'ورق فايت',c:'var(--D)'},ny:{t:'لسه مجاش دوره',c:'#5b6b84'}};
+  const GS={done:{t:'خلص',c:'var(--A)'},rev:{t:'قيد المراجعة',c:'var(--IR)'},res:{t:'يتقدم تاني (C/D/R)',c:'var(--C)'},gap:{t:'ورق فايت',c:'var(--D)'},ny:{t:'لسه مجاش دوره',c:'#8a7a66'}};
   const ORD=['gap','res','rev','ny','done'];
   const SH=['Structure','Architecture','Mechanical','Electrical'];
   let P=null,flt='all',cur=null,calc=null;
@@ -929,7 +940,7 @@ const DONE=(()=>{
     const tot=pct(cl);
     let h=`<div class="gh"><h2>كلاستر ${cl}</h2><span class="vs">${ps.length} بلوت · الفلل ${ps[0].v[0]}–${ps[ps.length-1].v[3]}</span></div>`;
     const fullAll=D.tpl.filter(t=>ps.every(p=>C[p.id].items[t.id].s==='done')).length;
-    h+=`<div class="gk" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div style="--c:var(--A)"><b>${fullAll}</b><span>بند اتقفل في كل البلوتات</span></div><div style="--c:#7fd18b"><b>${tot.d}</b><span>بند-بلوت اتقفل (من ${tot.n})</span></div><div style="--c:#5b6b84"><b>${Math.round(tot.d/tot.n*100)}%</b><span>نسبة الإقفال</span></div></div>`;
+    h+=`<div class="gk" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div style="--c:var(--A)"><b>${fullAll}</b><span>بند اتقفل في كل البلوتات</span></div><div style="--c:#7fd18b"><b>${tot.d}</b><span>بند-بلوت اتقفل (من ${tot.n})</span></div><div style="--c:#8a7a66"><b>${Math.round(tot.d/tot.n*100)}%</b><span>نسبة الإقفال</span></div></div>`;
     h+=`<p class="note">✓ = البند اتقفل (A/B) على الـ4 فلل في البلوت. 2/4 = اتقفل في جزء من الفلل بس. اضغط على أي بلوت فوق الجدول لتفاصيله وأرقام الريكوستات.</p>`;
     if(!out.length)h+='<p class="note">مفيش بنود بالفلتر ده.</p>';
     else{
@@ -1094,7 +1105,7 @@ load().then(d=>{
         o.tot=SHL.reduce((a,s)=>a+o.sh[s].t,0);o.p=o.tot?o.done/o.tot:0;out.push(o)}
       return out.sort((a,b)=>b.p-a.p);
     }
-    const cell=v=>`background:color-mix(in srgb,var(--A) ${Math.round(8+v*80)}%,#0f1a2d);color:${v>.55?'#06240f':'var(--ink)'}`;
+    const cell=v=>`background:color-mix(in srgb,var(--A) ${Math.round(8+v*80)}%,#19140f);color:${v>.55?'#06240f':'var(--ink)'}`;
     function render(){
       const S=stats();
       let h=`<div class="gh"><h2>مقارنة الكلاسترات</h2><span class="vs">نسبة البنود اللي اتقفلت (A/B على الـ4 فلل) في كل قسم. اضغط على أي كلاستر لتفاصيله.</span></div>`;
@@ -1136,7 +1147,7 @@ load().then(d=>{
     function showDiff(d,confirm){
       const n=d.n||[d.nw.length,d.ch.length,d.rm.length];
       $('udN').textContent=confirm?`ملف جديد: ${pend.rows.length.toLocaleString('en')} ريكوست`:(d.at?'اتحدث '+d.at:'');
-      $('udS').innerHTML=`<div class="dfx"><div style="--c:var(--A)"><b>${n[0]}</b><span>ريكوست جديد</span></div><div style="--c:var(--IR)"><b>${n[1]}</b><span>اتغيرت حالته أو الـRev</span></div><div style="--c:#5b6b84"><b>${n[2]}</b><span>مش موجود في الملف الجديد</span></div></div>`+(confirm&&pend.warn?`<p class="note" style="margin:0 18px;color:var(--C)">${esc(pend.warn)}</p>`:'');
+      $('udS').innerHTML=`<div class="dfx"><div style="--c:var(--A)"><b>${n[0]}</b><span>ريكوست جديد</span></div><div style="--c:var(--IR)"><b>${n[1]}</b><span>اتغيرت حالته أو الـRev</span></div><div style="--c:#8a7a66"><b>${n[2]}</b><span>مش موجود في الملف الجديد</span></div></div>`+(confirm&&pend.warn?`<p class="note" style="margin:0 18px;color:var(--C)">${esc(pend.warn)}</p>`:'');
       $('udOK').hidden=!confirm;$('udC').textContent=confirm?'إلغاء':'قفل';
       uf=n[1]?'ch':'new';drawDiff(d);$('ud').hidden=false;
     }
@@ -1427,13 +1438,13 @@ load().then(d=>{
     let lo=Math.max(0,Math.floor((Math.min(...vals)-0.05)*10)/10),hi=Math.min(1,Math.ceil((Math.max(...vals)+0.05)*10)/10);if(hi-lo<0.2){hi=Math.min(1,lo+0.2)}
     const ys=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
     const line=(get,colr,name)=>{const pts=V.map((x,i)=>[xs(i),get(x.s)]).filter(p=>p[1]!=null);
-      return `<polyline fill="none" stroke="${colr}" stroke-width="2" points="${pts.map(p=>p[0]+','+ys(p[1])).join(' ')}"/>`+pts.map((p,i)=>`<g><circle cx="${p[0]}" cy="${ys(p[1])}" r="9" fill="transparent"><title>${name} · Log ${esc(V[i].v.asof)}: ${Math.round(p[1]*1000)/10}%</title></circle><circle cx="${p[0]}" cy="${ys(p[1])}" r="4" fill="${colr}" stroke="#0f1a2d" stroke-width="2" pointer-events="none"/></g>`).join('')
+      return `<polyline fill="none" stroke="${colr}" stroke-width="2" points="${pts.map(p=>p[0]+','+ys(p[1])).join(' ')}"/>`+pts.map((p,i)=>`<g><circle cx="${p[0]}" cy="${ys(p[1])}" r="9" fill="transparent"><title>${name} · Log ${esc(V[i].v.asof)}: ${Math.round(p[1]*1000)/10}%</title></circle><circle cx="${p[0]}" cy="${ys(p[1])}" r="4" fill="${colr}" stroke="#19140f" stroke-width="2" pointer-events="none"/></g>`).join('')
         +(pts.length?`<text x="${pts[pts.length-1][0]+6}" y="${ys(pts[pts.length-1][1])-8}" fill="var(--ink)" font-size="12" text-anchor="end">${Math.round(pts[pts.length-1][1]*100)}%</text>`:'');};
-    let g='';for(let v=lo;v<=hi+1e-9;v+=0.1){g+=`<line x1="${L}" x2="${W-R}" y1="${ys(v)}" y2="${ys(v)}" stroke="#22324d" stroke-width="1"/><text x="${L-6}" y="${ys(v)+4}" fill="var(--mut)" font-size="11" text-anchor="end">${Math.round(v*100)}%</text>`}
+    let g='';for(let v=lo;v<=hi+1e-9;v+=0.1){g+=`<line x1="${L}" x2="${W-R}" y1="${ys(v)}" y2="${ys(v)}" stroke="#3b3026" stroke-width="1"/><text x="${L-6}" y="${ys(v)+4}" fill="var(--mut)" font-size="11" text-anchor="end">${Math.round(v*100)}%</text>`}
     g+=V.map((x,i)=>`<text x="${xs(i)}" y="${H-12}" fill="var(--mut)" font-size="11" text-anchor="middle">${esc(x.v.asof.slice(0,5))}</text>`).join('');
-    const svg=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;direction:ltr" role="img" aria-label="منحنى نسبة الإقفال">${g}${line(s=>s.all,'#e6edf7','المشروع كله')}${trendCl?line(s=>s.cl[trendCl]?s.cl[trendCl][0]:null,'var(--A)','كلاستر '+trendCl):''}</svg>`;
+    const svg=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;direction:ltr" role="img" aria-label="منحنى نسبة الإقفال">${g}${line(s=>s.all,'#f3ece2','المشروع كله')}${trendCl?line(s=>s.cl[trendCl]?s.cl[trendCl][0]:null,'var(--A)','كلاستر '+trendCl):''}</svg>`;
     el.innerHTML=`<div class="gsec"><h3>منحنى التقدم الأسبوعي</h3><small>${V.length} نسخة لوج · نسبة البنود اللي اتقفلت</small></div>
-      <div class="tleg"><span><i style="background:#e6edf7"></i>المشروع كله</span>${trendCl?`<span><i style="background:var(--A)"></i>كلاستر ${trendCl}</span>`:''}<label class="f" style="margin-inline-start:auto"><span>قارن بكلاستر</span><select id="trC"><option value="">—</option>${cs.map(c=>`<option value="${c}" ${String(c)===String(trendCl)?'selected':''}>كلاستر ${c}</option>`).join('')}</select></label></div>${svg}
+      <div class="tleg"><span><i style="background:#f3ece2"></i>المشروع كله</span>${trendCl?`<span><i style="background:var(--A)"></i>كلاستر ${trendCl}</span>`:''}<label class="f" style="margin-inline-start:auto"><span>قارن بكلاستر</span><select id="trC"><option value="">—</option>${cs.map(c=>`<option value="${c}" ${String(c)===String(trendCl)?'selected':''}>كلاستر ${c}</option>`).join('')}</select></label></div>${svg}
       <details class="ttab"><summary>اعرض الأرقام كجدول</summary><div class="kmx"><table><thead><tr><th>اللوج</th><th>المشروع</th>${cs.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${V.map(x=>`<tr><td>${esc(x.v.asof)}</td><td><b>${Math.round(x.s.all*100)}%</b></td>${cs.map(c=>`<td>${x.s.cl[c]?Math.round(x.s.cl[c][0]*100)+'%':'—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`;
     $('trC').onchange=()=>{trendCl=$('trC').value;TREND()};
   }

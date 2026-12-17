@@ -4,7 +4,7 @@
 'use strict';
 const host=location.hostname,seg=location.pathname.split('/').filter(Boolean);
 const OWNER_GH=/\.github\.io$/i.test(host)?host.split('.')[0]:'NouraldinHilal';
-const REPO=/\.github\.io$/i.test(host)&&seg.length?seg[0]:'Betco-';
+const REPO=/\.github\.io$/i.test(host)&&seg.length?seg[0]:'Betco';
 const API=`https://api.github.com/repos/${OWNER_GH}/${REPO}/contents/`;
 const docs=new Map(),cols={},fmap={};
 const note=t=>{const e=document.getElementById('upN');if(e)e.textContent=t};

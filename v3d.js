@@ -31,11 +31,11 @@ window.V3D = (function () {
   function wallTexture() {
     const c = document.createElement('canvas'); c.width = 128; c.height = 128;
     const x = c.getContext('2d');
-    x.fillStyle = '#e4e1da'; x.fillRect(0, 0, 128, 128);
-    x.fillStyle = '#d3cfc6'; x.fillRect(0, 60, 128, 6);
-    x.fillStyle = '#3b5468';
+    x.fillStyle = '#dcc6a3'; x.fillRect(0, 0, 128, 128);
+    x.fillStyle = '#a9805a'; x.fillRect(0, 60, 128, 6);
+    x.fillStyle = '#5a3d26';
     x.fillRect(34, 14, 60, 32); x.fillRect(34, 80, 60, 32);
-    x.fillStyle = '#7fa3bd'; x.fillRect(36, 16, 26, 28); x.fillRect(36, 82, 26, 28);
+    x.fillStyle = '#9fb4c0'; x.fillRect(36, 16, 26, 28); x.fillRect(36, 82, 26, 28);
     const t = new THREE.CanvasTexture(c);
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
     t.repeat.set(0.45, 1 / 3.0);
@@ -60,8 +60,8 @@ window.V3D = (function () {
     R.outputEncoding = THREE.sRGBEncoding;
     wrap.appendChild(R.domElement);
     scene = new THREE.Scene();
-    scene.background = new THREE.Color('#0d1626');
-    scene.fog = new THREE.Fog('#0d1626', 420, 900);
+    scene.background = new THREE.Color('#15110d');
+    scene.fog = new THREE.Fog('#15110d', 420, 900);
     const W = D.W * S, Hh = D.H * S, cx = W / 2, cz = Hh / 2;
     cam = new THREE.PerspectiveCamera(38, 1, 0.5, 3000);
     cam.position.set(cx, 230, cz + 260);
@@ -72,7 +72,7 @@ window.V3D = (function () {
     ctl.screenSpacePanning = false;
     ctl.update();
 
-    scene.add(new THREE.HemisphereLight('#dfeaff', '#1b2436', 0.85));
+    scene.add(new THREE.HemisphereLight('#fff1dc', '#2a2017', 0.85));
     const sun = new THREE.DirectionalLight('#fff4e0', 0.95);
     sun.position.set(cx - 160, 260, cz - 120);
     sun.target.position.set(cx, 0, cz);
@@ -82,13 +82,13 @@ window.V3D = (function () {
     sun.shadow.bias = -0.0008;
     scene.add(sun); scene.add(sun.target);
 
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.6, Hh * 1.6), new THREE.MeshStandardMaterial({ color: '#131f33', roughness: 1 }));
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.6, Hh * 1.6), new THREE.MeshStandardMaterial({ color: '#221b14', roughness: 1 }));
     ground.rotation.x = -Math.PI / 2; ground.position.set(cx, -0.01, cz); ground.receiveShadow = true;
     scene.add(ground);
 
     const wallMat = new THREE.MeshStandardMaterial({ map: wallTexture(), roughness: 0.9 });
-    const capMat = new THREE.MeshStandardMaterial({ color: '#cfcac0', roughness: 0.95 });
-    const sandMat = new THREE.MeshStandardMaterial({ color: '#efe5d1', roughness: 1 });
+    const capMat = new THREE.MeshStandardMaterial({ color: '#8b5e3c', roughness: 0.95 });
+    const sandMat = new THREE.MeshStandardMaterial({ color: '#ecdcc0', roughness: 1 });
     const clusters = [...new Set(D.villas.map(v => v.c))].sort((a, b) => a - b);
     const cIdx = Object.fromEntries(clusters.map((c, i) => [c, i]));
     const VB = {}; for (const v of D.villas) VB[v.n] = v;
