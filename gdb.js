@@ -92,7 +92,7 @@ const TK='betco-gh-key';
 const tok=()=>{try{return localStorage.getItem(TK)||''}catch(e){return ''}};
 const b64txt=s=>btoa(unescape(encodeURIComponent(s)));
 const b64buf=buf=>{const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
-async function gh(path,opt){opt=opt||{};const r=await fetch(API.replace(/contents\/$/,'')+path,Object.assign({},opt,{headers:Object.assign({Accept:'application/vnd.github+json',Authorization:'Bearer '+tok()},opt.headers||{})}));
+async function gh(path,opt){opt=opt||{};const base=API.replace(/\/contents\/$/,'');const r=await fetch(path?base+'/'+path:base,Object.assign({},opt,{headers:Object.assign({Accept:'application/vnd.github+json',Authorization:'Bearer '+tok()},opt.headers||{})}));
   if(r.status===401)throw new Error('المفتاح مش شغال أو انتهى، ادخل بمفتاح جديد');
   if(r.status===403)throw new Error('المفتاح ملوش صلاحية كتابة على المستودع');
   return r}
@@ -106,7 +106,7 @@ let okP=null;
 const GH={
   get on(){return !!tok()&&GH.ok},ok:false,
   check(){if(!tok())return Promise.resolve(false);
-    return okP||(okP=(async()=>{try{const r=await gh('');if(!r.ok)return false;const j=await r.json();GH.ok=!!(j.permissions&&j.permissions.push);return GH.ok}catch(e){return false}})())},
+    return okP||(okP=(async()=>{try{const r=await gh('');if(!r.ok)return false;const j=await r.json();GH.ok=!j.permissions||!!(j.permissions.push||j.permissions.admin||j.permissions.maintain);return GH.ok}catch(e){return false}})())},
   async putLog(file){
     const safe=String(file.name).replace(/[\\/:*?"<>|#%]/g,'-');
     let name=safe;if(await shaOf('logs/'+name)){const d=new Date();name=safe.replace(/(\.[^.]+)?$/,m=>' '+d.toISOString().slice(0,16).replace(/[T:]/g,'-')+m)}
