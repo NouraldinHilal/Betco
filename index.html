@@ -101,12 +101,13 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,440px);height
 .v:hover .r,.v:hover .an{fill:color-mix(in srgb,var(--c) 60%,#fff)}
 .v.sel .r,.v.sel .an{stroke:var(--red);stroke-width:5}
 .v.dim{opacity:.18}
-.shd{fill:#000;opacity:.22}
-.cll{font:700 64px 'IBM Plex Sans Arabic',sans-serif;fill:#121212;stroke:#fff;stroke-width:10px;paint-order:stroke;text-anchor:middle}
+.shd{pointer-events:none;fill:#000;opacity:.22}
+.cll{font:700 64px 'IBM Plex Sans Arabic',sans-serif;fill:#f6e7cf;stroke:#4a2f1b;stroke-width:14px;paint-order:stroke;text-anchor:middle}
 #img{opacity:.55}
 .zoom{position:absolute;top:10px;left:10px;display:flex;flex-direction:column;gap:6px}
 .zoom button{width:44px;height:44px;font-size:22px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .legend{position:absolute;bottom:10px;right:10px;background:color-mix(in srgb,var(--bg) 92%,transparent);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 12px;max-width:calc(100% - 80px)}
+.legend[hidden]{display:none}
 .legend i,.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
 #tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:4px 8px;border-radius:6px;display:none;white-space:nowrap}
 aside{overflow:auto;padding:16px;border-inline-start:1px solid var(--line)}
@@ -179,10 +180,39 @@ th,td{border-color:var(--line)}
 .po:hover,.po:focus-visible,.po.on{background:var(--card)}
 #v3{position:absolute;inset:0}
 #v3 canvas{display:block;touch-action:none}
+#q4{position:absolute;top:10px;left:64px;right:186px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;pointer-events:none;z-index:2}
+#q4 button{pointer-events:auto;font:inherit;font-size:14px;line-height:1.2;display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px;border-radius:10px;border:2px solid var(--line);background:#1c1712f2;color:var(--ink);cursor:pointer;text-align:start}
+#q4 button:hover{border-color:var(--q)}
+#q4 button[aria-pressed=true]{border-color:var(--q);background:color-mix(in srgb,var(--q) 28%,#1c1712)}
+#q4 i{width:16px;height:16px;border-radius:5px;background:var(--q);flex:0 0 auto}
+#q4 small{display:block;color:var(--mut);font-size:12px}
+#q4 button[aria-pressed=true] small{color:var(--ink)}
+#qc{position:absolute;bottom:10px;right:10px;width:min(370px,calc(100% - 20px));max-height:min(62%,460px);display:flex;flex-direction:column;background:#1c1712fa;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #0009;z-index:4;touch-action:auto}
+#qc[hidden]{display:none}
+#qc .qh{display:flex;align-items:center;gap:8px;padding:10px 12px 6px}
+#qc .qh b{font-size:19px}#qc .qh small{color:var(--mut);font-size:13px;flex:1}
+#qc .qx{font:inherit;font-size:22px;line-height:1;width:40px;height:40px;border:0;background:none;color:var(--ink);cursor:pointer}
+#qc .qv{display:flex;gap:5px;padding:0 12px 8px}
+#qc .qv button{font:inherit;font-size:13px;flex:1;min-height:36px;padding:2px 4px;border:1px solid var(--line);border-bottom:4px solid var(--q,var(--line));border-radius:7px;background:var(--card);color:var(--ink);cursor:pointer}
+#qc .qv button[aria-pressed=true]{background:var(--red);color:#15110d;font-weight:700}
+#qc .qn{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:0 12px 8px}
+#qc .qn button{font:inherit;font-size:11.5px;line-height:1.25;color:var(--mut);background:var(--card);border:1px solid var(--line);border-top:5px solid var(--q);border-radius:8px;padding:4px 2px;cursor:pointer}
+#qc .qn b{display:block;font-size:19px;color:var(--ink)}
+#qc .qn button[aria-pressed=true]{border-color:var(--q);color:var(--ink)}
+#qc .qs{margin:0 12px 6px;font:inherit;font-size:14px;min-height:38px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+#qc .ql{overflow:auto;padding:0 12px;flex:1;min-height:60px;overscroll-behavior:contain}
+#qc .qi{border-inline-start:4px solid var(--q);padding:5px 9px;margin-bottom:5px;background:var(--card);border-radius:0 6px 6px 0;font-size:13px}
+[dir=rtl] #qc .qi{border-radius:6px 0 0 6px}
+#qc .qi div{direction:ltr;text-align:left;overflow-wrap:anywhere}
+#qc .qi em{display:block;font-style:normal;font-size:12px;color:#d9a874}
+#qc .qi small{display:block;direction:ltr;text-align:left;color:var(--mut);font-size:12px}
+#qc .qh .chip{font-size:13px;min-height:36px;padding:4px 12px}#qc .ql{margin-bottom:10px}
+.pp{fill:#fff;fill-opacity:.07;stroke:#bcab94;stroke-width:2;cursor:pointer}.pp:hover,.pp.sel{fill-opacity:.2;stroke:#fff;stroke-width:4}
+.ppl{font:700 21px 'IBM Plex Sans Arabic',sans-serif;fill:#f3ece2;stroke:#15110d;stroke-width:5px;paint-order:stroke;text-anchor:middle;cursor:pointer;direction:ltr}
 #lab3{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 #lab3 div{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform}
 #lab3 .pl{font:700 12px/1 "IBM Plex Sans Arabic",sans-serif;color:#fff;text-shadow:0 1px 2px #000,0 0 6px #000a;direction:ltr}
-#lab3 .cp{font:700 13px/1 "IBM Plex Sans Arabic",sans-serif;color:#fff;padding:6px 12px;border-radius:999px;box-shadow:0 4px 12px #0007;direction:ltr}
+#lab3 .cp{font:700 14px/1 "IBM Plex Sans Arabic",sans-serif;color:#f6e7cf;background:#4a2f1b;border:1.5px solid #d9b48a;padding:6px 12px;border-radius:999px;box-shadow:0 4px 12px #0007;direction:ltr}
 .vt{position:absolute;top:10px;right:10px;display:flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px;z-index:3}
 .vt button{font:inherit;font-size:14px;border:0;background:none;color:var(--mut);padding:8px 14px;border-radius:8px;cursor:pointer;min-height:40px}
 .vt button[aria-pressed=true]{background:var(--red);color:#fff}
@@ -381,6 +411,9 @@ h1 span{background:linear-gradient(135deg,#d08a4a,#9c5f2c);box-shadow:0 2px 10px
 .chip{transition:border-color .15s,background .15s}.chip:hover{border-color:#d08a4a}
 .tabs button{transition:color .15s}.tabs button:hover{color:var(--ink)}
 .v .r,.v .an{stroke:#5a3d24;stroke-width:1.4}
+.v.sel .r,.v.sel .an{stroke:#fff;stroke-width:5}
+@media(max-width:1250px){#q4{top:62px;left:64px;right:10px;justify-content:flex-start}.hint{display:none}}
+@media(max-width:640px){#q4{display:grid;grid-template-columns:1fr 1fr;gap:5px}#q4 button{font-size:12.5px;padding:3px 8px;gap:6px}#q4 small{font-size:11px}#qc{max-height:56%}#qc .qh{padding:5px 12px 3px}#qc .qv,#qc .qn{padding-bottom:5px}#qc .qn b{font-size:17px}#qc .qs{min-height:36px;margin-bottom:5px}#mapw{height:78vh}}
 ::selection{background:#d08a4a66}
 *{scrollbar-color:#4a3c2e transparent}
 .sub0 .by{color:#d9a874}.sub0 .by b{font-weight:700}
@@ -404,7 +437,7 @@ footer.credit b{color:#d9a874}
 </div>
 <label class="f"><span>الكلاستر</span><select id="clS"></select></label>
 <label class="f"><span>رقم فيلا</span><input id="q" type="search" inputmode="numeric" placeholder="مثلا 1225"></label>
-<label class="f"><span>التلوين</span><select id="mode"><option value="st">الحالة العامة</option><option value="pc">نسبة التقدم (للقسم المختار)</option></select></label>
+<label class="f"><span>التلوين</span><select id="mode"><option value="q4">الألوان الأربعة (سريع)</option><option value="st">الحالة بالتفصيل</option><option value="pc">نسبة التقدم (للقسم المختار)</option></select></label>
 <button id="reset" type="button" class="rst">إعادة ضبط العرض</button>
 </div>
 <details id="dup">
@@ -431,7 +464,9 @@ footer.credit b{color:#d9a874}
 <div class="hint">اسحب للف · كليك يمين للتحريك · العجلة للزووم</div>
 <svg id="map" xmlns="http://www.w3.org/2000/svg"><g id="vp"><image id="img" href="layout.png" x="0" y="0"/><g id="polys"></g></g></svg>
 <div class="zoom"><button id="zi" aria-label="تكبير">+</button><button id="zo" aria-label="تصغير">−</button><button id="zr" aria-label="عرض الكل">⤢</button></div>
+<div id="q4" role="group" aria-label="فلتر الحالة على الخريطة"></div>
 <div class="legend" id="legend"></div>
+<div id="qc" role="region" aria-label="حالة سريعة" hidden></div>
 <div id="tip"></div>
 </div>
 <aside id="side"></aside>
@@ -501,7 +536,7 @@ footer.credit b{color:#d9a874}
 </div></div>
 <script src="three.min.js"></script>
 <script src="OrbitControls.js"></script>
-<script src="v3d.js"></script>
+<script src="v3d.js?v=4ad60557"></script>
 <script src="proc.js?v=28fceede"></script>
 <script src="gdb.js?v=28fceede"></script>
 <script src="pwa.js?v=28fceede"></script>
@@ -514,7 +549,7 @@ const SO=['A','B','IR','SB','C','D','R'];
 const RANK={A:6,B:5,IR:4,SB:4,C:2,D:1,R:0};
 const col=s=>`var(--${s||'N'})`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let view='3d',VC={},D,byV={},grp='',TG={},pk='all',mode='st',tsel=null,sel=null,selC=null;
+let view='3d',VC={},D,byV={},grp='',TG={},pk='all',mode='q4',tsel=null,sel=null,selC=null,selP=null;
 const $=id=>document.getElementById(id);
 
 function load(){
@@ -544,6 +579,34 @@ function vState(n){
   if(a.some(r=>r.st==='IR'||r.st==='SB')) return 'IR';
   return a.some(r=>r.st==='B')?'B':'A';
 }
+// quick four-colour status: green = approved, yellow = open/in review, red = C/D/R, gray = no request
+const Q4={g:{t:'معتمد',s:'A / B',c:'#22a447'},y:{t:'Open',s:'In review',c:'#f7c600'},r:{t:'مطلوب إعادة',s:'C / D / R',c:'#e5383b'},n:{t:'لا يوجد ريكوست',s:'لسه متقدمش',c:'#8d9196'}};
+const QO=['g','y','r','n'];
+const QG={A:'g',B:'g',IR:'y',SB:'y',C:'r',D:'r',R:'r'};
+let q4f=null,QI={};
+function qInfo(n){
+  const o={g:[],y:[],r:[],n:[],old:[]};
+  const L=(byV[n]||[]).filter(inPk),best=new Map(),has=new Set(L.flatMap(r=>r.ts));
+  for(const r of L) best.set(r.k,Math.max(RANK[r.st],best.get(r.k)??-1));
+  // every open or C request counts; a D or R stops counting once the same item has a request in a better state
+  for(const r of L){const old=(r.st==='D'||r.st==='R')&&best.get(r.k)>RANK.C;(old?o.old:o[QG[r.st]]).push({r,old})}
+  for(const t of tplsFor()) if(!has.has(t.id)) o.n.push({t});
+  return o;
+}
+const qWorst=o=>o.r.length?'r':o.y.length?'y':o.g.length?'g':'n';
+function qBuild(){
+  QI={};const m={g:1,y:1,r:1,n:1};
+  for(const v of D.villas){const o=QI[v.n]=qInfo(v.n);for(const k of QO)m[k]=Math.max(m[k],o[k].length)}
+  QI.max=m;
+}
+function qMix(hex,t){const w=[243,233,216];return '#'+[1,3,5].map((p,i)=>Math.round(w[i]+(parseInt(hex.slice(p,p+2),16)-w[i])*t).toString(16).padStart(2,'0')).join('')}
+// with a colour button on: that colour, stronger where the villa has more of it
+function qFill(n){
+  if(!q4f) return Q4[qWorst(QI[n])].c;
+  const c=QI[n][q4f].length; if(!c) return '#5b5249';
+  return qMix(Q4[q4f].c,QI.max[q4f]===1?1:.6+.4*c/QI.max[q4f]);
+}
+const isDim=n=>(selC!=null&&D.V[n].c!==selC)||(mode==='q4'&&q4f!=null&&!QI[n][q4f].length);
 function tplsFor(){return D.tpl.filter(tIn)}
 function vPct(n){
   const T=tplsFor(); if(!T.length) return 0;
@@ -556,22 +619,27 @@ function vTpl(n){
 }
 function pctCol(p){ if(p===0) return 'var(--N)'; const l=85-p*55; return `hsl(140 55% ${l}%)`; }
 function fillOf(n){
+  if(mode==='q4') return qFill(n);
   if(tsel!=null) return col(vTpl(n));
   if(mode==='st') return col(vState(n));
   if(mode==='pc') return pctCol(vPct(n));
   return col(vTpl(n));
 }
 function paint(){
+  qBuild();
   for(const p of document.querySelectorAll('.v')){
     const n=+p.dataset.n; p.style.setProperty('--c',fillOf(n));
     p.classList.toggle('sel',n===sel);
-    p.classList.toggle('dim',selC!=null&&D.V[n].c!==selC);
+    p.classList.toggle('dim',isDim(n));
   }
-  if(window.V3D&&V3D.active()) V3D.paint(fillOf,sel,selC,VC);
-  legend(); kpis(); clusters();
+  for(const p of document.querySelectorAll('.pp')) p.classList.toggle('sel',+p.dataset.p===selP);
+  if(window.V3D&&V3D.active()) V3D.paint(fillOf,selP!=null?D.plots[selP].v:sel?[sel]:[],isDim);
+  qBar(); qCard(); legend(); kpis(); clusters();
 }
 function legend(){
   let h='';
+  $('legend').hidden=mode==='q4';
+  if(mode==='q4') return;
   if(tsel!=null) h=[...SO.filter(s=>s!=='SB'),'N'].map(s=>`<span><i style="background:${col(s)}"></i>${s==='N'?'لم يقدم':SL[s]}</span>`).join('');
   else if(mode==='pc') h=[0,.25,.5,.75,1].map(p=>`<span><i style="background:${pctCol(p)}"></i>${Math.round(p*100)}%</span>`).join('')+'<span>من أنشطة القسم معتمدة A/B</span>';
   else if(mode==='st') h=[['A','كل الأنشطة A'],['B','معتمد (فيه B)'],['IR','فيه ريكوستات عند الاستشاري'],['C','فيه C لسه متقدمش'],['D','فيه D مرفوض'],['N','مفيش ريكوستات']].map(([s,t])=>`<span><i style="background:${col(s)}"></i>${t}</span>`).join('');
@@ -627,9 +695,63 @@ function clusterPanel(c){
   $('side').innerHTML=h;
 }
 function intro(){
-  $('side').innerHTML=`<h2>اختار فيلا</h2><div class="sub">اضغط على أي فيلا في المخطط أو اكتب رقمها فوق، أو اختار كلاستر من الجدول تحت.</div>${stack(D.reqs.filter(inPk))}<p class="note">الحالة العامة للفيلا = أسوأ حالة مفتوحة فيها: لو فيه نشاط آخر ريكوست له D تبقى حمرا، لو فيه C لسه متقدمش تبقى برتقاني، لو فيه حاجة عند الاستشاري تبقى زرقا. لو النشاط اتقدم كذا مرة بيتحسب أحسن نتيجة.</p>`;
+  $('side').innerHTML=`<h2>اختار فيلا</h2><div class="sub">اضغط على أي فيلا في المخطط أو اكتب رقمها فوق، أو اختار كلاستر من الجدول تحت.</div>${stack(D.reqs.filter(inPk))}<p class="note">الألوان الأربعة: أخضر = كل اللي اتقدم معتمد، أصفر = فيه Open / In review، أحمر = فيه C أو D أو R، رمادي = مفيش ريكوستات. دوس على زرار اللون فوق الخريطة عشان تشوف الفلل اللي فيها الحالة دي، والدرجة الأقوى معناها عدد أكتر.</p><p class="note">في تلوين "الحالة بالتفصيل"، حالة الفيلا = أسوأ حالة مفتوحة فيها: لو فيه نشاط آخر ريكوست له D تبقى حمرا، لو فيه C لسه متقدمش تبقى برتقاني، لو فيه حاجة عند الاستشاري تبقى زرقا. لو النشاط اتقدم كذا مرة بيتحسب أحسن نتيجة.</p>`;
 }
-function selectVilla(n){ if(!D.V[n]) return; sel=n; selC=null; if(D.reqs)$('clS').value=''; villaPanel(n); paint(); if(view==='3d')V3D.focusVilla(D.V[n]); else focusOn(D.V[n]); }
+const vTip=n=>`فيلا ${n} · كلاستر ${D.V[n].c}`+(mode==='q4'?` · ${q4f?QI[n][q4f].length+' '+Q4[q4f].t:Q4[qWorst(QI[n])].t}`:'');
+function qBar(){
+  $('q4').innerHTML=QO.map(k=>{const c=D.villas.filter(v=>QI[v.n][k].length).length;
+    return `<button type="button" data-q="${k}" aria-pressed="${mode==='q4'&&q4f===k}" style="--q:${Q4[k].c}" title="${Q4[k].t} · ${Q4[k].s}"><i></i><span>${Q4[k].t}<small>${Q4[k].s} · ${c} فيلا</small></span></button>`}).join('');
+}
+let qTab=null,qText='',qOff=false;
+function qRows(ns,k){
+  const m=new Map();
+  for(const n of ns) for(const x of QI[n][k]){const key=x.r||x.t;(m.get(key)||m.set(key,{...x,v:[]}).get(key)).v.push(n)}
+  return [...m.values()];
+}
+const qName=x=>x.t?x.t.sn:(x.r.ts.map(i=>(D.tpl.find(t=>t.id===i)||{}).sn).filter(Boolean).join(' + ')||x.r.ds);
+function qCard(){
+  const el=$('qc'),p=selP!=null?D.plots[selP]:sel?D.plots[D.V[sel].p]:null;
+  // on a phone the card covers the lower half, so the view moves up
+  if(window.V3D&&V3D.active()) V3D.shift(p&&!qOff&&innerWidth<=640?.26:0);
+  if(!p||qOff){el.hidden=true;return}
+  const ns=selP!=null?p.v:[sel];
+  const R=Object.fromEntries(QO.map(k=>[k,qRows(ns,k)]));
+  const old=qRows(ns,'old');
+  const tab=qTab||q4f||QO.slice().sort((a,b)=>'rygn'.indexOf(a)-'rygn'.indexOf(b)).find(k=>R[k].length)||'n';
+  el.innerHTML=`<div class="qh"><b>${selP!=null?`بلوت <bdi>${p.v[0]}–${p.v[3]}</bdi>`:'فيلا '+sel}</b><small>${selP!=null?'C':'كلاستر '}${p.c}</small><button type="button" class="chip" data-full>كل التفاصيل</button><button type="button" class="qx" data-x aria-label="إغلاق">×</button></div>
+<div class="qv"><button type="button" data-pl="${p.id}" aria-pressed="${selP!=null}">البلوت</button>${p.v.map(n=>`<button type="button" data-v="${n}" aria-pressed="${n===sel}" style="--q:${Q4[qWorst(QI[n])].c}">${n}</button>`).join('')}</div>
+<div class="qn">${QO.map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===tab}" style="--q:${Q4[k].c}"><b>${R[k].length}</b>${k==='n'?'لم يقدم':Q4[k].t}</button>`).join('')}</div>
+<input class="qs" type="search" placeholder="ابحث باسم البند أو رقم الريكوست" aria-label="ابحث باسم البند أو رقم الريكوست" value="${esc(qText)}"><div class="ql"></div>`;
+  const list=()=>{const ws=norm(qText.trim()).split(' ').filter(Boolean);
+    // a search looks in the four colours together
+    const L=(ws.length?QO:[tab]).flatMap(k=>(k==='r'?[...R.r,...old]:R[k]).map(x=>({...x,k}))).filter(x=>{const h=norm(qName(x)+' '+(x.r?x.r.no+' '+x.r.ds:x.t.g+' '+x.t.ds));return ws.every(w=>h.includes(w))});
+    el.querySelector('.ql').innerHTML=L.map(x=>`<div class="qi" style="--q:${Q4[x.k].c}" title="${esc((x.r||x.t).ds.replace(/_{2,}/g,'…'))}"><div>${esc(qName(x))}</div><small>${x.r?`<b>${x.r.st==='IR'?'In review':x.r.st==='SB'?'Submitted':x.r.st}</b> · ${esc(x.r.no)} · Rev ${x.r.rv}`:esc(x.t.g)}${selP!=null&&x.v.length<4?' · '+x.v.join(', '):''}</small>${x.old?'<em>فيه ريكوست تاني لنفس البند حالته أحسن، فمش محسوب في العدد</em>':''}</div>`).join('')||`<p class="note">${ws.length?'مفيش نتيجة بالاسم ده.':'مفيش حاجة باللون ده.'}</p>`};
+  el.querySelector('.qs').oninput=e=>{qText=e.target.value;list()};
+  list();el.hidden=false;$('tip').style.display='none';
+}
+$('q4').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const k=b.dataset.q;
+  q4f=mode==='q4'&&q4f===k?null:k;mode='q4';$('mode').value='q4';qTab=null;paint();refreshSide();save();
+  const f=$('q4').querySelector(`[data-q="${k}"]`);if(f)f.focus({preventScroll:true})};
+$('qc').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if('x' in d){qOff=true;qCard()}
+  else if('full' in d)$('side').scrollIntoView({behavior:'smooth',block:'start'});
+  else if(d.k){qTab=d.k;qText='';qCard()}
+  else if(d.v)selectVilla(+d.v);
+  else if(d.pl)selectPlot(+d.pl)};
+function plotPanel(id){
+  const p=D.plots[id],set=new Set();for(const n of p.v)for(const r of byV[n]||[])if(inPk(r))set.add(r);const L=[...set];
+  let h=`<h2>بلوت <bdi>${p.v[0]}–${p.v[3]}</bdi></h2><div class="sub">كلاستر ${p.c} · 4 فلل</div>`;
+  h+=`<button type="button" class="chip" data-gap="${id}" style="margin:4px 0">نواقص البلوت ←</button> <button type="button" class="chip" data-done="${id}" style="margin:4px 0;border-color:var(--A)">اللي اتقفل في البلوت ←</button>`+(window.NOTES?NOTES.html(id):'');
+  h+=`<div class="plot">${p.v.map(x=>`<button data-go="${x}" style="border-inline-start:6px solid ${fillOf(x)}">${x}</button>`).join('')}</div><div>${L.length} ريكوست</div>${stack(L)}`;
+  const open=L.filter(r=>r.st!=='A'&&r.st!=='B').sort((a,b)=>RANK[a.st]-RANK[b.st]);
+  h+=`<h3>ريكوستات مفتوحة أو عليها ملاحظات (${open.length})</h3>`+(open.map(rqRow).join('')||'<p class="empty">مفيش.</p>');
+  $('side').innerHTML=h;
+}
+function selectPlot(id){
+  const p=D.plots[id];if(!p)return;selP=id;sel=null;selC=null;$('clS').value='';qTab=null;qText='';qOff=false;paint();plotPanel(id);
+  if(view==='3d')V3D.focusCluster(p.v.map(n=>D.V[n]));else focusOn({poly:p.v.flatMap(n=>D.V[n].poly)});
+}
+function selectVilla(n){ if(!D.V[n]) return; sel=n; selC=null; selP=null; qTab=null; qText=''; qOff=false; if(D.reqs)$('clS').value=''; villaPanel(n); paint(); if(view==='3d')V3D.focusVilla(D.V[n]); else focusOn(D.V[n]); }
 function clusters(){
   const cs=[...new Set(D.villas.map(v=>v.c))];
   $('cls').innerHTML=cs.map(c=>{
@@ -648,6 +770,7 @@ function fit(){const r=svg.getBoundingClientRect();if(!r.width||!r.height)return
 function zoomAt(f,cx,cy){const nw=vb.w*f;if(nw<150||nw>D.W*3)return;vb.x=cx-(cx-vb.x)*f;vb.y=cy-(cy-vb.y)*f;vb.w=nw;vb.h*=f;setVB()}
 function toSvg(e){const r=svg.getBoundingClientRect();return [vb.x+(e.clientX-r.left)/r.width*vb.w,vb.y+(e.clientY-r.top)/r.height*vb.h]}
 function focusOn(v){const xs=v.poly.map(p=>p[0]),ys=v.poly.map(p=>p[1]);const cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;
+  if(innerWidth<=640){const r=svg.getBoundingClientRect(),w=600,h=w*r.height/r.width;vb={x:cx-w/2,y:cy-h*.32,w,h};setVB();return}
   if(vb.w>900){const r=svg.getBoundingClientRect();const w=900,h=w*r.height/r.width;vb={x:cx-w/2,y:cy-h/2,w,h};setVB()}
   else if(cx<vb.x||cx>vb.x+vb.w||cy<vb.y||cy>vb.y+vb.h){vb.x=cx-vb.w/2;vb.y=cy-vb.h/2;setVB()}}
 svg.addEventListener('wheel',e=>{e.preventDefault();const [x,y]=toSvg(e);zoomAt(e.deltaY>0?1.2:1/1.2,x,y)},{passive:false});
@@ -655,14 +778,14 @@ const ptr=new Map();let moved=0,pinch=0;
 svg.addEventListener('pointerdown',e=>{svg.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);moved=0;if(ptr.size===2){const [a,b]=[...ptr.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}svg.classList.add('drag')});
 svg.addEventListener('pointermove',e=>{
   const t=e.target;
-  const tv=t.closest&&t.closest('.v');if(tv&&!ptr.size){const n=+tv.dataset.n;const r=$('mapw').getBoundingClientRect();const tp=$('tip');tp.style.display='block';tp.textContent=`فيلا ${n} · كلاستر ${D.V[n].c}`;tp.style.left=(e.clientX-r.left+12)+'px';tp.style.top=(e.clientY-r.top+12)+'px'}else $('tip').style.display='none';
+  const tv=t.closest&&t.closest('.v');if(tv&&!ptr.size){const n=+tv.dataset.n;const r=$('mapw').getBoundingClientRect();const tp=$('tip');tp.style.display='block';tp.textContent=vTip(n);tp.style.left=(e.clientX-r.left+12)+'px';tp.style.top=(e.clientY-r.top+12)+'px'}else $('tip').style.display='none';
   if(!ptr.has(e.pointerId))return;const p=ptr.get(e.pointerId);const dx=e.clientX-p[0],dy=e.clientY-p[1];
   if(ptr.size===1){const r=svg.getBoundingClientRect();vb.x-=dx/r.width*vb.w;vb.y-=dy/r.height*vb.h;setVB();moved+=Math.abs(dx)+Math.abs(dy)}
   ptr.set(e.pointerId,[e.clientX,e.clientY]);
   if(ptr.size===2){const [a,b]=[...ptr.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch){const r=svg.getBoundingClientRect();const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;zoomAt(pinch/d,vb.x+(mx-r.left)/r.width*vb.w,vb.y+(my-r.top)/r.height*vb.h)}pinch=d;moved=99}
 });
 const up=e=>{const was=ptr.size===1&&moved<6;ptr.delete(e.pointerId);if(ptr.size<2)pinch=0;svg.classList.remove('drag');
-  if(was){const el=document.elementFromPoint(e.clientX,e.clientY);const g=el&&el.closest('.v');if(g)selectVilla(+g.dataset.n)}};
+  if(was){const el=document.elementFromPoint(e.clientX,e.clientY);const g=el&&el.closest('.v');if(g)selectVilla(+g.dataset.n);else{const pp=el&&el.closest('.pp,.ppl');if(pp)selectPlot(+pp.dataset.p)}}};
 svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',e=>{ptr.delete(e.pointerId);svg.classList.remove('drag')});
 svg.addEventListener('pointerleave',()=>$('tip').style.display='none');
 $('zi').onclick=()=>view==='3d'?V3D.zoom(0.7):zoomAt(1/1.4,vb.x+vb.w/2,vb.y+vb.h/2);
@@ -709,14 +832,14 @@ function clOptions(){
   const cs=[...new Set(D.villas.map(v=>v.c))];
   $('clS').innerHTML='<option value="">كل الكلاسترات</option>'+cs.map(c=>`<option value="${c}" ${c===selC?'selected':''}>كلاستر ${c}</option>`).join('');
 }
-function showCluster(c){selC=c;sel=null;clusterPanel(c);paint();$('clS').value=c;if(view==='3d')V3D.focusCluster(D.villas.filter(v=>v.c===c));
+function showCluster(c){selC=c;sel=null;selP=null;clusterPanel(c);paint();$('clS').value=c;if(view==='3d')V3D.focusCluster(D.villas.filter(v=>v.c===c));
   const vs=D.villas.filter(v=>v.c===c).flatMap(v=>v.poly);const xs=vs.map(p=>p[0]),ys=vs.map(p=>p[1]);const x0=Math.min(...xs)-80,x1=Math.max(...xs)+80,y0=Math.min(...ys)-80,y1=Math.max(...ys)+80;
   const R=svg.getBoundingClientRect();const s=Math.max((x1-x0)/R.width,(y1-y0)/R.height);vb={w:R.width*s,h:R.height*s,x:(x0+x1)/2-R.width*s/2,y:(y0+y1)/2-R.height*s/2};setVB()}
 $('pkS').onchange=e=>{pk=e.target.value;if(grp&&!D.tpl.some(t=>gk(t)===grp&&(pk==='all'||t.pk===pk))){grp='';tsel=null}pickLabel();paint();refreshSide();save()};
 $('clS').onchange=e=>{const v=e.target.value;if(v)showCluster(+v);else{selC=null;fit();paint();refreshSide()}};
-$('mode').onchange=e=>{mode=e.target.value;paint();refreshSide();save()};
-$('reset').onclick=()=>{if(view==='3d')V3D.home(D);pk='all';grp='';tsel=null;sel=null;selC=null;mode='st';$('mode').value='st';$('q').value='';pkOptions();clOptions();pickLabel();fit();paint();intro();save()};
-function refreshSide(){ if(sel) villaPanel(sel); else if(selC!=null) clusterPanel(selC); else intro(); }
+$('mode').onchange=e=>{mode=e.target.value;q4f=null;paint();refreshSide();save()};
+$('reset').onclick=()=>{if(view==='3d')V3D.home(D);pk='all';grp='';tsel=null;sel=null;selC=null;selP=null;q4f=null;mode='q4';$('mode').value='q4';$('q').value='';pkOptions();clOptions();pickLabel();fit();paint();intro();save()};
+function refreshSide(){ if(sel) villaPanel(sel); else if(selP!=null) plotPanel(selP); else if(selC!=null) clusterPanel(selC); else intro(); }
 $('q').addEventListener('input',e=>{const n=+e.target.value.trim();if(D.V[n])selectVilla(n)});
 document.addEventListener('click',e=>{const gb=e.target.closest&&e.target.closest('[data-gap]');if(gb){e.preventDefault();e.stopPropagation();GAP.open(+gb.dataset.gap);return}const db=e.target.closest&&e.target.closest('[data-done]');if(db){e.preventDefault();e.stopPropagation();DONE.open(+db.dataset.done)}},true);
 $('side').addEventListener('click',e=>{if(e.target.closest('[data-gap],[data-done]'))return;const b=e.target.closest('[data-go]');if(b)selectVilla(+b.dataset.go)});
@@ -825,7 +948,9 @@ function build3d(){
   bld.sort((a,b)=>a[0]-b[0]);
   const cl={};for(const v of D.villas){const c=cen(v.poly);(cl[v.c]||(cl[v.c]=[])).push(c)}
   const labs=Object.entries(cl).map(([c,P])=>{const m=cen(P);return `<text class="cll" x="${m[0].toFixed(0)}" y="${(m[1]-70).toFixed(0)}">${c}</text>`}).join('');
-  return `<g>${shadows}</g>`+bld.map(x=>x[1]).join('')+`<g style="pointer-events:none">${labs}</g>`;
+  const pads=D.plots.map(p=>{const P=p.v.flatMap(n=>D.V[n].poly),H=shrink(V3D.hull(P),1.14);return `<polygon class="pp" data-p="${p.id}" points="${f(H)}"/>`}).join('');
+  const pls=D.plots.map(p=>{const P=p.v.flatMap(n=>D.V[n].poly);return `<text class="ppl" data-p="${p.id}" x="${cen(P)[0].toFixed(0)}" y="${(Math.max(...P.map(q=>q[1]))+24).toFixed(0)}">${p.v[0]}–${p.v[3]}</text>`}).join('');
+  return `<g>${pads}</g><g>${shadows}</g>`+bld.map(x=>x[1]).join('')+`<g>${pls}</g><g style="pointer-events:none">${labs}</g>`;
 }
 // ---- النواقص
 const GAP=(()=>{
@@ -981,13 +1106,13 @@ const DONE=(()=>{
 
 const VIEWS={map:['mapView','tabMap'],gap:['gapView','tabGap'],done:['doneView','tabDone'],plan:['planView','tabPlan'],cmp:['cmpView','tabCmp']};
 function setTab(n){for(const k in VIEWS){$(VIEWS[k][0]).hidden=k!==n;$(VIEWS[k][1]).setAttribute('aria-selected',k===n)}try{history.replaceState(null,'',n==='map'?location.pathname+location.search:'#'+n)}catch(_){}}
-function save(){try{localStorage.setItem('betco-ui',JSON.stringify({pk,mode,tsel,grp}))}catch(e){}}
+function save(){try{localStorage.setItem('betco-ui',JSON.stringify({pk,mode,tsel,grp,mv:2}))}catch(e){}}
 
 load().then(d=>{
   D=d; D.V={}; for(const v of D.villas) D.V[v.n]=v;
   for(const t of D.tpl) TG[t.id]=gk(t);
   for(const r of D.reqs) for(const n of r.v) (byV[n]||(byV[n]=[])).push(r);
-  try{const s=JSON.parse(localStorage.getItem('betco-ui')||'{}');if(s.pk)pk=s.pk;if(s.mode)mode=s.mode;if(s.tsel!=null)tsel=s.tsel;if(s.grp)grp=s.grp;if(s.mode==='tp')mode='st'}catch(e){}
+  try{const s=JSON.parse(localStorage.getItem('betco-ui')||'{}');if(s.pk)pk=s.pk;if(s.mode)mode=s.mode;if(s.tsel!=null)tsel=s.tsel;if(s.grp)grp=s.grp;if(s.mode==='tp'||(s.mode==='st'&&!s.mv))mode='q4'}catch(e){}
   $('mode').value=mode;
   $('asof').textContent='Log '+D.asof;
   const img=$('img');img.setAttribute('width',D.W);img.setAttribute('height',D.H);
@@ -995,7 +1120,7 @@ load().then(d=>{
   if(tsel!=null&&!D.tpl.some(t=>t.id===tsel))tsel=null;pkOptions();clOptions();pickLabel();dPkOpts();dSugg();fit();ro.observe(svg);
   for(const v of D.villas) VC[v.n]=v.c;
   const tip=$('tip');
-  const ok3=window.V3D&&V3D.init($('v3'),$('lab3'),D,{pick:n=>selectVilla(n),hover:(n,e)=>{if(!n){tip.style.display='none';return}const r=$('mapw').getBoundingClientRect();tip.style.display='block';tip.textContent=`فيلا ${n} · كلاستر ${D.V[n].c}`;tip.style.left=(e.clientX-r.left+12)+'px';tip.style.top=(e.clientY-r.top+12)+'px'}});
+  const ok3=window.V3D&&V3D.init($('v3'),$('lab3'),D,{pick:n=>selectVilla(n),pickPlot:p=>selectPlot(p),hover:(n,e)=>{if(!n){tip.style.display='none';return}const r=$('mapw').getBoundingClientRect();tip.style.display='block';tip.textContent=vTip(n);tip.style.left=(e.clientX-r.left+12)+'px';tip.style.top=(e.clientY-r.top+12)+'px'}});
   const setView=v=>{view=v;document.body.className=v==='3d'?'v3':'v2';$('vb3').setAttribute('aria-pressed',v==='3d');$('vb2').setAttribute('aria-pressed',v!=='3d');if(v==='3d')V3D.resize();else fit();try{localStorage.setItem('betco-view',v)}catch(e){}};
   if(!ok3){$('vb3').disabled=true;$('vb3').title='المتصفح ده مش بيدعم 3D';setView('2d')}
   else{let sv='3d';try{sv=localStorage.getItem('betco-view')||'3d'}catch(e){}setView(sv)}
@@ -1421,7 +1546,7 @@ load().then(d=>{
       catch(e){if(st)st.textContent='ما اتحفظتش: '+(e.message||e)}
     }
     document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-note-save]');if(b&&window.OWNER)save(+b.dataset.noteSave)});
-    function refresh(){try{if(sel)villaPanel(sel)}catch(e){}GAP.reset();DONE.refresh()}
+    function refresh(){try{if(sel)villaPanel(sel);else if(selP!=null)plotPanel(selP)}catch(e){}GAP.reset();DONE.refresh()}
     async function boot(){
       try{if(window.claude&&claude.use)db=await claude.use('db');else db=window.LDB||null;if(!db)return;
         const q=await db.collection('notes').get();for(const d of q.docs){const x=d.data();const id=+String(d.id||'').replace(/^p/,'');if(x&&!isNaN(id))N[id]=x}

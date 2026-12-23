@@ -1,8 +1,7 @@
 // 3D view of the villas (three.js r147 + OrbitControls, loaded before this file)
 window.V3D = (function () {
   const S = 0.1; // image px -> world units
-  const CL_COLORS = ['#e8a33d', '#3fa7a0', '#7d5bd6', '#d1495b', '#4c8bf5', '#5aa95a', '#c76bd1', '#e07a3f', '#2f9e8f', '#b8a031', '#6f86d6', '#d65f8a', '#4fb0c6', '#a3b83a', '#9a6fd6', '#d98c4a'];
-  let R = null, scene, cam, ctl, wrap, labWrap, villaObjs = {}, labels = [], raf = 0, onPick = null, onHover = null, anim = null, colCache = {}, probe;
+  let offY = 0, R = null, scene, cam, ctl, wrap, labWrap, villaObjs = {}, labels = [], pads = [], pins = [], raf = 0, onPick = null, onHover = null, anim = null, colCache = {}, probe;
 
   function ok() {
     if (!window.THREE || !THREE.OrbitControls) return false;
@@ -45,7 +44,7 @@ window.V3D = (function () {
     if (colCache[css]) return colCache[css];
     probe.style.color = ''; probe.style.color = css;
     const v = getComputedStyle(probe).color;
-    return (colCache[css] = new THREE.Color(v));
+    return (colCache[css] = new THREE.Color(v).convertSRGBToLinear());
   }
 
   function init(el, lab, D, opts) {
@@ -89,18 +88,15 @@ window.V3D = (function () {
     const wallMat = new THREE.MeshStandardMaterial({ map: wallTexture(), roughness: 0.9 });
     const capMat = new THREE.MeshStandardMaterial({ color: '#8b5e3c', roughness: 0.95 });
     const sandMat = new THREE.MeshStandardMaterial({ color: '#ecdcc0', roughness: 1 });
-    const clusters = [...new Set(D.villas.map(v => v.c))].sort((a, b) => a - b);
-    const cIdx = Object.fromEntries(clusters.map((c, i) => [c, i]));
     const VB = {}; for (const v of D.villas) VB[v.n] = v;
 
     // plots: colored rim + sand pad
     for (const p of D.plots) {
       const pts = p.v.flatMap(n => VB[n].poly);
       const h = hull(pts), c = cen(h);
-      const rimMat = new THREE.MeshStandardMaterial({ color: CL_COLORS[cIdx[p.c] % CL_COLORS.length], roughness: 0.8 });
-      scene.add(prism(shrink(h, 1.16, c), 0, 0.35, rimMat));
-      scene.add(prism(shrink(h, 1.1, c), 0, 0.5, sandMat));
-      labels.push({ el: mk('pl', p.v[0] + '–' + p.v[3]), pos: new THREE.Vector3(c[0] * S, 6.2, c[1] * S), kind: 'p' });
+      const rimMat = new THREE.MeshStandardMaterial({ color: '#6b4526', roughness: 0.8 });
+      for (const m of [prism(shrink(h, 1.16, c), 0, 0.35, rimMat), prism(shrink(h, 1.1, c), 0, 0.5, sandMat)]) { m.userData.p = p.id; pads.push(m); scene.add(m); }
+      labels.push({ el: mk('pl', p.v[0] + '–' + p.v[3]), pos: new THREE.Vector3(c[0] * S, 6.2, c[1] * S), kind: 'p', p: p.id });
     }
     // villas
     for (const v of D.villas) {
@@ -114,13 +110,17 @@ window.V3D = (function () {
       const annexRoof = prism(shrink(annexB, 1.06), 5.28, 0.22, roofMat);
       for (const m of [body, roof, annex, annexRoof]) { m.userData.n = v.n; g.add(m); }
       scene.add(g);
-      villaObjs[v.n] = { g, roofMat, body, annex, mats: [roofMat] };
+      villaObjs[v.n] = { g, roofMat, c: cen(v.poly) };
     }
+    // white pins over the selected villa(s)
+    const pinGeo = new THREE.ConeGeometry(0.9, 2.4, 4); pinGeo.rotateX(Math.PI);
+    const pinMat = new THREE.MeshBasicMaterial({ color: '#ffffff' });
+    for (let i = 0; i < 4; i++) { const m = new THREE.Mesh(pinGeo, pinMat); m.visible = false; scene.add(m); pins.push(m); }
     // cluster pills
     const cl = {}; for (const v of D.villas) (cl[v.c] || (cl[v.c] = [])).push(cen(v.poly));
     for (const [c, P] of Object.entries(cl)) {
       const m = cen(P);
-      const el = mk('cp', 'Cluster ' + c); el.style.background = CL_COLORS[cIdx[c] % CL_COLORS.length];
+      const el = mk('cp', 'Cluster ' + c);
       labels.push({ el, pos: new THREE.Vector3(m[0] * S, 11, m[1] * S), kind: 'c', c: +c });
     }
 
@@ -129,18 +129,23 @@ window.V3D = (function () {
     const pickAt = e => {
       const r = R.domElement.getBoundingClientRect();
       ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+      for (const L of labels) { // a tap on a plot's number picks the plot
+        if (L.kind !== 'p' || L.el.style.display === 'none') continue;
+        const b = L.el.getBoundingClientRect();
+        if (e.clientX > b.left - 5 && e.clientX < b.right + 5 && e.clientY > b.top - 8 && e.clientY < b.bottom + 8) return { p: L.p };
+      }
       ray.setFromCamera(ndc, cam);
-      const hit = ray.intersectObjects(Object.values(villaObjs).map(o => o.g), true)[0];
-      return hit ? hit.object.userData.n : null;
+      const hit = ray.intersectObjects([...Object.values(villaObjs).map(o => o.g), ...pads], true)[0];
+      return hit ? hit.object.userData : {};
     };
     R.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
     R.domElement.addEventListener('pointerup', e => {
-      if (down && Math.abs(e.clientX - down[0]) + Math.abs(e.clientY - down[1]) < 6) { const n = pickAt(e); if (n) onPick(n); }
+      if (down && Math.abs(e.clientX - down[0]) + Math.abs(e.clientY - down[1]) < 6) { const { n, p } = pickAt(e); if (n) onPick(n); else if (p != null) opts.pickPlot(p); }
       down = null;
     });
     R.domElement.addEventListener('pointermove', e => {
       const now = performance.now(); if (now - hoverT < 60 || e.buttons) return; hoverT = now;
-      const n = pickAt(e); R.domElement.style.cursor = n ? 'pointer' : 'grab'; onHover(n, e);
+      const { n, p } = pickAt(e); R.domElement.style.cursor = n || p != null ? 'pointer' : 'grab'; onHover(n, e);
     });
     R.domElement.addEventListener('pointerleave', () => onHover(null));
     const ro3 = new ResizeObserver(size); ro3.observe(wrap);
@@ -153,7 +158,7 @@ window.V3D = (function () {
     if (!R) return;
     const w = wrap.clientWidth, h = wrap.clientHeight; if (!w || !h) return;
     R.setSize(w, h, false); R.domElement.style.width = w + 'px'; R.domElement.style.height = h + 'px';
-    cam.aspect = w / h; cam.updateProjectionMatrix();
+    cam.aspect = w / h; cam.setViewOffset(w, h, 0, h * offY, w, h);
   }
   const tmp = () => new THREE.Vector3();
   function placeLabels() {
@@ -184,26 +189,28 @@ window.V3D = (function () {
     const tp = tt.clone().add(dir.multiplyScalar(dist));
     anim = { t0: performance.now(), d: 700, ft: ctl.target.clone(), tt, fp: cam.position.clone(), tp };
   }
-  function paint(fill, sel, dimC, VC) {
+  // sel: villa numbers to mark, dim(n): villas to fade
+  function paint(fill, sel, dim) {
     if (!R) return;
     for (const [n, o] of Object.entries(villaObjs)) {
-      const c = resolve(fill(+n));
-      o.roofMat.color.copy(c);
-      const isSel = +n === sel;
-      o.roofMat.emissive.set(isSel ? '#e3120b' : '#000000');
-      o.roofMat.emissiveIntensity = isSel ? 0.9 : 0;
-      const dim = dimC != null && VC[n] !== dimC;
-      o.roofMat.opacity = dim ? 0.3 : 1;
+      o.roofMat.color.copy(resolve(fill(+n)));
+      const isSel = sel.includes(+n), off = dim(+n);
+      o.roofMat.opacity = off ? 0.3 : 1;
       o.g.position.y = isSel ? 0.6 : 0;
-      o.g.scale.y = dim ? 0.35 : 1;
+      o.g.scale.y = off ? 0.35 : 1;
     }
+    pins.forEach((m, i) => {
+      const o = villaObjs[sel[i]]; m.visible = !!o; if (!o) return;
+      m.position.set(o.c[0] * S, 8.4, o.c[1] * S);
+    });
   }
   return {
-    ok, init, paint,
+    ok, init, paint, hull,
     focusVilla(v) { const c = cen(v.poly); flyTo(c[0], c[1], 55); },
     focusCluster(vs) { const P = vs.flatMap(v => v.poly), xs = P.map(p => p[0]), ys = P.map(p => p[1]); const c = [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2]; const ext = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) * S; flyTo(c[0], c[1], Math.max(60, ext * 1.4)); },
     zoom(f) { if (!R) return; const d = cam.position.clone().sub(ctl.target).multiplyScalar(f); const tp = ctl.target.clone().add(d); anim = { t0: performance.now(), d: 300, ft: ctl.target.clone(), tt: ctl.target.clone(), fp: cam.position.clone(), tp }; },
     home(D) { const W = D.W * S, Hh = D.H * S; anim = { t0: performance.now(), d: 700, ft: ctl.target.clone(), tt: new THREE.Vector3(W / 2, 0, Hh / 2), fp: cam.position.clone(), tp: new THREE.Vector3(W / 2, 230, Hh / 2 + 260) }; },
+    shift(y) { if (y !== offY) { offY = y; size(); } },
     resize: size,
     active: () => !!R
   };
