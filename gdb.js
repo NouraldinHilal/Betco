@@ -141,6 +141,18 @@ const GH={
     if(t)lines.push(p.v[0]+': '+t.replace(/\s*\n\s*/g,' '));
     await put('notes.txt',b64txt(lines.join('\n')+'\n'),'Note for plot '+p.v[0]+'-'+p.v[3]);
   },
+  /* the list of requests to raise lives on its own branch, so saving it does not republish the site */
+  async readData(name){const r=await gh('contents/'+name+'?ref=requests&t='+Date.now());if(r.status===404)return null;if(!r.ok)throw new Error('GitHub '+r.status);
+    const j=await r.json();GH.sha[name]=j.sha;return JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\s/g,'')))))},
+  sha:{},
+  async saveData(name,change,msg){
+    for(let k=0;;k++){
+      delete GH.sha[name];const next=change(await GH.readData(name)),sha=GH.sha[name];
+      const r=await gh('contents/'+name,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({message:msg,content:b64txt(JSON.stringify(next,null,1)+'\n'),branch:'requests'},sha?{sha}:{}))});
+      if(r.ok)return next;
+      if((r.status===409||r.status===422)&&k<2)continue; /* saved from another device a moment ago: apply on the newer copy */
+      throw new Error('GitHub '+r.status)}
+  },
   login(){showLogin()},
   logout(){try{localStorage.removeItem(TK)}catch(e){}location.hash='';location.reload()}
 };
@@ -177,7 +189,7 @@ window.addEventListener('DOMContentLoaded',()=>{
 (function(){
   let seen='',last=Date.now(),busy=false;
   for(const e of ['pointerdown','keydown','wheel','touchmove'])addEventListener(e,()=>{last=Date.now()},{passive:true});
-  const open=()=>['ud','kd','hs','rep'].some(i=>{const e=document.getElementById(i);return e&&!e.hidden})||!!document.getElementById('ghL')||/^(TEXTAREA|INPUT)$/.test((document.activeElement||{}).tagName||'');
+  const open=()=>['ud','kd','hs','rep','rq'].some(i=>{const e=document.getElementById(i);return e&&!e.hidden})||!!document.getElementById('ghL')||/^(TEXTAREA|INPUT)$/.test((document.activeElement||{}).tagName||'');
   async function look(){
     if(busy||document.hidden||!/^https?:$/.test(location.protocol))return;busy=true;
     try{const r=await fetch('index.html',{method:'HEAD',cache:'no-store'});const v=r.ok&&r.headers.get('last-modified');

@@ -335,6 +335,28 @@ button.kpi:hover,button.kpi:focus-visible{border-color:var(--ink);transform:tran
 #ud .st{display:inline-block;border-radius:6px;padding:2px 7px;color:#fff;font-weight:700;font-size:12px;background:var(--c)}
 #ud .more{margin:12px auto;display:block}
 #ud .dy{font-weight:700;white-space:nowrap}#ud .dy.late{color:var(--D)}
+#rq{position:fixed;inset:0;z-index:55;background:rgba(3,8,18,.72);display:flex;align-items:flex-start;justify-content:center;padding:4vh 2vw}
+#rq[hidden]{display:none}
+#rq .box{background:var(--bg);border:1px solid var(--line);border-top:5px solid var(--red);border-radius:14px;width:min(860px,100%);max-height:92vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#rq .hd{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line)}
+#rq .hd h2{margin:0;font-size:22px}#rq .hd .n{color:var(--mut)}
+#rq .hd .x{margin-inline-start:auto;font:inherit;font-size:22px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;width:42px;height:42px;cursor:pointer}
+#rq .tb{overflow:auto;padding:14px 18px 18px;display:grid;gap:12px;align-content:start}
+#rq .en{direction:ltr;text-align:left;overflow-wrap:anywhere}
+#rq .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#rq .lb{font-size:13px;color:var(--mut)}
+#rq .chip[aria-pressed=true]{background:var(--red);color:#15110d;border-color:var(--red);font-weight:700}
+#rq textarea,#rq select,#rq input{width:100%;box-sizing:border-box;font:inherit;font-size:15px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+#rq textarea{direction:ltr;text-align:left;min-height:84px;resize:vertical;line-height:1.5}
+#rq .ck{font-size:13px}#rq .ck.ok{color:#5fd07f}#rq .ck.no{color:#ffb454}
+#rq .warn{border-inline-start:4px solid #f7c600;background:var(--card);padding:8px 12px;font-size:14px;border-radius:6px}
+#rq .it{border:1px solid var(--line);border-inline-start:5px solid var(--q);border-radius:10px;padding:10px 12px;display:grid;gap:6px;background:var(--pan)}
+#rq .it small{color:var(--mut)}
+#rq .it .stt{font-size:12px;font-weight:700;border:1px solid var(--q);border-radius:999px;padding:2px 10px}
+#rq .rst{min-height:44px}
+#qc .qi .rb{font:inherit;font-size:12.5px;font-weight:700;min-height:32px;padding:2px 12px;margin-top:4px;border-radius:999px;border:1px solid var(--q);background:none;color:var(--ink);cursor:pointer}
+#qc .qi .rb:hover{background:color-mix(in srgb,var(--q) 30%,transparent)}
+@media(max-width:640px){#rq{padding:0}#rq .box{max-height:100vh;min-height:100vh;border-radius:0}}
 #hs{position:fixed;inset:0;z-index:50;background:rgba(3,8,18,.72);display:flex;align-items:flex-start;justify-content:center;padding:4vh 2vw}
 #hs[hidden]{display:none}
 #hs .box{background:var(--bg);border:1px solid var(--line);border-radius:14px;width:min(1280px,100%);max-height:92vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.5)}
@@ -424,7 +446,7 @@ footer.credit b{color:#d9a874}
 </head>
 <body class="v3">
 <header>
-<div><h1>متابعة ريكوستات المشروع<span id="asof">Log 13-12</span></h1><div class="sub0">مشروع Betco · 300 فيلا · 75 بلوت · 16 كلاستر <span class="by">· تطوير <b>Nouraldin Hilal</b></span></div><div class="htools"><button type="button" class="chip own" id="upB">⬆ تحديث اللوج (Excel)</button><button type="button" class="chip" id="hsBtn">🗂 أرشيف اللوجات</button><input type="file" id="upF" accept=".xlsx,.xls,.xlsm,.csv" hidden><button type="button" class="chip" id="repB">🖨 التقرير الأسبوعي</button><button type="button" class="chip" id="chgB" hidden></button><span class="note" id="upN"></span></div><div id="oldB" hidden></div></div>
+<div><h1>متابعة ريكوستات المشروع<span id="asof">Log 13-12</span></h1><div class="sub0">مشروع Betco · 300 فيلا · 75 بلوت · 16 كلاستر <span class="by">· تطوير <b>Nouraldin Hilal</b></span></div><div class="htools"><button type="button" class="chip own" id="upB">⬆ تحديث اللوج (Excel)</button><button type="button" class="chip own" id="rqB">📤 ريكوستات للرفع</button><button type="button" class="chip" id="hsBtn">🗂 أرشيف اللوجات</button><input type="file" id="upF" accept=".xlsx,.xls,.xlsm,.csv" hidden><button type="button" class="chip" id="repB">🖨 التقرير الأسبوعي</button><button type="button" class="chip" id="chgB" hidden></button><span class="note" id="upN"></span></div><div id="oldB" hidden></div></div>
 <div class="kpis" id="kpis"></div>
 </header>
 <nav class="tabs" role="tablist"><button id="tabMap" role="tab" aria-selected="true">المتابعة على المخطط</button><button id="tabGap" role="tab" aria-selected="false">النواقص لكل بلوت</button><button id="tabDone" role="tab" aria-selected="false">البنود اللي اتقفلت</button><button id="tabPlan" role="tab" aria-selected="false">الخطة الجاية</button><button id="tabCmp" role="tab" aria-selected="false">مقارنة الكلاسترات</button></nav>
@@ -520,6 +542,9 @@ footer.credit b{color:#d9a874}
 <div class="fl"><div class="f"><span>اعرض</span><div id="udF" class="segs"></div></div><span style="flex:1"></span><button type="button" class="chip" id="udC">إلغاء</button><button type="button" class="rst" id="udOK" style="background:var(--A);border-color:var(--A)">✓ اعتمد التحديث</button></div>
 <div class="tb" id="udB"></div>
 </div></div>
+<div id="rq" hidden role="dialog" aria-modal="true" aria-labelledby="rqT"><div class="box">
+<div class="hd"><h2 id="rqT"></h2><span class="n" id="rqN"></span><button type="button" class="x" id="rqX" aria-label="إغلاق">×</button></div>
+<div class="tb" id="rqD"></div></div></div>
 <div id="hs" hidden role="dialog" aria-modal="true" aria-labelledby="hsT"><div class="box">
 <div class="hd" style="--c:var(--ink)"><h2 id="hsT">🗂 أرشيف اللوجات</h2><span class="n" id="hsN"></span><button type="button" class="x" id="hsX" aria-label="إغلاق">×</button></div>
 <div class="tb" id="hsB"></div></div></div>
@@ -537,9 +562,10 @@ footer.credit b{color:#d9a874}
 <script src="three.min.js"></script>
 <script src="OrbitControls.js"></script>
 <script src="v3d.js?v=4ad60557"></script>
-<script src="proc.js?v=5881ebc7"></script>
-<script src="gdb.js?v=5881ebc7"></script>
-<script src="pwa.js?v=5881ebc7"></script>
+<script src="proc.js?v=09a3a8a6"></script>
+<script src="gdb.js?v=09a3a8a6"></script>
+<script src="pwa.js?v=09a3a8a6"></script>
+<script src="raise.js?v=3872fd53"></script>
 <script>
 {
 const PK=['Structure','Architecture','Mechanical','Electrical','Survey'];
@@ -725,7 +751,7 @@ function qCard(){
   const list=()=>{const ws=norm(qText.trim()).split(' ').filter(Boolean);
     // a search looks in the four colours together
     const L=(ws.length?QO:[tab]).flatMap(k=>(k==='r'?[...R.r,...old]:R[k]).map(x=>({...x,k}))).filter(x=>{const h=norm(qName(x)+' '+(x.r?x.r.no+' '+x.r.ds:x.t.g+' '+x.t.ds));return ws.every(w=>h.includes(w))});
-    el.querySelector('.ql').innerHTML=L.map(x=>`<div class="qi" style="--q:${Q4[x.k].c}" title="${esc((x.r||x.t).ds.replace(/_{2,}/g,'…'))}"><div>${esc(qName(x))}</div><small>${x.r?`<b>${x.r.st==='IR'?'In review':x.r.st==='SB'?'Submitted':x.r.st}</b> · ${esc(x.r.no)} · Rev ${x.r.rv}`:esc(x.t.g)}${selP!=null&&x.v.length<4?' · '+x.v.join(', '):''}</small>${x.old?'<em>فيه ريكوست تاني لنفس البند حالته أحسن، فمش محسوب في العدد</em>':''}</div>`).join('')||`<p class="note">${ws.length?'مفيش نتيجة بالاسم ده.':'مفيش حاجة باللون ده.'}</p>`};
+    el.querySelector('.ql').innerHTML=L.map(x=>`<div class="qi" style="--q:${Q4[x.k].c}" title="${esc((x.r||x.t).ds.replace(/_{2,}/g,'…'))}"><div>${esc(qName(x))}</div><small>${x.r?`<b>${x.r.st==='IR'?'In review':x.r.st==='SB'?'Submitted':x.r.st}</b> · ${esc(x.r.no)} · Rev ${x.r.rv}`:esc(x.t.g)}${selP!=null&&x.v.length<4?' · '+x.v.join(', '):''}</small>${x.old?'<em>فيه ريكوست تاني لنفس البند حالته أحسن، فمش محسوب في العدد</em>':''}${RQ.button(x)}</div>`).join('')||`<p class="note">${ws.length?'مفيش نتيجة بالاسم ده.':'مفيش حاجة باللون ده.'}</p>`};
   el.querySelector('.qs').oninput=e=>{qText=e.target.value;list()};
   list();el.hidden=false;$('tip').style.display='none';
 }
@@ -733,7 +759,8 @@ $('q4').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const k=b.
   q4f=mode==='q4'&&q4f===k?null:k;mode='q4';$('mode').value='q4';qTab=null;paint();refreshSide();save();
   const f=$('q4').querySelector(`[data-q="${k}"]`);if(f)f.focus({preventScroll:true})};
 $('qc').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if('x' in d){qOff=true;qCard()}
+  if(d.rq)RQ.fromCard(d.rq);
+  else if('x' in d){qOff=true;qCard()}
   else if('full' in d)$('side').scrollIntoView({behavior:'smooth',block:'start'});
   else if(d.k){qTab=d.k;qText='';qCard()}
   else if(d.v)selectVilla(+d.v);
@@ -1104,6 +1131,140 @@ const DONE=(()=>{
   return {show,openCl(c){cl=c;pl=null;show();$('tabDone').scrollIntoView({block:'start'})},refresh(){C=GAP.data();if(!$('doneView').hidden)render()},open(pid){cl=D.plots[pid].c;pl=pid;show();$('tabDone').scrollIntoView({block:'start'});setTimeout(()=>{const k=$('kDet').querySelector('.kpl');k&&k.scrollIntoView({block:'start'})},50)},init(){if(location.hash==='#done')show()}};
 })();
 
+// ---- raising requests from the map (owner only): gray = new request, red = revision -> review the text -> saved list -> uploaded to ACC
+const RQ=(()=>{
+  let M=null,G=null,Q=[],A={},cur=null,ready=false,busy=false;
+  const LS='betco-raise';
+  const gen=()=>{if(!G){M=PROC.make(D);G=RAISE.make(D,M)}return G};
+  const tpl=id=>D.tpl.find(t=>t.id===id);
+  const vtxt=v=>v.length===4?v[0]+'–'+v[3]:v.join(', ');
+  const git=()=>!!(window.GH&&GH.on);
+  async function load(){
+    try{if(git()){Q=(await GH.readData('queue.json'))||[];A=(await GH.readData('attachments.json'))||{}}
+      else Q=JSON.parse(localStorage.getItem(LS)||'[]');ready=true}
+    catch(e){$('upN').textContent='⚠ ما قدرتش أفتح قايمة الريكوستات: '+(e.message||e)}
+    badge();
+  }
+  // change(list) -> new list, applied on the copy that is on GitHub right now
+  async function commit(change,msg){
+    if(git())Q=await GH.saveData('queue.json',c=>change(c||[]),msg);
+    else{Q=change(Q);localStorage.setItem(LS,JSON.stringify(Q))}
+    badge();qCard();
+  }
+  const base=no=>String(no).replace(/-0\d$/,'');
+  // the daily log shows it: nothing to tick by hand
+  function inLog(q){
+    if(q.kind==='rev'&&!/unspecified/i.test(q.no))return D.reqs.find(r=>base(r.no)===base(q.no)&&!(r.no===q.no&&r.st===q.was&&r.rv===q.rv));
+    return D.reqs.find(r=>r.ts.includes(q.t)&&q.v.every(n=>r.v.includes(n))&&r.sd&&r.sd>=q.at.slice(0,10)&&r.st!=='C');
+  }
+  const state=q=>inLog(q)?'log':q.sent?'sent':'wait';
+  const ST={wait:['مستني الرفع على ACC','#f7c600'],sent:['اترفع على ACC','#4c8bf5'],log:['ظهر في اللوج ✓','#22a447']};
+  const waiting=()=>Q.filter(q=>state(q)==='wait');
+  function badge(){$('rqB').textContent='📤 ريكوستات للرفع'+(waiting().length?' ('+waiting().length+')':'')}
+  const queued=(t,vs,no)=>Q.find(q=>state(q)!=='log'&&(no?q.no===no&&q.kind==='rev':q.kind==='new'&&q.t===t&&q.v.some(n=>vs.includes(n))));
+  function button(x){
+    if(!window.OWNER||!ready||x.old||(x.k!=='n'&&x.k!=='r'))return '';
+    if(x.k==='r'){const i=D.reqs.indexOf(x.r);return queued(null,[],x.r.no)&&!/unspecified/i.test(x.r.no)?'<em>في قايمة الرفع</em>':`<button type="button" class="rb" data-rq="r${i}">↻ قدّم ريفجن</button>`}
+    return queued(x.t.id,x.v)?'<em>في قايمة الرفع</em>':`<button type="button" class="rb" data-rq="n${x.t.id}">＋ قدّم ريكوست</button>`;
+  }
+  function fromCard(k){
+    const id=+k.slice(1);
+    if(k[0]==='r'){const r=D.reqs[id];cur={kind:'rev',t:r.ts[0],r,v:r.v.slice(),texts:[r.ds],pk:r.pk};}
+    else{
+      const t=tpl(id),p=D.plots[selP!=null?selP:D.V[sel].p],I=gen().info(t);
+      const free=p.v.filter(n=>QI[n].n.some(x=>x.t.id===id));
+      cur={kind:'new',t:id,plot:p,scope:I.scope,v:I.scope==='villa'&&sel?[sel]:free,alt:0};fresh();
+    }
+    review();
+  }
+  const sets=()=>cur.scope==='villa'?cur.v.map(n=>[n]):[cur.v];
+  function fresh(){
+    const t=tpl(cur.t);cur.d=cur.v.length?sets().map(v=>gen().describe(t,v)):[];
+    cur.pk=cur.d.length?cur.d[0].pk:t.pk;cur.texts=cur.d.map(d=>(d.alts[cur.alt]||d).ds);
+  }
+  function checkLine(i){
+    const v=cur.kind==='rev'?cur.v:sets()[i],t=tpl(cur.t);if(!t)return '';
+    const c=gen().check(cur.texts[i],t,v,cur.pk);
+    return c.okV&&c.okT?'<span class="ck ok">✓ الوصف مطابق للبند والفلل</span>':`<span class="ck no">⚠ ${c.okV?'':'الفلل في الوصف: '+(c.villas.length>8?c.villas.length+' فيلا':c.villas.join(', ')||'مفيش')+'. '}${c.okT?'':'الوصف بيتقري كبند تاني: '+esc((tpl(c.ts[0])||{}).sn||'غير معروف')+'.'}</span>`;
+  }
+  const files=(t,pk)=>[...(A[t]||[]),...(A[pk]||[])];
+  function review(){
+    const t=tpl(cur.t),rev=cur.kind==='rev';let h='';
+    $('rqT').textContent=rev?'مراجعة الريفجن':'مراجعة ريكوست جديد';$('rqN').textContent='';
+    h+=`<div><div class="en"><b>${esc(t?t.sn:cur.r.ds)}</b></div><small class="lb">${PKA[cur.pk]||esc(cur.pk)}${cur.d&&cur.d[0]&&cur.d[0].cpr?' · ريكوست صب (CPR)':''} · كلاستر ${D.V[cur.v[0]]?D.V[cur.v[0]].c:cur.plot?cur.plot.c:''}</small></div>`;
+    if(rev){
+      h+=`<div class="warn">الريكوست <bdi>${esc(cur.r.no)}</bdi> حالته ${esc(SL[cur.r.st]||cur.r.st)} و Rev ${cur.r.rv}. ${cur.r.st==='C'?'مفتوح على ACC ومستني التقديم.':'مقفول على ACC، فالريفجن هيتعمل عليه وقت الرفع.'}</div>`;
+    }else{
+      h+=`<div><div class="lb">الفلل</div><div class="row">${cur.plot.v.map(n=>`<button type="button" class="chip" data-a="v" data-v="${n}" aria-pressed="${cur.v.includes(n)}">${n}</button>`).join('')}</div></div>
+<div><div class="lb">طريقة التقديم (المختار هو المعتاد للبند ده)</div><div class="row"><button type="button" class="chip" data-a="scope" data-s="plot" aria-pressed="${cur.scope==='plot'}">ريكوست واحد للفلل المختارة</button><button type="button" class="chip" data-a="scope" data-s="villa" aria-pressed="${cur.scope==='villa'}">ريكوست لكل فيلا</button></div></div>`;
+      const has=cur.v.filter(n=>!QI[n].n.some(x=>x.t.id===cur.t)&&(byV[n]||[]).some(r=>r.ts.includes(cur.t)));
+      if(has.length)h+=`<div class="warn">الفلل ${has.join(', ')} ليها ريكوست قديم على نفس البند.</div>`;
+      const al=cur.d[0]?cur.d[0].alts:[];
+      if(al.length>1)h+=`<label><span class="lb">الصياغة (من ريكوستات قديمة لنفس البند)</span><select id="rqAlt" class="en">${al.map((a,i)=>`<option value="${i}" ${i===cur.alt?'selected':''}>${esc(a.ds)}</option>`).join('')}</select></label>`;
+      if(cur.d[0]&&!cur.d[0].from)h+='<div class="warn">مفيش ريكوست قديم للبند ده، فالوصف من قايمة البنود. راجعه كويس.</div>';
+    }
+    h+=cur.texts.map((x,i)=>`<div><label class="lb" for="rqX${i}">Description${cur.texts.length>1?' · فيلا '+cur.v[i]:''}</label><textarea id="rqX${i}" data-i="${i}">${esc(x)}</textarea><div id="rqC${i}">${checkLine(i)}</div></div>`).join('')||'<p class="note">اختار فيلا واحدة على الأقل.</p>';
+    const F=files(cur.t,cur.pk);
+    h+=`<div><div class="lb">المرفقات</div>${F.length?F.map(f=>`<div class="en">📎 ${esc(f.n)}</div>`).join(''):'<div>لسه مفيش مرفقات متسجلة للبند ده.</div>'}</div>
+<label><span class="lb">ملاحظة ليك (مش بتترفع على ACC)</span><input id="rqNote" value="${esc(cur.note||'')}"></label>
+<div class="row"><button type="button" class="rst" data-a="save" ${cur.texts.length?'':'disabled'}>اعتمد واحفظ${cur.texts.length>1?' '+cur.texts.length+' ريكوستات':''}</button><button type="button" class="chip" data-a="close">إلغاء</button><span class="note" id="rqM">${git()?'':'هيتحفظ على الجهاز ده بس، لأنك مش داخل بمفتاح المالك.'}</span></div>`;
+    $('rqD').innerHTML=h;$('rq').hidden=false;
+  }
+  function list(){
+    cur=null;$('rqT').textContent='📤 ريكوستات للرفع';$('rqN').textContent=waiting().length+' مستني';
+    const L=Q.slice().reverse();
+    $('rqD').innerHTML=(waiting().length?`<div class="row"><button type="button" class="rst" data-a="copy">انسخ تعليمات الرفع لـ Claude في كروم</button><span class="note" id="rqM"></span></div>`:'')+(L.map(q=>{const s=state(q),l=inLog(q);
+      return `<div class="it" style="--q:${ST[s][1]}"><div class="row"><span class="stt">${ST[s][0]}</span><b>${q.kind==='rev'?'ريفجن':'جديد'}</b><small>كلاستر ${q.cl} · <bdi>${vtxt(q.v)}</bdi> · ${esc(PKA[q.pk]||q.pk)} · ${q.at.slice(0,10)}</small></div>
+<div class="en"><b>${esc(q.sn)}</b>${q.kind==='rev'?` <small>${esc(q.no)}</small>`:''}</div><div class="en">${esc(q.ds)}</div>${l?`<small class="en">${esc(l.no)} · ${esc(l.st)}</small>`:''}${q.note?`<small>📝 ${esc(q.note)}</small>`:''}
+${s==='log'?'':`<div class="row">${s==='wait'?`<button type="button" class="chip" data-a="sent" data-id="${q.id}">علّم إنه اترفع</button>`:`<button type="button" class="chip" data-a="unsent" data-id="${q.id}">رجّعه مستني</button>`}<button type="button" class="chip" data-a="del" data-id="${q.id}">شيله من القايمة</button></div>`}</div>`}).join('')||'<p class="note">القايمة فاضية. اضغط على فيلا أو بلوت في الخريطة، ومن اللون الرمادي أو الأحمر اختار البند وقدّمه.</p>');
+    $('rq').hidden=false;
+  }
+  function prompt(){
+    const W=waiting();
+    return `In Autodesk Construction Cloud (Submittals), enter the ${W.length} request(s) below for this project.
+Rules:
+- Copy each Description exactly as written. Do not change villa or cluster numbers.
+- NEW: create a new item in the given package. Before you start, open the latest existing item of the same package and use the same settings (type, spec section, manager, reviewers).
+- REVISION: open the existing item by its number and submit its next revision. Do not create a new item.
+- Attach the files listed for the item. If a file is missing, skip that item and tell me.
+- Fill in the first item, then stop and show it to me before you submit it. Continue only after I approve.
+- At the end, list the ACC number of every item.
+
+${W.map((q,i)=>`${i+1}. ${q.kind==='rev'?'REVISION of '+q.no+' (current status '+q.was+', Rev '+q.rv+')':'NEW'+(q.cpr?' (concrete pouring request, CPR)':'')}
+Package: ${q.pk}
+Description: ${q.ds}
+Attachments: ${files(q.t,q.pk).map(f=>f.n).join('; ')||'none listed'}`).join('\n\n')}`;
+  }
+  async function act(b){
+    const a=b.dataset.a,m=t=>{const e=$('rqM');if(e)e.textContent=t};
+    if(a==='close')return close();
+    if(a==='v'){const n=+b.dataset.v;cur.v=cur.v.includes(n)?cur.v.filter(x=>x!==n):[...cur.v,n].sort((x,y)=>x-y);keep();fresh();return review()}
+    if(a==='scope'){cur.scope=b.dataset.s;keep();fresh();return review()}
+    if(a==='copy'){try{await navigator.clipboard.writeText(prompt());m('اتنسخت ✓ افتح ACC في كروم والصقها لـ Claude')}catch(e){m('النسخ مش متاح في المتصفح ده')}return}
+    if(busy)return;busy=true;b.disabled=true;
+    try{
+      if(a==='save'){
+        const t=tpl(cur.t),rev=cur.kind==='rev',at=new Date().toISOString(),note=$('rqNote').value.trim();m('جاري الحفظ…');
+        const add=cur.texts.map((ds,i)=>{const v=rev?cur.v:sets()[i];return Object.assign({id:Date.now().toString(36)+i,kind:cur.kind,t:cur.t,sn:t?t.sn:'',pk:cur.pk,v,cl:v.length?D.V[v[0]].c:null,ds:ds.replace(/\s+/g,' ').trim(),note,at},rev?{no:cur.r.no,rv:cur.r.rv,was:cur.r.st}:{cpr:!!cur.d[i].cpr})});
+        if(add.some(q=>!q.ds))throw new Error('فيه وصف فاضي');
+        await commit(L=>[...L,...add],'Request ready: '+add[0].sn+' '+vtxt(cur.v));list();
+      }else{
+        const id=b.dataset.id;m('جاري الحفظ…');
+        if(a==='del'&&b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='متأكد؟ اضغط تاني';return}
+        await commit(L=>a==='del'?L.filter(q=>q.id!==id):L.map(q=>q.id===id?{...q,sent:a==='sent'?new Date().toISOString():undefined}:q),'Requests list updated');list();
+      }
+    }catch(e){m('⚠ ما اتحفظش: '+(e.message||e))}finally{busy=false;b.disabled=false}
+  }
+  const keep=()=>{const n=$('rqNote');if(n)cur.note=n.value};
+  function close(){$('rq').hidden=true;cur=null}
+  $('rqB').onclick=list;$('rqX').onclick=close;
+  $('rqD').onclick=e=>{const b=e.target.closest('[data-a]');if(b)act(b)};
+  $('rqD').oninput=e=>{const i=e.target.dataset.i;if(i!=null){cur.texts[+i]=e.target.value;$('rqC'+i).innerHTML=checkLine(+i)}};
+  $('rqD').onchange=e=>{if(e.target.id==='rqAlt'){cur.alt=+e.target.value;keep();fresh();review()}};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rq').hidden)close()});
+  return {load,button,fromCard,prompt};
+})();
+
 const VIEWS={map:['mapView','tabMap'],gap:['gapView','tabGap'],done:['doneView','tabDone'],plan:['planView','tabPlan'],cmp:['cmpView','tabCmp']};
 function setTab(n){for(const k in VIEWS){$(VIEWS[k][0]).hidden=k!==n;$(VIEWS[k][1]).setAttribute('aria-selected',k===n)}try{history.replaceState(null,'',n==='map'?location.pathname+location.search:'#'+n)}catch(_){}}
 function save(){try{localStorage.setItem('betco-ui',JSON.stringify({pk,mode,tsel,grp,mv:2}))}catch(e){}}
@@ -1432,6 +1593,7 @@ load().then(d=>{
     let o=false;
     try{if(window.claude&&claude.use){const u=await claude.use('user');o=!!(u&&await u.isOwner())}else o=!!(window.GH&&await GH.check())}catch(e){o=false}
     window.OWNER=o;document.documentElement.classList.toggle('owner',o);
+    if(o)RQ.load().then(()=>qCard());
     try{NOTES.refresh()}catch(e){}
   }
 
