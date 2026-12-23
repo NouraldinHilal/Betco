@@ -129,6 +129,11 @@ const GH={
     if(t)lines.push(p.v[0]+': '+t.replace(/\s*\n\s*/g,' '));
     await put('notes.txt',b64txt(lines.join('\n')+'\n'),'Note for plot '+p.v[0]+'-'+p.v[3]);
   },
+  /* raise list (queue.json): the owner reads the live copy, everyone else the published one */
+  async getQueue(){
+    if(await GH.check()){const r=await gh('contents/queue.json?ref=main&t='+Date.now(),{headers:{Accept:'application/vnd.github.raw'}});if(r.status===404)return '[]';if(!r.ok)throw new Error('GitHub '+r.status);return (await r.text())||'[]'}
+    const r=await fetch('queue.json?t='+Math.floor(Date.now()/60000));return r.ok?(await r.text())||'[]':'[]'},
+  setQueue(txt){return put('queue.json',b64txt(txt+'\n'),'Raise list update')},
   login(){showLogin()},
   logout(){try{localStorage.removeItem(TK)}catch(e){}location.hash='';location.reload()}
 };
@@ -163,9 +168,10 @@ window.addEventListener('DOMContentLoaded',()=>{
 
 let ready=null;
 window.LDB={
-  doc(p){return {get:async()=>{if(p.startsWith('log'))await (ready||(ready=build()));const v=docs.get(p);return {exists:v!==undefined,data:()=>v}},
+  doc(p){return {get:async()=>{if(p==='rq/q'){const t=await GH.getQueue();return {exists:true,data:()=>({items:t})}}if(p.startsWith('log'))await (ready||(ready=build()));const v=docs.get(p);return {exists:v!==undefined,data:()=>v}},
     set:async v=>{if(!GH.on)throw new Error('التعديل للمالك بس');
       if(p==='log/meta')return GH.setCurrent(v.cur);
+      if(p==='rq/q')return GH.setQueue(v.items);
       const m=p.match(/^notes\/p(\d+)$/);if(m)return GH.setNote(+m[1],v.t||'');
       throw new Error('مش مدعوم')}}},
   collection(c){return {get:async()=>{
