@@ -537,9 +537,9 @@ footer.credit b{color:#d9a874}
 <script src="three.min.js"></script>
 <script src="OrbitControls.js"></script>
 <script src="v3d.js?v=4ad60557"></script>
-<script src="proc.js?v=28fceede"></script>
-<script src="gdb.js?v=28fceede"></script>
-<script src="pwa.js?v=28fceede"></script>
+<script src="proc.js?v=efeaa866"></script>
+<script src="gdb.js?v=efeaa866"></script>
+<script src="pwa.js?v=efeaa866"></script>
 <script>
 {
 const PK=['Structure','Architecture','Mechanical','Electrical','Survey'];
@@ -1369,7 +1369,7 @@ load().then(d=>{
       $('hsN').textContent=V.length+' نسخة';
       $('hsB').innerHTML=`<table><thead><tr><th>اللوج</th><th>الملف</th><th>ريكوستات</th><th>نسبة الإقفال</th><th>التغيير عن اللي قبله</th><th></th></tr></thead><tbody>${V.map(v=>{const s=parse(v.stats)||{};const d=parse(v.diff)||(v.ver===D.curVer?D.diff:null);
         const tag=v.ver===cur?'<span class="st" style="--c:var(--A)">الحالية</span>':(viewing&&viewing.ver===v.ver?'<span class="st" style="--c:var(--IR)">مفتوحة</span>':'');
-        return `<tr><td style="white-space:nowrap"><b>Log ${esc(v.asof)}</b> ${tag}</td><td class="ds">${esc(v.file||'')}</td><td>${(v.count||s.n||0).toLocaleString('en')}</td><td><b>${s.all!=null?Math.round(s.all*100)+'%':'—'}</b></td><td>${d&&d.n?`${d.n[0]} جديد · ${d.n[1]} اتغير · ${d.n[2]} اتشال`:'—'}</td><td style="white-space:nowrap"><button type="button" class="chip" data-v="${esc(v.ver)}" data-a="view">اعرض</button>${window.OWNER&&v.ver!==cur?` <button type="button" class="chip own" data-v="${esc(v.ver)}" data-a="cur">اعتمدها حالية</button>`:''}</td></tr>`}).join('')}</tbody></table><p class="note" style="padding:8px 18px">كل لوج بيترفع بيتحفظ هنا ومبيتمسحش. "اعرض" بتفتح النسخة عندك إنت بس، والنسخة الحالية هي أحدث لوج.</p>`;
+        return `<tr><td style="white-space:nowrap"><b>Log ${esc(v.asof)}</b> ${tag}</td><td class="ds">${esc(v.file||'')}</td><td>${(v.count||s.n||0).toLocaleString('en')}</td><td><b>${s.all!=null?Math.round(s.all*100)+'%':'—'}</b></td><td>${d&&d.n?`${d.n[0]} جديد · ${d.n[1]} اتغير · ${d.n[2]} اتشال`:'—'}</td><td style="white-space:nowrap"><button type="button" class="chip" data-v="${esc(v.ver)}" data-a="view">اعرض</button>${window.OWNER&&v.ver!==cur?` <button type="button" class="chip own" data-v="${esc(v.ver)}" data-a="cur">اعتمدها حالية</button>`:''}</td></tr>`}).join('')}</tbody></table><p class="note" style="padding:8px 18px">كل لوج بيترفع بيتحفظ هنا ومبيتمسحش. "اعرض" بتفتح النسخة عندك إنت بس، والنسخة الحالية هي أحدث لوج. من اللوجات القديمة بيظهر واحد لكل أسبوع، والباقي محفوظ على GitHub.</p>`;
       $('hs').hidden=false;
     }
     $('hsBtn').onclick=hist;
@@ -1393,7 +1393,7 @@ load().then(d=>{
         if(cur!==D.curVer){const v=versions().find(x=>x.ver===cur);if(v){await showVer(v);viewing=null;banner()}}
       }catch(e){$('upN').textContent='⚠ ما قدرتش أحمّل الأرشيف: '+(e.message||e)}
     }
-    return {boot,versions,parse};
+    return {boot,versions,parse,more(L){for(const x of L)remote.push(Object.assign(x,{stats:parse(x.stats)}));TREND()}};
   })();
   window.UP=UP;
 

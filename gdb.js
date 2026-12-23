@@ -47,33 +47,39 @@ function diff(oldK,newK){const m=new Map(oldK.map(x=>[x[0],x]));const nw=[],ch=[
   const rm=oldK.filter(x=>!seen.has(x[0]));
   return {nw:nw.slice(0,1500).map(x=>[x[3],x[1],x[4]]),ch:ch.slice(0,1500),rm:rm.slice(0,500).map(x=>[x[3],x[1],x[4]]),n:[nw.length,ch.length,rm.length]};}
 const dmy=s=>s.slice(8,10)+'-'+s.slice(5,7)+'-'+s.slice(0,4);
+/* date written in the file name: 23-12-2026 or 2026-12-23 */
+function nameDay(n){let m=n.match(/(\d{4})[-_. ](\d{1,2})[-_. ](\d{1,2})(?!\d)/);if(m)m=[0,m[1],m[2],m[3]];else{m=n.match(/(?:^|\D)(\d{1,2})[-_. ](\d{1,2})[-_. ](\d{4})/);if(m)m=[0,m[3],m[2],m[1]]}
+  if(!m)return '';const d=m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');return isNaN(Date.parse(d))?'':d}
 async function build(){
   const D=window.__D;if(!D)throw new Error('no data');
   let files=[];try{files=await list('logs')}catch(e){note('⚠ ما قدرتش أقرا فولدر اللوجات دلوقتي، ظاهر آخر نسخة مدمجة.');return}
   const cur=files.find(f=>/^current\.txt$/i.test(f.name));
-  const xs=files.filter(f=>f.type==='file'&&/\.(xlsx|xlsm|xls|csv)$/i.test(f.name)).sort((a,b)=>a.name.localeCompare(b.name));
+  const xs=files.filter(f=>f.type==='file'&&/\.(xlsx|xlsm|xls|csv)$/i.test(f.name)).map(f=>({f,day:nameDay(f.name)}))
+    .sort((a,b)=>a.day.localeCompare(b.day)||a.f.name.localeCompare(b.f.name));
+  let pin='';if(cur){try{pin=(await (await fetch(cur.download_url)).text()).trim()}catch(e){}}
+  /* a new log lands every day, so: the newest two open the page, then one per week of the older ones is added behind it */
+  const dated=xs.filter(x=>x.day),first=new Set([...xs.filter(x=>!x.day).slice(-3),...dated.slice(-2),...xs.filter(x=>x.f.name===pin)]);
+  const wk=new Map();for(const x of dated)if(!first.has(x))wk.set(Math.floor((Date.parse(x.day)/864e5+4)/7),x);
+  const later=[...wk.values()].slice(-12);
+  const curD=D.hist.slice(-1)[0],builtK=D.reqs.map(r=>[KEY(r),r.st,r.rv==null?null:r.rv,r.no,r.ds]);
   const got=[];
-  for(let i=0;i<xs.length;i++){const f=xs[i];
-    note(`جاري قراءة اللوجات… ${i+1} من ${xs.length}`);
+  const take=async x=>{const f=x.f;
     try{const o=await readOne(f,D);
-      if(D.hist.some(h=>h.date===o.date&&h.stats&&h.stats.n===o.rows.length))continue; /* same as a built-in log */
-      got.push({f,o});}catch(e){console.warn(f.name,e)}}
-  got.sort((a,b)=>(a.o.date||'').localeCompare(b.o.date||'')||a.f.name.localeCompare(b.f.name));
-  let prevK=D.reqs.map(r=>[KEY(r),r.st,r.rv==null?null:r.rv,r.no,r.ds]);const curD=D.hist.slice(-1)[0];
-  const metas=[];
-  got.forEach(({f,o},i)=>{
-    const ver='g'+f.sha.slice(0,10),date=o.date&&o.date>=curD.date?o.date:(o.date||new Date().toISOString().slice(0,10));
-    const at=date+'T12:00:'+String(i).padStart(2,'0')+'Z';
-    const dz=Object.assign(diff(prevK,o.k),{at:dmy(date)});prevK=o.k;
-    docs.set(`logs/${ver}/chunks/c0`,{rows:JSON.stringify(o.rows)});
-    const m={ver,asof:dmy(date),date,at,file:f.name,n:1,count:o.rows.length,stats:JSON.stringify(o.stats),diff:JSON.stringify(dz)};
-    metas.push(m);fmap[ver]=f.name;
-  });
-  cols.logs=metas.map(m=>({id:m.ver,data:()=>m}));
-  let curVer=metas.length?metas[metas.length-1].ver:null;
-  if(cur){try{const t=(await (await fetch(cur.download_url)).text()).trim();
-    const hit=xs.find(f=>f.name===t);if(hit){const v='g'+hit.sha.slice(0,10);if(metas.some(m=>m.ver===v))curVer=v}
-    const b=D.hist.find(h=>h.file===t||h.date===t||h.asof===t);if(b)curVer=b.ver;}catch(e){}}
+      if(D.hist.some(h=>h.date===o.date&&h.stats&&h.stats.n===o.rows.length))return; /* same as a built-in log */
+      const ver='g'+f.sha.slice(0,10),date=o.date||x.day||new Date().toISOString().slice(0,10);
+      docs.set(`logs/${ver}/chunks/c0`,{rows:JSON.stringify(o.rows)});fmap[ver]=f.name;
+      const m={ver,asof:dmy(date),date,at:date+'T12:'+String(xs.indexOf(x)).padStart(5,'0'),file:f.name,n:1,count:o.rows.length,stats:JSON.stringify(o.stats),diff:null};
+      got.push({m,k:o.k});return m;
+    }catch(e){console.warn(f.name,e)}};
+  const link=()=>{got.sort((a,b)=>(a.m.date+a.m.at).localeCompare(b.m.date+b.m.at));let pk=builtK;
+    for(const g of got){if(g.m.date>=curD.date){g.m.diff=JSON.stringify(Object.assign(diff(pk,g.k),{at:g.m.asof}));pk=g.k}}};
+  let i=0;for(const x of first){note(`جاري قراءة اللوجات… ${++i} من ${first.size}`);await take(x)}
+  link();
+  cols.logs=got.map(g=>({id:g.m.ver,data:()=>g.m}));
+  let curVer=got.length?got[got.length-1].m.ver:null;
+  if(pin){const g=got.find(g=>g.m.file===pin);if(g)curVer=g.m.ver;
+    const b=D.hist.find(h=>h.file===pin||h.date===pin||h.asof===pin);if(b)curVer=b.ver}
+  if(later.length)setTimeout(async()=>{const add=[];for(const x of later){const m=await take(x);if(m)add.push(m)}link();if(add.length&&window.UP&&UP.more)UP.more(add)},3000);
   if(curVer)docs.set('log/meta',{cur:curVer});
   note('');
 }
@@ -160,6 +166,23 @@ window.addEventListener('DOMContentLoaded',()=>{
   GH.check().then(ok=>{if(!ok)return;const h=document.querySelector('.htools');if(!h)return;
     const b=document.createElement('button');b.type='button';b.className='chip';b.textContent='🔓 خروج المالك';b.onclick=()=>GH.logout();h.appendChild(b)});
 });
+
+/* a page left open picks up a new log by itself: every push republishes the site, which changes Last-Modified */
+(function(){
+  let seen='',last=Date.now(),busy=false;
+  for(const e of ['pointerdown','keydown','wheel','touchmove'])addEventListener(e,()=>{last=Date.now()},{passive:true});
+  const open=()=>['ud','kd','hs','rep'].some(i=>{const e=document.getElementById(i);return e&&!e.hidden})||!!document.getElementById('ghL')||/^(TEXTAREA|INPUT)$/.test((document.activeElement||{}).tagName||'');
+  async function look(){
+    if(busy||document.hidden||!/^https?:$/.test(location.protocol))return;busy=true;
+    try{const r=await fetch('index.html',{method:'HEAD',cache:'no-store'});const v=r.ok&&r.headers.get('last-modified');
+      if(v){if(!seen)seen=v;else if(v!==seen){
+        if(!open()&&Date.now()-last>60000)return location.reload();
+        if(!document.getElementById('newB')){const h=document.querySelector('.htools');if(h){const b=document.createElement('button');b.type='button';b.id='newB';b.className='chip';b.style.borderColor='var(--A)';b.textContent='⬇ نزل تحديث جديد، اضغط لعرضه';b.onclick=()=>location.reload();h.prepend(b)}}
+      }}
+    }catch(e){}finally{busy=false}
+  }
+  look();setInterval(look,3e5);document.addEventListener('visibilitychange',look);
+})();
 
 let ready=null;
 window.LDB={
