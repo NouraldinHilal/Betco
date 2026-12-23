@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#15110d">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Betco">
 <meta name="author" content="Nouraldin Hilal">
 <meta name="copyright" content="© 2026 Nouraldin Hilal. All rights reserved.">
@@ -825,7 +825,7 @@ function showCluster(c){selC=c;sel=null;clusterPanel(c);paint();$('clS').value=c
   const vs=D.villas.filter(v=>v.c===c).flatMap(v=>v.poly);const xs=vs.map(p=>p[0]),ys=vs.map(p=>p[1]);const x0=Math.min(...xs)-80,x1=Math.max(...xs)+80,y0=Math.min(...ys)-80,y1=Math.max(...ys)+80;
   const R=svg.getBoundingClientRect();const s=Math.max((x1-x0)/R.width,(y1-y0)/R.height);vb={w:R.width*s,h:R.height*s,x:(x0+x1)/2-R.width*s/2,y:(y0+y1)/2-R.height*s/2};setVB()}
 $('pkS').onchange=e=>{pk=e.target.value;if(grp&&!D.tpl.some(t=>gk(t)===grp&&(pk==='all'||t.pk===pk))){grp='';tsel=null}pickLabel();paint();refreshSide();save()};
-$('clS').onchange=e=>{const v=e.target.value;if(v)showCluster(+v);else{selC=null;fit();paint();refreshSide()}if(BN.on)BN.setOn(true)};
+$('clS').onchange=e=>{const v=e.target.value;if(v)showCluster(+v);else{selC=null;fit();paint();refreshSide()}BN.sync()};
 $('mode').onchange=e=>{mode=e.target.value;paint();refreshSide();save()};
 $('reset').onclick=()=>{if(view==='3d')V3D.home(D);pk='all';grp='';tsel=null;sel=null;selC=null;mode='up';$('mode').value='up';if(window.BN)BN.clear();$('q').value='';pkOptions();clOptions();pickLabel();fit();paint();intro();save()};
 function refreshSide(){ if(sel) villaPanel(sel); else if(selC!=null) clusterPanel(selC); else intro(); }
@@ -1855,7 +1855,7 @@ load().then(d=>{
         else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}s.textContent='✓ تم'}catch(e){s.textContent=e&&e.code==='declined'?'اتلغى':'⚠ ما اتحفظش'}};
 
     reset();
-    return {get on(){return on},fill,legend,tip,pass,draw,click,villaTop,revBtn,setOn,boot,text,waitN:i=>D.villas.filter(v=>waitOn(v.n,i).length).length,clear(){hl=null;for(const k in flt)flt[k]=1},
+    return {get on(){return on},fill,legend,tip,pass,draw,click,sync(){if(on)panel()},villaTop,revBtn,setOn,boot,text,waitN:i=>D.villas.filter(v=>waitOn(v.n,i).length).length,clear(){hl=null;for(const k in flt)flt[k]=1},
       owner(){if(!window.OWNER&&on)GAP.back();if(on)panel()},reset(){reset();mark();if(!$('srchView').hidden)srch();if(on)panel()},init(){if(location.hash==='#search')showS()}};
   })();
   window.BN=BN;BN.init();BN.boot();
