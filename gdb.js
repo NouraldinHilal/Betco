@@ -50,6 +50,13 @@ const dmy=s=>s.slice(8,10)+'-'+s.slice(5,7)+'-'+s.slice(0,4);
 /* date written in the file name: 23-12-2026 or 2026-12-23 */
 function nameDay(n){let m=n.match(/(\d{4})[-_. ](\d{1,2})[-_. ](\d{1,2})(?!\d)/);if(m)m=[0,m[1],m[2],m[3]];else{m=n.match(/(?:^|\D)(\d{1,2})[-_. ](\d{1,2})[-_. ](\d{4})/);if(m)m=[0,m[3],m[2],m[1]]}
   if(!m)return '';const d=m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');return isNaN(Date.parse(d))?'':d}
+/* last log of each week for the 4 weeks before the newest, then the last log of each month for a year (xs sorted by day) */
+function older(xs,newest){
+  const pick=new Map(),t=Date.parse(newest);
+  for(const x of xs){const d=Date.parse(x.day);pick.set((t-d)/864e5<=28?'w'+Math.floor((d/864e5+4)/7):'m'+x.day.slice(0,7),x)}
+  const all=[...pick],m=all.filter(([k])=>k[0]==='m').slice(-12);
+  return [...m,...all.filter(([k])=>k[0]==='w')].map(([,x])=>x);
+}
 async function build(){
   const D=window.__D;if(!D)throw new Error('no data');
   let files=[];try{files=await list('logs')}catch(e){note('⚠ ما قدرتش أقرا فولدر اللوجات دلوقتي، ظاهر آخر نسخة مدمجة.');return}
@@ -57,10 +64,9 @@ async function build(){
   const xs=files.filter(f=>f.type==='file'&&/\.(xlsx|xlsm|xls|csv)$/i.test(f.name)).map(f=>({f,day:nameDay(f.name)}))
     .sort((a,b)=>a.day.localeCompare(b.day)||a.f.name.localeCompare(b.f.name));
   let pin='';if(cur){try{pin=(await (await fetch(cur.download_url)).text()).trim()}catch(e){}}
-  /* a new log lands every day, so: the newest two open the page, then one per week of the older ones is added behind it */
+  /* a new log lands every day, so: the newest two open the page, then a thinned list of the older ones is added behind it */
   const dated=xs.filter(x=>x.day),first=new Set([...xs.filter(x=>!x.day).slice(-3),...dated.slice(-2),...xs.filter(x=>x.f.name===pin)]);
-  const wk=new Map();for(const x of dated)if(!first.has(x))wk.set(Math.floor((Date.parse(x.day)/864e5+4)/7),x);
-  const later=[...wk.values()].slice(-12);
+  const later=older(dated.filter(x=>!first.has(x)),dated.length?dated[dated.length-1].day:'');
   const curD=D.hist.slice(-1)[0],builtK=D.reqs.map(r=>[KEY(r),r.st,r.rv==null?null:r.rv,r.no,r.ds]);
   const got=[];
   const take=async x=>{const f=x.f;
