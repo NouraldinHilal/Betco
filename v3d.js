@@ -1,6 +1,7 @@
 // 3D view of the villas (three.js r147 + OrbitControls, loaded before this file)
 window.V3D = (function () {
   const S = 0.1; // image px -> world units
+  const CL_COLORS = ['#e8a33d', '#3fa7a0', '#7d5bd6', '#d1495b', '#4c8bf5', '#5aa95a', '#c76bd1', '#e07a3f', '#2f9e8f', '#b8a031', '#6f86d6', '#d65f8a', '#4fb0c6', '#a3b83a', '#9a6fd6', '#d98c4a'];
   let R = null, scene, cam, ctl, wrap, labWrap, villaObjs = {}, labels = [], raf = 0, onPick = null, onHover = null, anim = null, colCache = {}, probe;
 
   function ok() {
@@ -30,9 +31,9 @@ window.V3D = (function () {
   function wallTexture() {
     const c = document.createElement('canvas'); c.width = 128; c.height = 128;
     const x = c.getContext('2d');
-    x.fillStyle = '#eef1f5'; x.fillRect(0, 0, 128, 128);
-    x.fillStyle = '#cbd5e1'; x.fillRect(0, 60, 128, 6);
-    x.fillStyle = '#64748b';
+    x.fillStyle = '#dcc6a3'; x.fillRect(0, 0, 128, 128);
+    x.fillStyle = '#a9805a'; x.fillRect(0, 60, 128, 6);
+    x.fillStyle = '#5a3d26';
     x.fillRect(34, 14, 60, 32); x.fillRect(34, 80, 60, 32);
     x.fillStyle = '#9fb4c0'; x.fillRect(36, 16, 26, 28); x.fillRect(36, 82, 26, 28);
     const t = new THREE.CanvasTexture(c);
@@ -59,8 +60,8 @@ window.V3D = (function () {
     R.outputEncoding = THREE.sRGBEncoding;
     wrap.appendChild(R.domElement);
     scene = new THREE.Scene();
-    scene.background = new THREE.Color('#f8fafc');
-    scene.fog = new THREE.Fog('#f8fafc', 420, 900);
+    scene.background = new THREE.Color('#15110d');
+    scene.fog = new THREE.Fog('#15110d', 420, 900);
     const W = D.W * S, Hh = D.H * S, cx = W / 2, cz = Hh / 2;
     cam = new THREE.PerspectiveCamera(38, 1, 0.5, 3000);
     cam.position.set(cx, 230, cz + 260);
@@ -71,8 +72,8 @@ window.V3D = (function () {
     ctl.screenSpacePanning = false;
     ctl.update();
 
-    scene.add(new THREE.HemisphereLight('#ffffff', '#cbd5e1', 0.55));
-    const sun = new THREE.DirectionalLight('#ffffff', 0.5);
+    scene.add(new THREE.HemisphereLight('#fff1dc', '#2a2017', 0.85));
+    const sun = new THREE.DirectionalLight('#fff4e0', 0.95);
     sun.position.set(cx - 160, 260, cz - 120);
     sun.target.position.set(cx, 0, cz);
     sun.castShadow = true;
@@ -81,13 +82,13 @@ window.V3D = (function () {
     sun.shadow.bias = -0.0008;
     scene.add(sun); scene.add(sun.target);
 
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.6, Hh * 1.6), new THREE.MeshStandardMaterial({ color: '#eef2f7', roughness: 1 }));
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.6, Hh * 1.6), new THREE.MeshStandardMaterial({ color: '#221b14', roughness: 1 }));
     ground.rotation.x = -Math.PI / 2; ground.position.set(cx, -0.01, cz); ground.receiveShadow = true;
     scene.add(ground);
 
     const wallMat = new THREE.MeshStandardMaterial({ map: wallTexture(), roughness: 0.9 });
-    const capMat = new THREE.MeshStandardMaterial({ color: '#cbd5e1', roughness: 0.95 });
-    const sandMat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 1 });
+    const capMat = new THREE.MeshStandardMaterial({ color: '#8b5e3c', roughness: 0.95 });
+    const sandMat = new THREE.MeshStandardMaterial({ color: '#ecdcc0', roughness: 1 });
     const clusters = [...new Set(D.villas.map(v => v.c))].sort((a, b) => a - b);
     const cIdx = Object.fromEntries(clusters.map((c, i) => [c, i]));
     const VB = {}; for (const v of D.villas) VB[v.n] = v;
@@ -96,7 +97,7 @@ window.V3D = (function () {
     for (const p of D.plots) {
       const pts = p.v.flatMap(n => VB[n].poly);
       const h = hull(pts), c = cen(h);
-      const rimMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(`hsl(${(cIdx[p.c] * 47 + 200) % 360}, 60%, 80%)`), roughness: 0.8 });
+      const rimMat = new THREE.MeshStandardMaterial({ color: CL_COLORS[cIdx[p.c] % CL_COLORS.length], roughness: 0.8 });
       scene.add(prism(shrink(h, 1.16, c), 0, 0.35, rimMat));
       scene.add(prism(shrink(h, 1.1, c), 0, 0.5, sandMat));
       labels.push({ el: mk('pl', p.v[0] + '–' + p.v[3]), pos: new THREE.Vector3(c[0] * S, 6.2, c[1] * S), kind: 'p' });
@@ -119,7 +120,7 @@ window.V3D = (function () {
     const cl = {}; for (const v of D.villas) (cl[v.c] || (cl[v.c] = [])).push(cen(v.poly));
     for (const [c, P] of Object.entries(cl)) {
       const m = cen(P);
-      const el = mk('cp', 'Cluster ' + c);
+      const el = mk('cp', 'Cluster ' + c); el.style.background = CL_COLORS[cIdx[c] % CL_COLORS.length];
       labels.push({ el, pos: new THREE.Vector3(m[0] * S, 11, m[1] * S), kind: 'c', c: +c });
     }
 
@@ -183,15 +184,15 @@ window.V3D = (function () {
     const tp = tt.clone().add(dir.multiplyScalar(dist));
     anim = { t0: performance.now(), d: 700, ft: ctl.target.clone(), tt, fp: cam.position.clone(), tp };
   }
-  function paint(fill, sel, dimC, VC, pass) {
+  function paint(fill, sel, dimC, VC) {
     if (!R) return;
     for (const [n, o] of Object.entries(villaObjs)) {
       const c = resolve(fill(+n));
       o.roofMat.color.copy(c);
       const isSel = +n === sel;
-      o.roofMat.emissive.set(isSel ? '#1d4ed8' : '#000000');
+      o.roofMat.emissive.set(isSel ? '#e3120b' : '#000000');
       o.roofMat.emissiveIntensity = isSel ? 0.9 : 0;
-      const dim = (dimC != null && VC[n] !== dimC) || (pass && !pass(+n));
+      const dim = dimC != null && VC[n] !== dimC;
       o.roofMat.opacity = dim ? 0.3 : 1;
       o.g.position.y = isSel ? 0.6 : 0;
       o.g.scale.y = dim ? 0.35 : 1;
