@@ -30,7 +30,7 @@ async function getBuf(f){
 const loadX=()=>window.XLSX?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='xlsx.mini.min.js';sc.onload=ok;sc.onerror=()=>no(new Error('xlsx'));document.head.appendChild(sc)});
 let M=null;
 async function readOne(f,D){
-  const ck='f:'+f.path+'@'+f.sha+(D.ownKey&&D.ownKey!=='#'?'@'+D.ownKey:'');const c=await cget(ck);if(c)return c;
+  const ck='f2:'+f.path+'@'+f.sha+(D.ownKey&&D.ownKey!=='#'?'@'+D.ownKey:'');const c=await cget(ck);if(c)return c;
   await loadX();
   const wb=XLSX.read(await getBuf(f),{cellDates:true});
   let got=null,err=null;

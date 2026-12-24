@@ -34,7 +34,7 @@ function make(D){
   function parse(desc){
     const s=String(desc).replace(/\u00a0/g,' ');
     let s2=s.replace(/\(\s*[+-]?\d+\.\d+\s*\)/g,'');
-    s2=s2.replace(/[+-]?\d+\.\d+/g,'');
+    s2=s2.replace(/[+-]?(?<!\d)\d{1,2}\.\d+/g,''); /* levels only: "1335.1336" is two villas */
     s2=s2.replace(/(CPR|NCR|SOR|SI|RFI)[\s\-#.No]*\d+/gi,'');
     const m=/cluster\s*[\(\-:#]?\s*(\d{2})\b/i.exec(s2);
     const clus=m?+m[1]:null;
@@ -73,6 +73,9 @@ function make(D){
         if(miss.length&&miss.length<=bad.length){miss.forEach(x=>vs.add(x));fixed=1}
       }
     }
+    /* "1105,1105,1107,1108": one villa of the plot typed twice, so the fourth is the one left out */
+    if(toks.length===4&&vs.size===3&&new Set(toks).size===3){const ps=new Set([...vs].map(v=>v2p[v]));
+      if(ps.size===1){vs.clear();plots[[...ps][0]].v.forEach(x=>vs.add(x));fixed=1}}
     let how=vs.size?'villas':null;
     if(!vs.size&&clus in cl2v){cl2v[clus].forEach(x=>vs.add(x));how='cluster'}
     return {v:[...vs].sort((a,b)=>a-b),cl:clus,how,fixed};

@@ -293,6 +293,8 @@ button.kpi:hover,button.kpi:focus-visible{border-color:var(--ink);transform:tran
 .nplan .ps span{font-size:12px;font-weight:700;border-radius:6px;padding:3px 7px;background:#1d3557;border:1px solid #3a5a86;cursor:pointer}
 .nplan .ps span.pick{background:var(--card);border-color:#6b5a48}.nplan .ps span.pick[aria-pressed=true]{background:var(--red);color:#15110d;border-color:var(--red)}
 .nplan .ps span.inq{opacity:.55;cursor:default}
+#mg.wide .box{width:min(1180px,100%)}
+#mg mark{background:color-mix(in srgb,var(--D) 45%,transparent);color:inherit;border-radius:4px;padding:0 3px}#mg .fixd{color:#8fd6a4}
 #nBar{position:sticky;bottom:0;z-index:10;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px max(2vw,16px);background:var(--pan);border-top:1px solid var(--line)}
 #nBar[hidden]{display:none}
 .rvt{width:100%;border-collapse:collapse;font-size:14px}.rvt th{color:var(--mut);font-weight:600;text-align:start;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -302,6 +304,11 @@ button.kpi:hover,button.kpi:focus-visible{border-color:var(--ink);transform:tran
 .fct td,.fct th{text-align:start;white-space:nowrap}
 @media(max-width:720px){.rvt.rows thead{display:none}.rvt.rows tr{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}.rvt.rows td{border:0;padding:0}.rvt.rows td.en{grid-column:1/-1}}
 .nplan .cnt{font-size:20px;font-weight:700;color:var(--IR)}
+.sbx{display:grid;gap:7px;margin:8px 0 14px}.sbx .r{display:grid;grid-template-columns:92px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:14px}
+.sbx .r>b:last-child{text-align:start}.sbx .t{display:flex;gap:2px;height:24px;border-radius:4px;overflow:hidden}
+.sbx i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:700;min-width:0;overflow:hidden;background:var(--b);color:#0d0a07}
+.sbk{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mut)}.sbk span{display:flex;align-items:center;gap:6px}.sbk i{width:12px;height:12px;border-radius:3px;background:var(--b)}
+#repD .sbx{gap:3px;margin:5px 0 8px}#repD .sbx .r{font-size:11px;grid-template-columns:70px minmax(0,1fr) 38px}#repD .sbx .t{height:16px}#repD .sbx i{font-size:9.5px}#repD .sbk{color:#444;font-size:11px}#repD .sbx,#repD .sbk{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .hm{border-collapse:separate;border-spacing:2px;width:100%;font-size:14px}
 .hm th{color:var(--mut);font-weight:600;padding:6px 8px;text-align:center}
 .hm th.cl,.hm td.cl{text-align:start;white-space:nowrap}
@@ -324,6 +331,12 @@ button.kpi:hover,button.kpi:focus-visible{border-color:var(--ink);transform:tran
 #repD .kp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 #repD .kp div{border:1px solid #ccc;border-radius:8px;padding:8px 10px;border-top:4px solid var(--c)}
 #repD .kp b{display:block;font-size:22px}#repD .kp span{font-size:12px;color:#555}
+#rep select{background:#fff!important;color:#111!important;border-color:#bbb!important;color-scheme:light;min-width:130px}#rep .rbar{flex-wrap:wrap}@media(max-width:640px){#rep .rbar{padding:8px 12px}#rep .rbar .note{display:none}}
+#repD.one{padding:18px 24px;font-size:12px;line-height:1.35}#repD.one h1{font-size:21px}#repD.one h2{font-size:14px;margin:10px 0 4px;padding-bottom:2px;border-bottom-width:1px}#repD.one table{font-size:10.5px;margin:3px 0}#repD.one th,#repD.one td{padding:2px 5px}#repD.one .kp{grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}#repD.one .kp div{padding:4px 8px}#repD.one .kp b{font-size:17px}#repD.one .kp span{font-size:10.5px}
+#repD.shs th,#repD.shs td{padding:5px 5px}#repD thead{display:table-header-group}
+#repD.one .two{display:grid;grid-template-columns:2fr 3fr;gap:0 16px;align-items:start}#repD.one p{margin:3px 0;color:#555;font-size:10.5px}#repD.one td.l{overflow-wrap:anywhere}
+@media(max-width:640px){#repD.one .kp{grid-template-columns:repeat(3,1fr)}#repD.one .two{grid-template-columns:1fr}}
+@media print{@page{size:A4;margin:10mm}:root,:root[data-theme]{color-scheme:light!important}html,body{background:#fff!important}#repD.one .kp{grid-template-columns:repeat(6,1fr)}#repD.one .two{grid-template-columns:2fr 3fr}}
 #repD .bar2{height:10px;background:#e5e7eb;border-radius:4px;overflow:hidden}#repD .bar2 i{display:block;height:100%;background:#16a34a}
 @media print{body>*:not(#rep){display:none!important}#rep{position:static;overflow:visible}#rep .rbar{display:none}#repD{padding:0;max-width:none}#repD h2{break-after:avoid}#repD tr{break-inside:avoid}}
 #ud{position:fixed;inset:0;z-index:50;background:rgba(3,8,18,.72);display:flex;align-items:flex-start;justify-content:center;padding:4vh 2vw}
@@ -476,7 +489,7 @@ footer.credit b{color:#d9a874}
 </head>
 <body class="v3">
 <header>
-<div><h1>متابعة ريكوستات المشروع<span id="asof">Log 13-12</span></h1><div class="sub0">مشروع Betco · 300 فيلا · 75 بلوت · 16 كلاستر <span class="by">· تطوير <b>Nouraldin Hilal</b></span></div><div class="htools"><button type="button" class="chip own" id="upB">⬆ تحديث اللوج (Excel)</button><button type="button" class="chip own" id="rqB">📤 ريكوستات للرفع</button><button type="button" class="chip own" id="mgDay">💬 ملخص آخر لوج</button><button type="button" class="chip own" id="mgLate">✉ متابعة الاستشاري</button><button type="button" class="chip" id="hsBtn">🗂 أرشيف اللوجات</button><input type="file" id="upF" accept=".xlsx,.xls,.xlsm,.csv" hidden><button type="button" class="chip" id="repB">🖨 التقرير الأسبوعي</button><button type="button" class="chip" id="chgB" hidden></button><span class="note" id="upN"></span></div><div id="oldB" hidden></div></div>
+<div><h1>متابعة ريكوستات المشروع<span id="asof">Log 13-12</span></h1><div class="sub0">مشروع Betco · 300 فيلا · 75 بلوت · 16 كلاستر <span class="by">· تطوير <b>Nouraldin Hilal</b></span></div><div class="htools"><button type="button" class="chip own" id="upB">⬆ تحديث اللوج (Excel)</button><button type="button" class="chip own" id="rqB">📤 ريكوستات للرفع</button><button type="button" class="chip own" id="mgDay">💬 ملخص آخر لوج</button><button type="button" class="chip own" id="mgLate">✉ متابعة الاستشاري</button><button type="button" class="chip own" id="erB">🔎 أخطاء اللوج</button><button type="button" class="chip" id="hsBtn">🗂 أرشيف اللوجات</button><input type="file" id="upF" accept=".xlsx,.xls,.xlsm,.csv" hidden><button type="button" class="chip" id="repB">🖨 التقرير الأسبوعي</button><button type="button" class="chip" id="chgB" hidden></button><span class="note" id="upN"></span></div><div id="oldB" hidden></div></div>
 <div class="kpis" id="kpis"></div>
 </header>
 <nav class="tabs" role="tablist"><button id="tabMap" role="tab" aria-selected="true">المتابعة على المخطط</button><button id="tabGap" role="tab" aria-selected="false">النواقص لكل بلوت</button><button id="tabRev" role="tab" aria-selected="false">المطلوب إعادته</button><button id="tabDone" role="tab" aria-selected="false">البنود اللي اتقفلت</button><button id="tabPlan" role="tab" aria-selected="false">الخطة الجاية</button><button id="tabCmp" role="tab" aria-selected="false">مقارنة الكلاسترات</button><button id="tabNew" class="own" role="tab" aria-selected="false">＋ ريكوست جديد</button></nav>
@@ -535,7 +548,7 @@ footer.credit b{color:#d9a874}
 <label class="f"><span>البلوت</span><select id="gP"></select></label>
 <label class="f"><span>القسم</span><select id="gS"><option value="">كل الأقسام</option><option value="Structure">إنشائي</option><option value="Architecture">معماري</option><option value="Mechanical">ميكانيكا</option><option value="Electrical">كهرباء</option></select></label>
 <div class="f"><span>اعرض</span><div id="gF" class="segs"></div></div>
-<button id="gCopy" type="button" class="rst">انسخ نواقص البلوت</button><button id="gX" type="button" class="chip">⬇ Excel الكلاستر</button><button id="gSite" type="button" class="chip">🖨 شيت الموقع للكلاستر</button>
+<button id="gCopy" type="button" class="rst">انسخ نواقص البلوت</button><button id="gX" type="button" class="chip">⬇ Excel الكلاستر</button><button id="gRep" type="button" class="chip">🖨 تقرير الكلاستر</button><button id="gSite" type="button" class="chip">🖨 شيت الموقع للكلاستر</button>
 </div>
 <div class="gwrap">
 <section id="gDet"></section>
@@ -560,6 +573,7 @@ footer.credit b{color:#d9a874}
 <label class="f"><span>الكلاستر</span><select id="vC"></select></label>
 <label class="f"><span>القسم</span><select id="vS"></select></label>
 <div class="f"><span>الحالة</span><div id="vF" class="segs"></div></div>
+<button type="button" class="rst" id="vP">🖨 اطبع / PDF</button><button type="button" class="chip" id="vX">⬇ Excel</button>
 </div>
 <section id="vDet" style="padding:18px max(2vw,16px)"></section>
 </div>
@@ -575,7 +589,7 @@ footer.credit b{color:#d9a874}
 </div>
 <div id="newView" hidden></div>
 <div id="cmpView" hidden><section id="cDet" style="padding:18px max(2vw,16px)"></section></div>
-<div id="rep" hidden><div class="rbar"><button type="button" class="rst" id="repP">🖨 اطبع / احفظ PDF</button><button type="button" class="chip" id="repX">قفل التقرير</button><span class="note">لو زرار الطباعة مش شغال عندك، دوس Ctrl+P.</span></div><div id="repD"></div></div>
+<div id="rep" hidden><div class="rbar"><button type="button" class="rst" id="repP">🖨 اطبع / احفظ PDF</button><label class="f" style="flex-direction:row;align-items:center;gap:6px"><span>التقرير</span><select id="repC"></select></label><button type="button" class="chip" id="repX">قفل التقرير</button><span class="note">لو زرار الطباعة مش شغال عندك، دوس Ctrl+P.</span></div><div id="repD"></div></div>
 <div id="ud" hidden role="dialog" aria-modal="true" aria-labelledby="udT"><div class="box">
 <div class="hd" style="--c:var(--IR)"><h2 id="udT">إيه اللي اتغير في اللوج</h2><span class="n" id="udN"></span><button type="button" class="x" id="udX" aria-label="إغلاق">×</button></div>
 <div id="udS"></div>
@@ -605,9 +619,9 @@ footer.credit b{color:#d9a874}
 <script src="three.min.js"></script>
 <script src="OrbitControls.js"></script>
 <script src="v3d.js?v=4ad60557"></script>
-<script src="proc.js?v=b2e554c4"></script>
-<script src="gdb.js?v=b2e554c4"></script>
-<script src="pwa.js?v=b2e554c4"></script>
+<script src="proc.js?v=f6c56bbd"></script>
+<script src="gdb.js?v=f6c56bbd"></script>
+<script src="pwa.js?v=f6c56bbd"></script>
 <script src="raise.js?v=a3bd4e63"></script>
 <script>
 {
@@ -1266,6 +1280,7 @@ const RQ=(()=>{
     h+=`<div><div class="en"><b>${esc(t?t.sn:cur.r.ds)}</b></div><small class="lb">${PKA[cur.pk]||esc(cur.pk)}${cur.d&&cur.d[0]&&cur.d[0].cpr?' · ريكوست صب (CPR)':''} · كلاستر ${D.V[cur.v[0]]?D.V[cur.v[0]].c:cur.plot?cur.plot.c:''}</small></div>`;
     if(rev){
       h+=`<div class="warn">الريكوست <bdi>${esc(cur.r.no)}</bdi> حالته ${esc(SL[cur.r.st]||cur.r.st)} و Rev ${cur.r.rv}. ${cur.r.st==='C'?'مفتوح على ACC ومستني التقديم.':'مقفول على ACC، فالريفجن هيتعمل عليه وقت الرفع.'}</div>`;
+      const w=window.LOGX?LOGX.check({...cur.r,ds:cur.texts[0]}):null;if(w&&w.why.length)h+=`<div class="warn">الوصف القديم فيه غلط: ${w.why.map(esc).join('، ')}.${w.fix?' <button type="button" class="chip" data-a="fixds">صلّح الوصف</button>':' صلّحه بإيدك قبل الحفظ.'}</div>`;
     }else{
       h+=`<div><div class="lb">الفلل</div><div class="row">${cur.plot.v.map(n=>`<button type="button" class="chip" data-a="v" data-v="${n}" aria-pressed="${cur.v.includes(n)}">${n}</button>`).join('')}</div></div>
 <div><div class="lb">طريقة التقديم (المختار هو المعتاد للبند ده)</div><div class="row"><button type="button" class="chip" data-a="scope" data-s="plot" aria-pressed="${cur.scope==='plot'}">ريكوست واحد للفلل المختارة</button><button type="button" class="chip" data-a="scope" data-s="villa" aria-pressed="${cur.scope==='villa'}">ريكوست لكل فيلا</button></div></div>`;
@@ -1311,6 +1326,7 @@ Attachments: ${qFiles(q).join('; ')||'none listed'}`).join('\n\n')}`;
     const a=b.dataset.a,m=t=>{const e=$('rqM');if(e)e.textContent=t};
     if(a==='close')return close();
     if(a==='v'){const n=+b.dataset.v;cur.v=cur.v.includes(n)?cur.v.filter(x=>x!==n):[...cur.v,n].sort((x,y)=>x-y);keep();fresh();return review()}
+    if(a==='fixds'){cur.texts[0]=LOGX.check({...cur.r,ds:cur.texts[0]}).fix;keep();return review()}
     if(a==='scope'){cur.scope=b.dataset.s;keep();fresh();return review()}
     if(a==='gscope'){cur.g.find(g=>g.t===+b.dataset.t).scope=b.dataset.s;const y=$('rqD').scrollTop;spread();reviewBulk();$('rqD').scrollTop=y;return}
     if(a==='drop'){cur.drop[cur.L[+b.dataset.i].k]=1;const y=$('rqD').scrollTop;spread();reviewBulk();$('rqD').scrollTop=y;return}
@@ -1663,7 +1679,8 @@ load().then(withItems).then(d=>{
     const cell=v=>`background:color-mix(in srgb,var(--A) ${Math.round(8+v*80)}%,#19140f);color:${v>.55?'#06240f':'var(--ink)'}`;
     function render(){
       const S=stats();
-      let h=`<div class="gh"><h2>مقارنة الكلاسترات</h2><span class="vs">نسبة البنود اللي اتقفلت (A/B على الـ4 فلل) في كل قسم. اضغط على أي كلاستر لتفاصيله.</span></div>`;
+      let h=`<div class="gh"><h2>مقارنة الكلاسترات</h2><span class="vs">نسبة البنود اللي اتقفلت (A/B على الـ4 فلل) في كل قسم. اضغط على أي كلاستر لتفاصيله.</span><button type="button" class="rst" id="cPdf">🖨 اطبع / PDF</button></div>`;
+      const H=chart(S);h+=`<h3>حالة البنود في كل كلاستر</h3>${H.cl}<h3>حالة البنود في كل قسم</h3>${H.sec}<h3>النسب بالأرقام</h3>`;
       h+=`<div class="hscale"><span>0%</span>${[0,.25,.5,.75,1].map(v=>`<i style="${cell(v)}"></i>`).join('')}<span>100%</span></div>`;
       h+=`<div class="kmx" style="border:0"><table class="hm"><thead><tr><th class="cl">الكلاستر</th>${SHL.map(s=>`<th>${SHA[s]}</th>`).join('')}<th style="min-width:180px">الإجمالي</th><th>ورق فايت</th><th>يتقدم تاني</th><th>قيد المراجعة</th></tr></thead><tbody>`;
       for(const o of S){
@@ -1672,6 +1689,23 @@ load().then(withItems).then(d=>{
       h+='</tbody></table></div><p class="note">النسبة = عدد (بند × بلوت) اللي اتقفل ÷ كل البنود في القسم لكل البلوتات في الكلاستر.</p>';
       $('cDet').innerHTML='<div id="trend"></div>'+h+'<div id="fc"></div>';TREND();FC.render();
     }
+    /* what each cluster's items stand at, as one bar per cluster */
+    const PARTS=[['done','اتقفل','#22a447','#1f9d43'],['rev','قيد المراجعة','#4c8bf5','#5b9bf0'],['res','يتقدم تاني','#f5a524','#f39a1b'],['gap','ورق فايت','#ef4444','#ef5a52'],['ny','لسه مجاش دوره','#8a7a66','#c9c3ba']];
+    const legend=pr=>`<div class="sbk">${PARTS.map(p=>`<span><i style="--b:${p[pr?3:2]}"></i>${p[1]}</span>`).join('')}</div>`;
+    const bar=(name,o,tot,pr)=>`<div class="r"><b>${name}</b><div class="t" role="img" aria-label="${name}: ${PARTS.map(p=>p[1]+' '+o[p[0]]).join('، ')}">${PARTS.filter(p=>o[p[0]]).map(p=>{const w=o[p[0]]/tot*100;return `<i style="--b:${p[pr?3:2]};flex:${w} 1 0" title="${name} · ${p[1]}: ${o[p[0]]} من ${tot} (${Math.round(w)}%)">${w>=(innerWidth<640&&!pr?9:5)?Math.round(w)+'%':''}</i>`}).join('')}</div><b>${Math.round(o.done/tot*100)}%</b></div>`;
+    function chart(S,pr){
+      const C=GAP.data(),sec={};for(const s of SHL)sec[s]={done:0,rev:0,res:0,gap:0,ny:0};for(const p of D.plots)for(const s of SHL){const k=C[p.id].cs[s];if(k)for(const x in sec[s])sec[s][x]+=k[x]}
+      const sum=o=>PARTS.reduce((a,p)=>a+o[p[0]],0);
+      return {cl:legend(pr)+`<div class="sbx">${S.map(o=>bar('كلاستر '+o.c,{...o,ny:o.tot-o.done-o.rev-o.res-o.gap},o.tot,pr)).join('')}</div>`,sec:`<div class="sbx">${SHL.map(s=>bar(SHA[s],sec[s],sum(sec[s]),pr)).join('')}</div>`};
+    }
+    function pdf(){
+      const S=stats(),H=chart(S,true),t=k=>S.reduce((a,o)=>a+o[k],0),pc=(a,b)=>Math.round(a/b*100)+'%';
+      REP.sheet(`<h1>مقارنة الكلاسترات</h1><div class="sub">مشروع Betco · 16 كلاستر · 75 بلوت · 300 فيلا · بيانات Log ${esc(D.asof)} · اتطبع ${TODAY.split('-').reverse().join('-')}</div>
+<div class="kp" style="grid-template-columns:repeat(5,1fr)">${[[pc(t('done'),t('tot')),'نسبة الإقفال','A'],[t('done').toLocaleString('en'),'بند-بلوت اتقفل','A'],[t('rev'),'قيد المراجعة','IR'],[t('res'),'يتقدم تاني','C'],[t('gap'),'ورق فايت','D']].map(([b,x,k])=>`<div style="--c:${col(k)}"><b>${b}</b><span>${x}</span></div>`).join('')}</div>
+<h2>حالة البنود في كل كلاستر</h2>${H.cl}<h2>حالة البنود في كل قسم (المشروع كله)</h2>${H.sec}
+<h2>الأرقام</h2><table><thead><tr><th>الكلاستر</th><th>بلوتات</th>${SHL.map(s=>`<th>${SHA[s]}</th>`).join('')}<th>الإجمالي</th><th>ورق فايت</th><th>يتقدم تاني</th><th>قيد المراجعة</th></tr></thead><tbody>${S.map(o=>`<tr><td><b>${o.c}</b></td><td>${o.n}</td>${SHL.map(s=>`<td>${pc(o.sh[s].d,o.sh[s].t)}</td>`).join('')}<td><b>${pc(o.done,o.tot)}</b></td><td>${o.gap}</td><td>${o.res}</td><td>${o.rev}</td></tr>`).join('')}</tbody></table><p>النسبة = البنود اللي اتقفلت (A أو B على الـ4 فلل) من كل البنود في كل البلوتات. الأعداد = بند × بلوت.</p>`,'one');
+    }
+    $('cmpView').addEventListener('click',e=>{if(e.target.closest('#cPdf'))pdf()});
     function show(){setTab('cmp');render()}
     $('tabCmp').onclick=show;
     $('cDet').onclick=e=>{const r=e.target.closest('tr[data-c]');if(r)DONE.openCl(+r.dataset.c)};
@@ -1680,7 +1714,7 @@ load().then(withItems).then(d=>{
 
   /* ---------- المطلوب إعادته: C و D و R اللي لسه محدش قدم بدالهم ---------- */
   const REV=(()=>{
-    let flt='all';const TN={};for(const t of D.tpl)TN[t.id]=t;
+    let flt='all',now=[];const TN={};for(const t of D.tpl)TN[t.id]=t;
     const since=r=>r.rd||r.sd||'';
     /* still open = one of its villas has no request on the same item that is approved or with the consultant */
     function open(){
@@ -1700,19 +1734,90 @@ load().then(withItems).then(d=>{
       $('vS').innerHTML='<option value="">كل الأقسام</option>'+PK.map(p=>`<option value="${p}" ${p===sv?'selected':''}>${PKA[p]}</option>`).join('');
       const B=A.filter(x=>(!cv||x.r.v.some(n=>D.V[n]&&D.V[n].c===+cv))&&(!sv||x.r.pk===sv)),is={all:()=>true,C:x=>x.r.st==='C',D:x=>x.r.st!=='C'};
       $('vF').innerHTML=[['all','الكل'],['D','D / R مرفوض'],['C','C مطلوب إعادة']].map(([k,t])=>`<button type="button" data-f="${k}" aria-pressed="${k===flt}">${t} (${B.filter(is[k]).length})</button>`).join('');
-      const L=B.filter(is[flt]);
+      const L=now=B.filter(is[flt]);
       let h=`<div class="gh"><h2>المطلوب إعادته</h2><span class="vs">${L.length} ريكوست رجع ولسه محدش قدم بداله على نفس البند والفلل. الأقدم فوق.</span></div>`;
       h+=L.length?`<table class="rvt rows"><thead><tr><th>بقاله</th><th>الحالة</th><th></th><th>البند والريكوست</th><th>المكان</th></tr></thead><tbody>${L.map(({r,old})=>{const d=days(r),b=RQ.button({k:'r',r});
         return `<tr><td class="dy">${d==null?'—':d+' <small>يوم</small>'}</td><td><span class="st" style="--c:${col(r.st)}">${r.st}</span> <small>Rev ${r.rv}</small></td><td>${b}</td><td class="en"><b>${esc(r.ts.map(i=>TN[i]?TN[i].sn:'').filter(Boolean).join(' + '))}</b><small>${esc(r.no)}${old?' · <bdi>+'+old+' أقدم</bdi>':''}</small><small>${esc(r.ds)}</small></td><td>كلاستر ${r.cl||'—'}<br><bdi>${rng(r.v)}</bdi></td></tr>`}).join('')}</tbody></table>`:'<p class="note">مفيش حاجة مطلوب إعادتها بالفلتر ده.</p>';
       h+=`<p class="note">الأيام محسوبة من آخر تحديث على الريكوست في ACC. الريكوستات اللي رجعت وبعدها اتقدم أو اتعتمد بدالها مش ظاهرة هنا.${odd.length?` وفيه ${odd.length} ريكوست رجعوا ووصفهم مش باين منه البند أو الفلل، فمش محسوبين.`:''}</p>`;
       $('vDet').innerHTML=h;
     }
+    const nmR=r=>r.ts.map(i=>TN[i]?TN[i].sn:'').filter(Boolean).join(' + '),clR=r=>r.v.length&&D.V[r.v[0]]?D.V[r.v[0]].c:r.cl,cap=()=>[$('vC').value?'كلاستر '+$('vC').value:'كل الكلاسترات',$('vS').value?PKA[$('vS').value]:'كل الأقسام',{all:'كل الحالات',C:'C مطلوب إعادة',D:'D / R مرفوض'}[flt]].join(' · ');
+    const byPlace=()=>now.map(x=>x.r).sort((a,b)=>clR(a)-clR(b)||a.v[0]-b.v[0]||PK.indexOf(a.pk)-PK.indexOf(b.pk));
+    /* the list on screen as a sheet for the site engineers, by cluster and villa */
+    $('vP').onclick=()=>{
+      let last=null,i=0,h='';const L=byPlace(),n={};for(const r of L)n[clR(r)]=(n[clR(r)]||0)+1;
+      for(const r of L){const c=clR(r);if(c!==last){if(last!=null)h+='</tbody></table>';last=c;i=0;
+          h+=`<h2>كلاستر ${c} (${n[c]})</h2><table class="shr"><thead><tr><th>م</th><th>الفلل</th><th>القسم</th><th>البند</th><th>الحالة</th><th>Rev</th><th>أيام</th><th>رقم الريكوست</th><th style="width:21%">ملاحظات المهندس</th></tr></thead><tbody>`}
+        h+=`<tr><td>${++i}</td><td style="white-space:nowrap"><bdi>${rng(r.v)}</bdi></td><td>${esc(PKA[r.pk]||r.pk)}</td><td class="l ltr">${esc(nmR(r))}</td><td><b>${r.st}</b></td><td>${r.rv}</td><td>${days(r)??'—'}</td><td class="ltr" style="white-space:nowrap">${esc(r.no)}</td><td></td></tr>`}
+      if(last!=null)h+='</tbody></table>';
+      REP.sheet(`<h1>الريكوستات المطلوب إعادتها</h1><div class="sub">مشروع Betco · ${cap()} · ${L.length} ريكوست · بيانات Log ${esc(D.asof)} · اتطبع ${TODAY.split('-').reverse().join('-')}</div><p>C = مطلوب إعادة تقديم، D = مرفوض، R = مقفول نهائيا. الأيام من آخر تحديث على الريكوست في ACC.</p>${h||'<p>مفيش.</p>'}`,'one shs')};
+    $('vX').onclick=()=>xsave($('vX'),`المطلوب إعادته - ${stamp()}.xlsx`,[['المطلوب إعادته',[head('الريكوستات المطلوب إعادتها · '+cap()),{head:['الكلاستر','الفلل','القسم','البند','الحالة','Rev','أيام','رقم الريكوست','الوصف','ملاحظات المهندس'],rows:byPlace().map(r=>[clR(r),r.v.join('، '),PKA[r.pk]||r.pk,nmR(r),r.st,r.rv,days(r)??'',r.no,r.ds,'']),filter:1}],[10,26,12,36,8,6,8,28,80,30]]]);
     const show=()=>{setTab('rev');render()};
     $('tabRev').onclick=show;$('vC').onchange=render;$('vS').onchange=render;
     $('vF').onclick=e=>{const b=e.target.closest('[data-f]');if(b){flt=b.dataset.f;render()}};
     $('vDet').onclick=e=>{const b=e.target.closest('[data-rq]');if(b)RQ.fromCard(b.dataset.rq)};
     return {open,refresh(){if(!$('revView').hidden)render()},init(){if(location.hash==='#rev')show()}};
   })();
+  /* ---------- أخطاء اللوج (للمالك): وصف فيه رقم فيلا أو كلاستر غلط، أو ناقص، أو بنده مش في القايمة ---------- */
+  const LOGX=window.LOGX=(()=>{
+    let M=null,kind='villa',live=true,q='';
+    const K={villa:'رقم فيلا غلط',cl:'الكلاستر غلط',miss:'وصف ناقص',wide:'من غير أرقام فلل',item:'بند مش في القايمة'};
+    const nums=ds=>[...ds.replace(/[+-]?(?<!\d)\d{1,2}\.\d+/g,x=>' '.repeat(x.length)).replace(/(CPR|NCR|SOR|SI|RFI)[\s\-#.No]*\d+/gi,x=>' '.repeat(x.length)).matchAll(/(?<!\d)\d{3,5}(?!\d)/g)].map(m=>({n:+m[0],i:m.index,l:m[0].length}));
+    const clAt=ds=>{const m=/cluster\s*(?:no\.?\s*)?[(\-:#]?\s*(\d{2,4})\b/i.exec(ds);return m&&{n:+m[1],i:m.index+m[0].length-m[1].length,l:m[1].length}};
+    const put=(s,at,n)=>s.slice(0,at.i)+n+s.slice(at.i+at.l);
+    /* what is wrong with one description, and the same text with the numbers corrected when that is certain enough */
+    function check(r){
+      const ds=r.ds||'',why=[],bad=[];let kind=null,fix=null;
+      const P=(M||(M=PROC.make(D))).parse(ds),v=P.v;
+      if(ds==='nan'||ds.trim().length<4||!v.length)return {kind:'miss',why:[ds==='nan'||ds.trim().length<4?'مفيش وصف':'مفيش أرقام فلل ولا كلاستر'],bad,fix};
+      if(P.how==='cluster')return {kind:'wide',why:[`مفيش أرقام فلل، فمحسوب على الكلاستر كله (${v.length} فيلا)`],bad,fix};
+      const cs=[...new Set(v.map(n=>D.V[n].c))],c=clAt(ds),at=c&&c.l>2?c.i:-1,T=nums(ds).filter(x=>x.i!==at),range=v.length>T.length&&v.length>4;
+      const inList=x=>x.n>999||/\d{3,5}[\s,،\/&-]+$/.test(ds.slice(0,x.i))||/^[\s,،\/&-]+\d{4}/.test(ds.slice(x.i+x.l)); /* "PU 670" is a material, not a villa */
+      const wrong=T.filter(x=>!v.includes(x.n)&&inList(x)),dup=T.filter((x,i)=>v.includes(x.n)&&T.some((y,j)=>j<i&&y.n===x.n)),lost=range?[]:v.filter(n=>!T.some(x=>x.n===n));
+      let s=ds;
+      if(wrong.length||(dup.length&&v.length<=4)){kind='villa';
+        if(wrong.length){why.push(`مكتوب ${wrong.map(x=>x.n).join('، ')}`+(wrong.length>1&&lost.length?`، والبرنامج حسبه على ${v[0]}–${v[v.length-1]}. راجعه`:lost.length?` بدل ${lost.join('، ')}`:''));bad.push(...wrong)}
+        else{why.push(`فيلا ${dup[0].n} مكتوبة مرتين`+(lost.length?` وناقص ${lost.join('، ')}`:''));bad.push(...dup)}
+        const inOrder=x=>{const a=nums(x).filter(y=>v.includes(y.n)).map(y=>y.n);return a.every((n,i)=>!i||n>a[i-1])};
+        if(wrong.length===1&&lost.length===1)s=put(s,wrong[0],lost[0]);
+        else if(!wrong.length&&dup.length===1&&lost.length===1)for(const x of T.filter(x=>x.n===dup[0].n)){const t=put(ds,x,lost[0]);if(inOrder(t)){s=t;break}}
+      }
+      if(c&&c.l!==2){kind=kind||'cl';why.push(`رقم الكلاستر مكتوب ${c.n} بدل ${cs.join(' و')}`);bad.push(c)}
+      else if(c&&!cs.includes(c.n)){kind=kind||'cl';why.push(`مكتوب كلاستر ${c.n}، والفلل تبع كلاستر ${cs.join(' و')}`);bad.push(c)}
+      if(c&&!cs.includes(c.n)&&cs.length===1){const k=clAt(s);s=put(s,k,cs[0])}
+      if(s!==ds){const p=M.parse(s),k=clAt(s),t=nums(s);if(p.v.join()===v.join()&&!p.fixed&&(!k||cs.includes(k.n))&&new Set(t.map(x=>x.n)).size===t.length)fix=s}
+      if(!kind&&!r.ts.length&&!/rectif|\bNCR\b|\bSOR\b/i.test(ds)){kind='item';why.push('البند ده مش موجود في قايمة البنود، فمش محسوب في النسب')}
+      return {kind,why,bad,fix};
+    }
+    let memo=null,from=null;
+    const all=()=>{if(from!==D.reqs){from=D.reqs;memo=D.reqs.map(r=>({r,...check(r)})).filter(x=>x.kind)}return memo};
+    const isLive=x=>x.r.st!=='A'&&x.r.st!=='B';
+    const pickL=()=>all().filter(x=>!live||isLive(x));
+    function badge(){try{const n=all().filter(isLive).length;$('erB').textContent='🔎 أخطاء اللوج'+(n?` (${n})`:'')}catch(e){console.warn(e)}}
+    const mark=(ds,bad)=>{let h='',i=0;for(const b of [...bad].sort((a,b)=>a.i-b.i)){h+=esc(ds.slice(i,b.i))+'<mark>'+esc(ds.substr(b.i,b.l))+'</mark>';i=b.i+b.l}return h+esc(ds.slice(i))};
+    const LIM=200;
+    function draw(){
+      const A=pickL(),n=k=>A.filter(x=>x.kind===k).length,L=A.filter(x=>x.kind===kind).sort((a,b)=>isLive(b)-isLive(a)||(b.r.sd||'').localeCompare(a.r.sd||''));
+      const ch=(a,k,t,on)=>`<button type="button" class="chip" data-a="${a}" data-k="${k}" aria-pressed="${on}">${t}</button>`;
+      $('mgT').textContent='🔎 أخطاء اللوج';$('mgN').textContent=A.length+' ريكوست';$('mg').className='wide';
+      let h=`<div class="row">${ch('erl','1','لسه مفتوح',live)}${ch('erl','','كل اللوج',!live)}<button type="button" class="chip" id="erX" data-a="erx" style="margin-inline-start:auto">⬇ Excel</button></div>
+<div class="row">${Object.entries(K).map(([k,t])=>ch('erk',k,`${t} (${n(k)})`,k===kind)).join('')}</div>`;
+      if(kind==='villa')h+='<p class="note">البرنامج بيصلّح الأرقام دي لوحده وهو بيحسب، والريكوست محسوب على الفلل الصح. القايمة علشان الوصف يتصلح على ACC.</p>';
+      if(kind==='cl')h+='<p class="note">البرنامج بيمشي على أرقام الفلل مش رقم الكلاستر. راجع كل واحد، لأن الغلط ممكن يكون في الفلل نفسها.</p>';
+      if(kind==='wide')h+='<p class="note">الريكوستات دي لو كانت لبلوت واحد بس، فالبند محسوب متقدم أو مقفول على الكلاستر كله.</p>';
+      if(kind==='item'){const m=new Map();for(const x of L){const k=PROC.wkey(x.r.ds);(m.get(k)||m.set(k,[]).get(k)).push(x)}
+        h+=`<p class="note">الأوصاف دي مش لاقية بند في القايمة. لو عايزها تتحسب، ضيفها كبند جديد من تاب "ريكوست جديد" بنفس الوصف.</p><table class="rvt"><thead><tr><th>العدد</th><th>القسم</th><th>مثال من الوصف</th></tr></thead><tbody>${[...m.values()].sort((a,b)=>b.length-a.length).map(X=>`<tr><td class="dy">${X.length}</td><td>${esc(PKA[X[0].r.pk]||X[0].r.pk)}</td><td class="en">${esc(X[0].r.ds)}<small>${esc(X[0].r.no)}</small></td></tr>`).join('')}</tbody></table>`}
+      else h+=L.length?`<table class="rvt"><thead><tr><th>الحالة</th><th>الوصف والمشكلة</th><th></th></tr></thead><tbody>${L.slice(0,LIM).map(x=>`<tr><td><span class="st" style="--c:${col(x.r.st)}">${x.r.st==='IR'?'Review':x.r.st==='SB'?'Sub':x.r.st}</span></td><td><b>${esc(x.why.join('، '))}</b><div class="en"><small>${esc(x.r.no)}</small>${x.r.ds==='nan'?'—':mark(x.r.ds,x.bad)}${x.fix?`<div class="fixd">✓ ${esc(x.fix)}</div>`:''}</div></td><td>${x.fix?`<button type="button" class="chip" data-a="ercp" data-t="${esc(x.fix)}">انسخ الصح</button>`:''}</td></tr>`).join('')}</tbody></table>${L.length>LIM?`<p class="note">ظاهر أول ${LIM} من ${L.length}. الباقي في ملف الـ Excel.</p>`:''}`:'<p class="note">مفيش أخطاء من النوع ده.</p>';
+      $('mgD').innerHTML=h;$('mg').hidden=false;
+    }
+    $('erB').onclick=()=>{if(!window.OWNER)return;const A=pickL();if(!A.some(x=>x.kind===kind))kind=(A[0]||{kind:'villa'}).kind;draw()};
+    $('mgD').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+      if(a==='erl'){live=!!b.dataset.k;draw()}else if(a==='erk'){kind=b.dataset.k;draw()}
+      else if(a==='ercp'){try{await navigator.clipboard.writeText(b.dataset.t);b.textContent='اتنسخ ✓'}catch(x){b.textContent='النسخ مش متاح'}setTimeout(()=>b.textContent='انسخ الصح',1500)}
+      else if(a==='erx')xsave(b,`أخطاء اللوج - ${stamp()}.xlsx`,[['أخطاء اللوج',[{head:['نوع الغلط','المشكلة','رقم الريكوست','الحالة','القسم','الوصف الحالي','الوصف بعد التصليح'],rows:pickL().map(x=>[K[x.kind],x.why.join('، '),x.r.no,x.r.st,PKA[x.r.pk]||x.r.pk,x.r.ds==='nan'?'':x.r.ds,x.fix||'']),filter:1}],[20,40,28,8,12,80,80]]])});
+    return {check,all,badge};
+  })();
+
   window.onRequests=()=>{REV.refresh();PLAN.refresh()};
 
   /* ---------- توقع الانتهاء ---------- */
@@ -1780,7 +1885,7 @@ load().then(withItems).then(d=>{
       return L.join('\n');
     }
     function draw(){
-      const day=kind==='day';$('mgT').textContent=day?'💬 ملخص آخر لوج':'✉ متابعة الاستشاري';$('mgN').textContent=day?'':lateL().length+' ريكوست متأخر';
+      const day=kind==='day';$('mg').className='';$('mgT').textContent=day?'💬 ملخص آخر لوج':'✉ متابعة الاستشاري';$('mgN').textContent=day?'':lateL().length+' ريكوست متأخر';
       const ch=(a,k,t,on)=>`<button type="button" class="chip" data-a="${a}" data-k="${k}" aria-pressed="${on}">${t}</button>`;
       $('mgD').innerHTML=(day?'':`<div class="row">${ch('lang','en','English',lang==='en')}${ch('lang','ar','عربي',lang==='ar')}</div>
 <div class="row"><span class="lb">بقاله أكتر من</span>${[3,7,14,30].map(n=>ch('min',n,n+' يوم',min===n)).join('')}</div>
@@ -1797,7 +1902,7 @@ load().then(withItems).then(d=>{
     $('mgD').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,k=b.dataset.k;
       if(a==='lang'){lang=k;draw()}else if(a==='min'){min=+k;draw()}
       else if(a==='wa')window.open('https://wa.me/?text='+encodeURIComponent($('mgX1').value),'_blank','noopener');
-      else{try{await navigator.clipboard.writeText($('mgX1').value);$('mgM').textContent='اتنسخت ✓'}catch(x){$('mgX1').select();$('mgM').textContent='النسخ التلقائي مش متاح. النص متظلل، انسخه بإيدك.'}}};
+      else if(a==='copy'){try{await navigator.clipboard.writeText($('mgX1').value);$('mgM').textContent='اتنسخت ✓'}catch(x){$('mgX1').select();$('mgM').textContent='النسخ التلقائي مش متاح. النص متظلل، انسخه بإيدك.'}}};
     return {daily,late};
   })();
 
@@ -1816,7 +1921,7 @@ load().then(withItems).then(d=>{
       D.reqs=reqs;D.asof=asof;for(const k in byV)delete byV[k];
       for(const r of reqs)for(const n of r.v)(byV[n]||(byV[n]=[])).push(r);
       $('asof').textContent='Log '+asof;
-      GAP.reset();DONE.refresh();REV.refresh();PLAN.refresh();CMP.refresh();paint();
+      GAP.reset();DONE.refresh();REV.refresh();LOGX.badge();PLAN.refresh();CMP.refresh();paint();
       if(sel)villaPanel(sel);else if(selC)clusterPanel(selC);else intro();
       try{dSugg()}catch(e){}try{window.__fxT()}catch(e){}
     }
@@ -1969,11 +2074,33 @@ load().then(withItems).then(d=>{
       h+=`<h2>ملحوظات</h2><p>المرفوض D: ${cD} · المطلوب إعادة تقديمه C: ${cC} · المقفول نهائيا R: ${c.R||0}. "اتقفل" = A أو B على الـ4 فلل في البلوت.</p>`;
       return h;
     }
-    $('repB').onclick=()=>{$('repD').innerHTML=build()+'<p style="margin-top:28px;padding-top:10px;border-top:1px solid #ccc;color:#666;font-size:12px">إعداد وتطوير: Nouraldin Hilal © 2026 · جميع الحقوق محفوظة</p>';$('rep').hidden=false;$('rep').scrollTop=0};
+    /* one printed page for one cluster */
+    function cluster(c){
+      const C=GAP.data(),ps=D.plots.filter(p=>p.c===c),o=CMP.stats().find(x=>x.c===c),vs=new Set(ps.flatMap(p=>p.v)),TN=PLAN.TN;
+      const rg=v=>{const L=v.filter(n=>vs.has(n));return L.length>1&&L[L.length-1]-L[0]===L.length-1?L[0]+'–'+L[L.length-1]:L.join(', ')},nm=r=>r.ts.map(i=>TN[i]?TN[i].sn:'').filter(Boolean).join(' + ')||r.ds;
+      const mine=r=>r.v.some(n=>vs.has(n)),late=D.reqs.filter(r=>isLate(r)&&mine(r)).sort((a,b)=>(age(b)??0)-(age(a)??0)),back=REV.open().L.map(x=>x.r).filter(mine);
+      const gp={};for(const p of ps)for(const t of D.tpl)if(C[p.id].items[t.id].s==='gap')(gp[t.id]||(gp[t.id]=[])).push(p);
+      const G=Object.entries(gp).sort((a,b)=>b[1].length-a[1].length),pc=(a,b)=>b?Math.round(a/b*100)+'%':'—',more=(n,k)=>n>k?`<p>و${n-k} كمان في البرنامج.</p>`:'';
+      const N=ps.length>5?5:8,days=r=>r.rd||r.sd?Math.max(0,dd(r.rd||r.sd,TODAY)):'—';
+      const tb=(L,f)=>L.length?`<table><thead><tr><th>أيام</th><th>رقم الريكوست</th><th>البند</th><th>الفلل</th></tr></thead><tbody>${L.slice(0,N).map(r=>`<tr><td><b>${f(r)??'—'}</b></td><td class="ltr" style="white-space:nowrap">${esc(r.no)}</td><td class="l ltr">${esc(nm(r))}</td><td style="white-space:nowrap"><bdi>${rg(r.v)}</bdi></td></tr>`).join('')}</tbody></table>${more(L.length,N)}`:'<p>مفيش.</p>';
+      return `<h1>تقرير كلاستر ${c}</h1><div class="sub">مشروع Betco · ${ps.length} بلوت · ${vs.size} فيلا (${Math.min(...vs)}–${Math.max(...vs)}) · بيانات Log ${esc(D.asof)} · اتطبع ${TODAY.split('-').reverse().join('-')}</div>
+<div class="kp">${[[pc(o.done,o.tot),'نسبة الإقفال','A'],[o.done.toLocaleString('en'),'بند-بلوت اتقفل من '+o.tot.toLocaleString('en'),'A'],[o.gap,'ورق فايت','D'],[back.length,'ريكوست مطلوب إعادته','C'],[o.rev,'بند-بلوت قيد المراجعة','IR'],[late.length,'متأخر عند الاستشاري','D']].map(([b,t,k])=>`<div style="--c:${col(k)}"><b>${b}</b><span>${t}</span></div>`).join('')}</div>
+<div class="two"><div><h2>الأقسام</h2><table><thead><tr><th>القسم</th><th>اتقفل</th><th>من</th><th>النسبة</th></tr></thead><tbody>${SHL.map(s=>`<tr><td>${SHA[s]}</td><td>${o.sh[s].d}</td><td>${o.sh[s].t}</td><td><b>${pc(o.sh[s].d,o.sh[s].t)}</b></td></tr>`).join('')}</tbody></table></div>
+<div><h2>البلوتات</h2><table><thead><tr><th>البلوت</th><th>اتقفل</th><th>ورق فايت</th><th>يتقدم تاني</th><th>مراجعة</th><th>لسه مجاش دوره</th></tr></thead><tbody>${ps.map(p=>{const k=C[p.id].cnt;return `<tr><td><bdi>${p.v[0]}–${p.v[3]}</bdi></td><td><b>${pc(k.done,D.tpl.length)}</b></td><td>${k.gap}</td><td>${k.res}</td><td>${k.rev}</td><td>${k.ny}</td></tr>`}).join('')}</tbody></table></div></div>
+<h2>ورق فايت (${o.gap} بند-بلوت): بند متقدمش وبعده اتقدم</h2>${G.length?`<table><thead><tr><th>البند</th><th>القسم</th><th>البلوتات</th></tr></thead><tbody>${G.slice(0,N).map(([id,L])=>`<tr><td class="l ltr">${esc(TN[id].sn)}</td><td>${SHA[TN[id].sh]}</td><td>${L.length===ps.length&&L.length>1?'كل البلوتات':L.map(p=>`<bdi>${p.v[0]}–${p.v[3]}</bdi>`).join('، ')}</td></tr>`).join('')}</tbody></table>${more(G.length,N)}`:'<p>مفيش.</p>'}
+<h2>مطلوب إعادته (${back.length})</h2>${tb(back,days)}<h2>متأخر عند الاستشاري (${late.length})</h2>${tb(late,age)}`;
+    }
+    const FOOT='<p style="margin-top:14px;padding-top:6px;border-top:1px solid #ccc;color:#666;font-size:11px">إعداد وتطوير: Nouraldin Hilal © 2026 · جميع الحقوق محفوظة</p>';
+    function openCl(c){$('repC').parentNode.style.display='';const cs=[...new Set(D.plots.map(p=>p.c))];$('repC').innerHTML='<option value="">المشروع كله</option>'+cs.map(x=>`<option value="${x}" ${x===c?'selected':''}>كلاستر ${x}</option>`).join('');
+      if(!c)return whole();$('repD').className='one';$('repD').innerHTML=cluster(c)+FOOT;$('rep').hidden=false;$('rep').scrollTop=0}
+    function sheet(h,cls){$('repC').parentNode.style.display='none';$('repD').className=cls||'';$('repD').innerHTML=h+FOOT;$('rep').hidden=false;$('rep').scrollTop=0}
+    $('repC').onchange=()=>openCl(+$('repC').value||null);$('gRep').onclick=()=>openCl(+$('gC').value);
+    $('repB').onclick=()=>openCl(null);
+    const whole=()=>{$('repD').className='';$('repD').innerHTML=build()+'<p style="margin-top:28px;padding-top:10px;border-top:1px solid #ccc;color:#666;font-size:12px">إعداد وتطوير: Nouraldin Hilal © 2026 · جميع الحقوق محفوظة</p>';$('rep').hidden=false;$('rep').scrollTop=0};
     $('repX').onclick=()=>{$('rep').hidden=true};
     $('repP').onclick=()=>{try{window.print()}catch(e){}};
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rep').hidden)$('rep').hidden=true});
-    return {build};
+    return {build,sheet};
   })();
   /* ---------- صلاحيات: إنت بس اللي تعدّل ---------- */
   window.OWNER=false;
@@ -2149,7 +2276,7 @@ load().then(withItems).then(d=>{
     $('repD').innerHTML=h+'<p style="margin-top:28px;padding-top:10px;border-top:1px solid #ccc;color:#666;font-size:12px">إعداد وتطوير: Nouraldin Hilal © 2026 · جميع الحقوق محفوظة</p>';$('rep').hidden=false;$('rep').scrollTop=0;
   };
 
-  REV.init();PLAN.init();CMP.init();ownerCheck();UP.boot();NOTES.boot();
+  LOGX.badge();REV.init();PLAN.init();CMP.init();ownerCheck();UP.boot();NOTES.boot();
   
   window.__fxT=()=>{if(!$('fx'))return;$('fx').innerHTML=D.reqs.filter(r=>r.fx).map(r=>`<tr><td class="l">${esc(r.no)}</td><td class="l">${esc(r.ds)}</td><td class="l">${esc(r.v.join(', '))}</td></tr>`).join('');
   $('nov').innerHTML=D.reqs.filter(r=>!r.v.length).map(r=>`<tr><td class="l">${esc(r.no)}</td><td class="l">${esc(r.ds)}</td><td>${esc(SL[r.st]||r.st)}</td></tr>`).join('')};window.__fxT();
