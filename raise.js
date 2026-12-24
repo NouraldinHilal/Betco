@@ -41,7 +41,7 @@ function make(D,M){
     if(alts.length)return {...I,...alts[0],alts};
     const ds=fill(fromTemplate(t),v,c);return {ds,from:null,alts:[],...I,...check(ds,t,v,I.pk)};
   }
-  return {info,describe,check};
+  return {info,describe,check,pattern,fill};
 }
 const API={make};
 if(typeof module!=='undefined')module.exports=API;else root.RAISE=API;

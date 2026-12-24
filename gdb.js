@@ -153,6 +153,28 @@ const GH={
       if((r.status===409||r.status===422)&&k<2)continue; /* saved from another device a moment ago: apply on the newer copy */
       throw new Error('GitHub '+r.status)}
   },
+  /* attachments live in a separate private repository: the owner's key must be allowed on it too */
+  async att(path,opt){
+    opt=opt||{};const r=await fetch(`https://api.github.com/repos/${OWNER_GH}/Betco-Attachments${path}`,Object.assign({},opt,{headers:Object.assign({Accept:'application/vnd.github+json',Authorization:'Bearer '+tok()},opt.headers||{})}));
+    if(r.status===401)throw new Error('المفتاح مش شغال أو انتهى، ادخل بمفتاح جديد');
+    if(r.status===403)throw Object.assign(new Error('المفتاح ملوش صلاحية على مستودع المرفقات'),{noAccess:true});
+    return r},
+  async attRepo(){const r=await GH.att('');if(r.status===404)throw Object.assign(new Error('المفتاح ملوش دخول على مستودع المرفقات'),{noAccess:true});if(!r.ok)throw new Error('GitHub '+r.status);
+    const j=await r.json();if(!j.private)throw new Error('مستودع المرفقات بقى عام، وقفت الرفع لحد ما يرجع خاص');return j},
+  async listAttachments(){await GH.attRepo();const r=await GH.att('/git/trees/main?recursive=1&t='+Date.now());if(!r.ok)throw new Error('GitHub '+r.status);
+    return (await r.json()).tree.filter(x=>x.type==='blob'&&/\//.test(x.path)&&!/(^|\/)\./.test(x.path)).map(x=>({n:x.path.split('/').pop(),pk:x.path.split('/')[0],path:x.path,sha:x.sha}))},
+  /* returns the name the file was stored under; the same file is not stored twice and a different one never replaces an old one */
+  async putAttachment(pk,file){
+    const have=await GH.listAttachments(),buf=await file.arrayBuffer(),head=new TextEncoder().encode('blob '+buf.byteLength+'\0'),all=new Uint8Array(head.length+buf.byteLength);
+    all.set(head);all.set(new Uint8Array(buf),head.length);
+    const sha=[...new Uint8Array(await crypto.subtle.digest('SHA-1',all))].map(b=>b.toString(16).padStart(2,'0')).join('');
+    let name=String(file.name).replace(/[\\/:*?"<>|#%]/g,'-').trim();
+    const same=have.find(f=>f.sha===sha&&f.n===name);if(same)return same.n;
+    if(have.some(f=>f.n===name))name=name.replace(/(\.[^.]+)?$/,m=>' '+new Date().toISOString().slice(0,19).replace(/[T:]/g,'-')+m);
+    const r=await GH.att('/contents/'+encodeURIComponent(pk)+'/'+encodeURIComponent(name),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'Attachment: '+name,content:b64buf(buf),branch:'main'})});
+    if(r.status===404)throw Object.assign(new Error('المفتاح ملوش صلاحية كتابة على مستودع المرفقات'),{noAccess:true});
+    if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}throw new Error('الملف '+name+' ما اترفعش (GitHub '+r.status+' '+m+')')}
+    return name},
   login(){showLogin()},
   logout(){try{localStorage.removeItem(TK)}catch(e){}location.hash='';location.reload()}
 };
@@ -189,7 +211,7 @@ window.addEventListener('DOMContentLoaded',()=>{
 (function(){
   let seen='',last=Date.now(),busy=false;
   for(const e of ['pointerdown','keydown','wheel','touchmove'])addEventListener(e,()=>{last=Date.now()},{passive:true});
-  const open=()=>['ud','kd','hs','rep','rq'].some(i=>{const e=document.getElementById(i);return e&&!e.hidden})||!!document.getElementById('ghL')||/^(TEXTAREA|INPUT)$/.test((document.activeElement||{}).tagName||'');
+  const open=()=>['ud','kd','hs','rep','rq'].some(i=>{const e=document.getElementById(i);return e&&!e.hidden})||!!document.getElementById('ghL')||!!(window.NR&&NR.dirty())||/^(TEXTAREA|INPUT)$/.test((document.activeElement||{}).tagName||'');
   async function look(){
     if(busy||document.hidden||!/^https?:$/.test(location.protocol))return;busy=true;
     try{const r=await fetch('index.html',{method:'HEAD',cache:'no-store'});const v=r.ok&&r.headers.get('last-modified');

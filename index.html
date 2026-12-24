@@ -335,6 +335,26 @@ button.kpi:hover,button.kpi:focus-visible{border-color:var(--ink);transform:tran
 #ud .st{display:inline-block;border-radius:6px;padding:2px 7px;color:#fff;font-weight:700;font-size:12px;background:var(--c)}
 #ud .more{margin:12px auto;display:block}
 #ud .dy{font-weight:700;white-space:nowrap}#ud .dy.late{color:var(--D)}
+#newView{padding:18px max(2vw,16px) 40px}
+#newView .nb{max-width:900px;margin:0 auto;display:grid;gap:14px}
+#newView h2{margin:0;font-size:24px}#newView h3{margin:0;font-size:18px}
+#newView .st{border:1px solid var(--line);border-radius:12px;background:var(--pan);padding:14px 16px;display:grid;gap:10px;min-width:0}
+#newView .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#newView .g2{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+#newView .lb{font-size:13px;color:var(--mut);display:block;margin-bottom:4px}
+#newView .en{direction:ltr;text-align:left;overflow-wrap:anywhere}
+#newView select,#newView textarea,#newView input:not([type=checkbox]):not([type=file]){width:100%;box-sizing:border-box;font:inherit;font-size:16px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+#newView textarea{direction:ltr;text-align:left;min-height:84px;resize:vertical;line-height:1.5}
+#newView .chip[aria-pressed=true]{background:var(--red);color:#15110d;border-color:var(--red);font-weight:700}
+#newView .warn{border-inline-start:4px solid #f7c600;background:var(--card);padding:8px 12px;font-size:14px;border-radius:6px}
+#newView .ck{font-size:13px}#newView .ck.ok{color:#5fd07f}#newView .ck.no{color:#ffb454}
+#newView .fl{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:6px 10px}
+#newView .fl .en{flex:1;min-width:0}#newView .fl small{color:var(--mut)}
+#newView .fl button{font:inherit;min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+#newView label.cb{display:flex;gap:8px;align-items:center;min-height:40px;cursor:pointer}#newView label.cb input{width:20px;height:20px;accent-color:var(--red)}
+#newView .rst{min-height:46px;padding:8px 20px;font:inherit;font-weight:700;cursor:pointer}#newView .rst:disabled{opacity:.5;cursor:default}
+#newView .ok2{border-inline-start:4px solid #22a447;background:var(--card);padding:10px 14px;border-radius:6px}
+@media(max-width:640px){#newView .g2{grid-template-columns:1fr}}
 #rq{position:fixed;inset:0;z-index:55;background:rgba(3,8,18,.72);display:flex;align-items:flex-start;justify-content:center;padding:4vh 2vw}
 #rq[hidden]{display:none}
 #rq .box{background:var(--bg);border:1px solid var(--line);border-top:5px solid var(--red);border-radius:14px;width:min(860px,100%);max-height:92vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.5)}
@@ -449,7 +469,7 @@ footer.credit b{color:#d9a874}
 <div><h1>متابعة ريكوستات المشروع<span id="asof">Log 13-12</span></h1><div class="sub0">مشروع Betco · 300 فيلا · 75 بلوت · 16 كلاستر <span class="by">· تطوير <b>Nouraldin Hilal</b></span></div><div class="htools"><button type="button" class="chip own" id="upB">⬆ تحديث اللوج (Excel)</button><button type="button" class="chip own" id="rqB">📤 ريكوستات للرفع</button><button type="button" class="chip" id="hsBtn">🗂 أرشيف اللوجات</button><input type="file" id="upF" accept=".xlsx,.xls,.xlsm,.csv" hidden><button type="button" class="chip" id="repB">🖨 التقرير الأسبوعي</button><button type="button" class="chip" id="chgB" hidden></button><span class="note" id="upN"></span></div><div id="oldB" hidden></div></div>
 <div class="kpis" id="kpis"></div>
 </header>
-<nav class="tabs" role="tablist"><button id="tabMap" role="tab" aria-selected="true">المتابعة على المخطط</button><button id="tabGap" role="tab" aria-selected="false">النواقص لكل بلوت</button><button id="tabDone" role="tab" aria-selected="false">البنود اللي اتقفلت</button><button id="tabPlan" role="tab" aria-selected="false">الخطة الجاية</button><button id="tabCmp" role="tab" aria-selected="false">مقارنة الكلاسترات</button></nav>
+<nav class="tabs" role="tablist"><button id="tabMap" role="tab" aria-selected="true">المتابعة على المخطط</button><button id="tabGap" role="tab" aria-selected="false">النواقص لكل بلوت</button><button id="tabDone" role="tab" aria-selected="false">البنود اللي اتقفلت</button><button id="tabPlan" role="tab" aria-selected="false">الخطة الجاية</button><button id="tabCmp" role="tab" aria-selected="false">مقارنة الكلاسترات</button><button id="tabNew" class="own" role="tab" aria-selected="false">＋ ريكوست جديد</button></nav>
 <div id="mapView">
 <div class="bar">
 <label class="f"><span>القسم</span><select id="pkS"></select></label>
@@ -534,6 +554,7 @@ footer.credit b{color:#d9a874}
 </div>
 <section id="nDet" style="padding:18px max(2vw,16px)"></section>
 </div>
+<div id="newView" hidden></div>
 <div id="cmpView" hidden><section id="cDet" style="padding:18px max(2vw,16px)"></section></div>
 <div id="rep" hidden><div class="rbar"><button type="button" class="rst" id="repP">🖨 اطبع / احفظ PDF</button><button type="button" class="chip" id="repX">قفل التقرير</button><span class="note">لو زرار الطباعة مش شغال عندك، دوس Ctrl+P.</span></div><div id="repD"></div></div>
 <div id="ud" hidden role="dialog" aria-modal="true" aria-labelledby="udT"><div class="box">
@@ -562,10 +583,10 @@ footer.credit b{color:#d9a874}
 <script src="three.min.js"></script>
 <script src="OrbitControls.js"></script>
 <script src="v3d.js?v=4ad60557"></script>
-<script src="proc.js?v=09a3a8a6"></script>
-<script src="gdb.js?v=09a3a8a6"></script>
-<script src="pwa.js?v=09a3a8a6"></script>
-<script src="raise.js?v=3872fd53"></script>
+<script src="proc.js?v=72cc322d"></script>
+<script src="gdb.js?v=72cc322d"></script>
+<script src="pwa.js?v=72cc322d"></script>
+<script src="raise.js?v=51fe488f"></script>
 <script>
 {
 const PK=['Structure','Architecture','Mechanical','Electrical','Survey'];
@@ -1133,18 +1154,22 @@ const DONE=(()=>{
 
 // ---- raising requests from the map (owner only): gray = new request, red = revision -> review the text -> saved list -> uploaded to ACC
 const RQ=(()=>{
-  let M=null,G=null,Q=[],A={},cur=null,ready=false,busy=false;
+  let M=null,G=null,Q=[],A={},C={items:[],texts:{}},cur=null,ready=false,busy=false;
   const LS='betco-raise';
   const gen=()=>{if(!G){M=PROC.make(D);G=RAISE.make(D,M)}return G};
   const tpl=id=>D.tpl.find(t=>t.id===id);
   const vtxt=v=>v.length===4?v[0]+'–'+v[3]:v.join(', ');
   const git=()=>!!(window.GH&&GH.on);
   async function load(){
-    try{if(git()){Q=(await GH.readData('queue.json'))||[];A=(await GH.readData('attachments.json'))||{}}
-      else Q=JSON.parse(localStorage.getItem(LS)||'[]');ready=true}
+    try{if(git()){Q=(await GH.readData('queue.json'))||[];A=(await GH.readData('attachments.json'))||{};C=cust(await GH.readData('custom.json'))}
+      else{Q=JSON.parse(localStorage.getItem(LS)||'[]');A=JSON.parse(localStorage.getItem(LS+'-files')||'{}');C=cust(JSON.parse(localStorage.getItem(LS+'-custom')||'null'))}ready=true}
     catch(e){$('upN').textContent='⚠ ما قدرتش أفتح قايمة الريكوستات: '+(e.message||e)}
     badge();
   }
+  const cust=c=>({items:(c&&c.items)||[],texts:(c&&c.texts)||{}});
+  const item=id=>tpl(id)||(x=>x&&{...x,g:'',ds:x.sn,custom:true})(C.items.find(x=>x.id===id));
+  async function saveCustom(change,msg){if(git())C=await GH.saveData('custom.json',c=>change(cust(c)),msg);else{C=change(C);localStorage.setItem(LS+'-custom',JSON.stringify(C))}}
+  async function saveAttachments(change,msg){if(git())A=await GH.saveData('attachments.json',c=>change(c||{}),msg);else{A=change(A);localStorage.setItem(LS+'-files',JSON.stringify(A))}}
   // change(list) -> new list, applied on the copy that is on GitHub right now
   async function commit(change,msg){
     if(git())Q=await GH.saveData('queue.json',c=>change(c||[]),msg);
@@ -1155,6 +1180,7 @@ const RQ=(()=>{
   // the daily log shows it: nothing to tick by hand
   function inLog(q){
     if(q.kind==='rev'&&!/unspecified/i.test(q.no))return D.reqs.find(r=>base(r.no)===base(q.no)&&!(r.no===q.no&&r.st===q.was&&r.rv===q.rv));
+    if(!tpl(q.t)){const n=x=>x.toLowerCase().replace(/[^a-z0-9]+/g,'');return D.reqs.find(r=>r.sd&&r.sd>=q.at.slice(0,10)&&r.st!=='C'&&n(r.ds)===n(q.ds))}
     return D.reqs.find(r=>r.ts.includes(q.t)&&q.v.every(n=>r.v.includes(n))&&r.sd&&r.sd>=q.at.slice(0,10)&&r.st!=='C');
   }
   const state=q=>inLog(q)?'log':q.sent?'sent':'wait';
@@ -1188,6 +1214,7 @@ const RQ=(()=>{
     return c.okV&&c.okT?'<span class="ck ok">✓ الوصف مطابق للبند والفلل</span>':`<span class="ck no">⚠ ${c.okV?'':'الفلل في الوصف: '+(c.villas.length>8?c.villas.length+' فيلا':c.villas.join(', ')||'مفيش')+'. '}${c.okT?'':'الوصف بيتقري كبند تاني: '+esc((tpl(c.ts[0])||{}).sn||'غير معروف')+'.'}</span>`;
   }
   const files=(t,pk)=>[...(A[t]||[]),...(A[pk]||[])];
+  const qFiles=q=>q.files||files(q.t,q.pk).map(f=>f.n);
   function review(){
     const t=tpl(cur.t),rev=cur.kind==='rev';let h='';
     $('rqT').textContent=rev?'مراجعة الريفجن':'مراجعة ريكوست جديد';$('rqN').textContent='';
@@ -1215,7 +1242,7 @@ const RQ=(()=>{
     const L=Q.slice().reverse();
     $('rqD').innerHTML=(waiting().length?`<div class="row"><button type="button" class="rst" data-a="copy">انسخ تعليمات الرفع لـ Claude في كروم</button><span class="note" id="rqM"></span></div>`:'')+(L.map(q=>{const s=state(q),l=inLog(q);
       return `<div class="it" style="--q:${ST[s][1]}"><div class="row"><span class="stt">${ST[s][0]}</span><b>${q.kind==='rev'?'ريفجن':'جديد'}</b><small>كلاستر ${q.cl} · <bdi>${vtxt(q.v)}</bdi> · ${esc(PKA[q.pk]||q.pk)} · ${q.at.slice(0,10)}</small></div>
-<div class="en"><b>${esc(q.sn)}</b>${q.kind==='rev'?` <small>${esc(q.no)}</small>`:''}</div><div class="en">${esc(q.ds)}</div>${l?`<small class="en">${esc(l.no)} · ${esc(l.st)}</small>`:''}${q.note?`<small>📝 ${esc(q.note)}</small>`:''}
+<div class="en"><b>${esc(q.sn)}</b>${q.kind==='rev'?` <small>${esc(q.no)}</small>`:''}</div><div class="en">${esc(q.ds)}</div>${qFiles(q).length?`<small class="en">📎 ${esc(qFiles(q).join(' · '))}</small>`:''}${l?`<small class="en">${esc(l.no)} · ${esc(l.st)}</small>`:''}${q.note?`<small>📝 ${esc(q.note)}</small>`:''}
 ${s==='log'?'':`<div class="row">${s==='wait'?`<button type="button" class="chip" data-a="sent" data-id="${q.id}">علّم إنه اترفع</button>`:`<button type="button" class="chip" data-a="unsent" data-id="${q.id}">رجّعه مستني</button>`}<button type="button" class="chip" data-a="del" data-id="${q.id}">شيله من القايمة</button></div>`}</div>`}).join('')||'<p class="note">القايمة فاضية. اضغط على فيلا أو بلوت في الخريطة، ومن اللون الرمادي أو الأحمر اختار البند وقدّمه.</p>');
     $('rq').hidden=false;
   }
@@ -1233,7 +1260,7 @@ Rules:
 ${W.map((q,i)=>`${i+1}. ${q.kind==='rev'?'REVISION of '+q.no+' (current status '+q.was+', Rev '+q.rv+')':'NEW'+(q.cpr?' (concrete pouring request, CPR)':'')}
 Package: ${q.pk}
 Description: ${q.ds}
-Attachments: ${files(q.t,q.pk).map(f=>f.n).join('; ')||'none listed'}`).join('\n\n')}`;
+Attachments: ${qFiles(q).join('; ')||'none listed'}`).join('\n\n')}`;
   }
   async function act(b){
     const a=b.dataset.a,m=t=>{const e=$('rqM');if(e)e.textContent=t};
@@ -1262,10 +1289,171 @@ Attachments: ${files(q.t,q.pk).map(f=>f.n).join('; ')||'none listed'}`).join('\n
   $('rqD').oninput=e=>{const i=e.target.dataset.i;if(i!=null){cur.texts[+i]=e.target.value;$('rqC'+i).innerHTML=checkLine(+i)}};
   $('rqD').onchange=e=>{if(e.target.id==='rqAlt'){cur.alt=+e.target.value;keep();fresh();review()}};
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rq').hidden)close()});
-  return {load,button,fromCard,prompt};
+  return {load,button,fromCard,prompt,list,gen,git,item,files,queued,saveCustom,saveAttachments,custom:()=>C,attachments:()=>A,
+    add:(L,msg)=>commit(q=>[...q,...L.filter(x=>!q.some(y=>y.id===x.id))],msg)};
 })();
 
-const VIEWS={map:['mapView','tabMap'],gap:['gapView','tabGap'],done:['doneView','tabDone'],plan:['planView','tabPlan'],cmp:['cmpView','tabCmp']};
+// ---- "new request" tab (owner only): any item or a new one, a known wording or a new one, files from the library or a new upload
+const NR=(()=>{
+  const PKS=Object.keys(PKA),blank=()=>({pk:'Architecture',t:null,newName:'',c:null,plots:[],off:[],scope:null,w:0,own:'',keepW:true,files:[],up:[],link:false,note:''});
+  let S=blank(),texts=[],edited={},done=null,busy=false,moreFiles=[],access=null;
+  const items=()=>[...D.tpl.filter(t=>t.pk===S.pk),...RQ.custom().items.filter(t=>t.pk===S.pk)];
+  const item=()=>RQ.item(S.t);
+  const isNew=()=>S.t==='+';
+  const villas=()=>S.plots.flatMap(i=>D.plots[i].v).filter(n=>!S.off.includes(n)).sort((a,b)=>a-b);
+  const sets=()=>{const v=villas();if(!v.length)return [];
+    if(S.scope==='villa')return v.map(n=>[n]);if(S.scope==='all')return [v];
+    return S.plots.slice().sort((a,b)=>D.plots[a].v[0]-D.plots[b].v[0]).map(i=>D.plots[i].v.filter(n=>!S.off.includes(n))).filter(x=>x.length)};
+  const uniq=L=>[...new Map(L.map(x=>[x.toLowerCase(),x])).values()];
+  /* wordings the item can use, with {V} and {C} in place of the villas and the cluster */
+  function wordings(){
+    const t=item();if(!t)return [];
+    const L=(RQ.custom().texts[t.id]||[]).slice();
+    if(!t.custom){const v=sets()[0]||D.plots[0].v,d=RQ.gen().describe(t,v);for(const a of d.alts.length?d.alts:[d]){const p=RQ.gen().pattern(a.ds);if(p)L.push(p)}}
+    return uniq(L);
+  }
+  /* what he types: with villa numbers in it they are swapped for the chosen ones, without them they are added at the end */
+  function ownPattern(){const s=S.own.replace(/\s+/g,' ').trim();if(!s)return '';if(/\{V\}/.test(s))return s;return RQ.gen().pattern(s)||s.replace(/[\s.,]+$/,'')+' for villas {V} at cluster {C}'}
+  const chosen=()=>{const W=wordings();return S.w==='+'||!W.length?ownPattern():W[S.w]||W[0]};
+  function make(){const p=chosen();texts=p?sets().map(v=>RQ.gen().fill(p,v,D.V[v[0]].c)):[];edited={}}
+  function pick(id){
+    S.t=id;S.w=0;S.own='';S.newName='';S.up=[];S.link=id==='+';
+    const t=item();S.files=t?RQ.files(t.id,t.pk).map(f=>f.n):[];
+    if(t)S.scope=t.custom?'plot':RQ.gen().info(t).scope;else S.scope='plot';
+    if(!wordings().length)S.w='+';make();
+  }
+  const library=()=>{const m=new Map();for(const [k,L] of Object.entries(RQ.attachments())){const t=RQ.item(k),pk=t?t.pk:PKA[k]?k:'';for(const f of L)if(!m.has(f.n))m.set(f.n,f.pk||pk)}
+    for(const f of moreFiles)if(!m.has(f.n)||!m.get(f.n))m.set(f.n,f.pk);return m};
+  function checkLine(i){
+    const v=sets()[i],t=item(),c=RQ.gen().check(texts[i],t||{id:-1},v,t?t.pk:S.pk),other=RQ.item(c.ts[0]);
+    if(!c.okV)return `<span class="ck no">⚠ الفلل في الوصف مش هي الفلل المختارة: ${c.villas.length>8?c.villas.length+' فيلا':c.villas.join(', ')||'مفيش أرقام مقروءة'}.</span>`;
+    if(t&&!t.custom&&!c.okT)return `<span class="ck no">⚠ الوصف بيتقري كبند تاني: ${esc(other?other.sn:'غير معروف')}.</span>`;
+    if((!t||t.custom)&&other)return `<span class="ck no">⚠ الفلل صح، بس اللوج ممكن يقرا الوصف ده كبند موجود: <bdi>${esc(other.sn)}</bdi>. لو هو نفس البند اختاره من القايمة.</span>`;
+    return '<span class="ck ok">✓ الفلل والكلاستر مطابقين</span>';
+  }
+  const size=b=>b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+  function problems(){
+    const L=[];if(!S.t)L.push('اختار البند');else if(isNew()&&!S.newName.trim())L.push('اكتب اسم البند الجديد');
+    if(!villas().length)L.push('اختار البلوت أو الفلل');else if(S.t&&!texts.length)L.push('اكتب الوصف');
+    if(texts.some(x=>!x.trim()))L.push('فيه وصف فاضي');return L;
+  }
+  function render(){
+    if($('newView').hidden)return;
+    const IT=items(),t=item(),W=wordings(),vs=villas(),se=sets();let h='<div class="nb"><div class="row"><h2>ريكوست جديد</h2><button type="button" class="chip" data-a="list" style="margin-inline-start:auto">📤 ريكوستات للرفع</button></div>';
+    if(done)h+=`<div class="ok2">✓ ${esc(done)}</div>`;
+    // 1 item
+    const G=new Map();for(const x of IT){const g=x.custom?'بنود أضفتها':x.g;if(!G.has(g))G.set(g,[]);G.get(g).push(x)}
+    h+=`<section class="st"><h3>1. البند</h3><div class="g2"><label><span class="lb">القسم</span><select id="nrPk">${PKS.map(p=>`<option value="${p}" ${p===S.pk?'selected':''}>${PKA[p]} (${p})</option>`).join('')}</select></label>
+<label><span class="lb">البند</span><select id="nrT"><option value="" ${S.t==null?'selected':''} disabled>اختار البند…</option><option value="+" ${isNew()?'selected':''}>＋ بند جديد مش في القايمة</option>${[...G].map(([g,L])=>`<optgroup label="${esc(g)}">${L.map(x=>`<option value="${esc(x.id)}" ${x.id===S.t?'selected':''}>${esc(x.sn)}</option>`).join('')}</optgroup>`).join('')}</select></label></div>
+${isNew()?`<label><span class="lb">اسم البند الجديد (هيتحفظ في القايمة للمرات الجاية)</span><input id="nrNew" class="en" maxlength="90" value="${esc(S.newName)}" placeholder="External Tiles - Entrance"></label>`:''}
+${t&&t.custom?`<div class="row"><button type="button" class="chip" data-a="delItem">شيل البند ده من القايمة</button></div>`:''}</section>`;
+    // 2 place
+    const cl=[...new Set(D.plots.map(p=>p.c))].sort((a,b)=>a-b);
+    h+=`<section class="st"><h3>2. المكان</h3><label><span class="lb">الكلاستر</span><select id="nrC"><option value="" ${S.c==null?'selected':''} disabled>اختار الكلاستر…</option>${cl.map(c=>`<option value="${c}" ${c===S.c?'selected':''}>كلاستر ${c}</option>`).join('')}</select></label>`;
+    if(S.c!=null){
+      const P=D.plots.filter(p=>p.c===S.c).sort((a,b)=>a.v[0]-b.v[0]);
+      h+=`<div><div class="lb">البلوتات (ممكن أكتر من واحد)</div><div class="row">${P.map(p=>`<button type="button" class="chip" data-a="plot" data-p="${p.id}" aria-pressed="${S.plots.includes(p.id)}">${p.v[0]}–${p.v[3]}</button>`).join('')}</div></div>`;
+      if(S.plots.length)h+=`<div><div class="lb">الفلل (اضغط على فيلا علشان تشيلها)</div><div class="row">${S.plots.flatMap(i=>D.plots[i].v).sort((a,b)=>a-b).map(n=>`<button type="button" class="chip" data-a="v" data-v="${n}" aria-pressed="${!S.off.includes(n)}">${n}</button>`).join('')}</div></div>
+<div><div class="lb">طريقة التقديم</div><div class="row">${[['plot','ريكوست لكل بلوت'],['villa','ريكوست لكل فيلا'],...(S.plots.length>1?[['all','ريكوست واحد للكل']]:[])].map(([k,n])=>`<button type="button" class="chip" data-a="scope" data-s="${k}" aria-pressed="${S.scope===k}">${n}</button>`).join('')}</div></div>`;
+      if(t&&vs.length){
+        const old=vs.map(n=>[n,(byV[n]||[]).filter(r=>r.ts.includes(t.id)).map(r=>r.st)]).filter(x=>x[1].length),q=vs.filter(n=>RQ.queued(t.id,[n]));
+        if(old.length)h+=`<div class="warn">ليها ريكوست قبل كده على نفس البند: ${old.slice(0,8).map(([n,s])=>`${n} (<bdi>${esc([...new Set(s)].join(', '))}</bdi>)`).join('، ')}${old.length>8?' و'+(old.length-8)+' تانيين':''}.</div>`;
+        if(q.length)h+=`<div class="warn">موجودة في قايمة الرفع على نفس البند: ${q.join('، ')}.</div>`;
+      }
+    }
+    h+='</section>';
+    // 3 description
+    h+='<section class="st"><h3>3. الوصف</h3>';
+    if(!S.t)h+='<div class="note">اختار البند الأول.</div>';else{
+      const own=S.w==='+'||!W.length,mine=RQ.custom().texts[S.t]||[];
+      if(W.length)h+=`<label><span class="lb">الصياغة</span><select id="nrW" class="en">${W.map((w,i)=>`<option value="${i}" ${i===S.w?'selected':''}>${mine.includes(w)?'★ ':''}${esc(w.replace('{V}','…').replace('{C}','…'))}</option>`).join('')}<option value="+" ${own?'selected':''}>＋ وصف جديد</option></select></label>`;
+      if(!own&&mine.includes(W[S.w]))h+='<div class="row"><button type="button" class="chip" data-a="delText">شيل الصياغة دي (★ من إضافتك)</button></div>';
+      if(own)h+=`<label><span class="lb">اكتب الوصف. أرقام الفلل والكلاستر بتتضاف لوحدها في الآخر</span><textarea id="nrOwn" placeholder="Architectural works - Installation of entrance tiles">${esc(S.own)}</textarea></label><label class="cb"><input type="checkbox" id="nrKeep" ${S.keepW?'checked':''}> احفظ الصياغة دي للبند ده للمرات الجاية</label>`;
+      h+=`<div id="nrTexts" style="display:grid;gap:10px"></div>`;
+    }
+    h+='</section>';
+    // 4 files
+    const lib=library(),left=[...lib].filter(([n])=>!S.files.includes(n)),by=p=>left.filter(x=>x[1]===p).map(x=>x[0]).sort();
+    h+=`<section class="st"><h3>4. المرفقات</h3>${S.files.map((n,i)=>`<div class="fl"><span>📎</span><span class="en">${esc(n)}</span><button type="button" data-a="rmF" data-i="${i}" aria-label="شيل ${esc(n)}">✕</button></div>`).join('')}
+${S.up.map((u,i)=>`<div class="fl"><span>⬆</span><span class="en">${esc(u.file.name)}<br><small>${size(u.file.size)}</small></span><small>${u.ok?'اترفع ✓':'جديد، هيترفع مع الحفظ'}</small><button type="button" data-a="rmU" data-i="${i}" aria-label="شيل ${esc(u.file.name)}">✕</button></div>`).join('')}
+${S.files.length+S.up.length?'':'<div class="note">مفيش مرفقات مختارة.</div>'}
+<label><span class="lb">اختار من المكتبة (${lib.size} ملف)</span><select id="nrF" class="en"><option value="">＋ ضيف ملف من المكتبة…</option>${[S.pk,...PKS.filter(p=>p!==S.pk),''].map(p=>by(p).length?`<optgroup label="${p?PKA[p]+' ('+p+')':'تاني'}">${by(p).map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}</optgroup>`:'').join('')}</select></label>
+<div class="row"><button type="button" class="chip" data-a="up" ${RQ.git()?'':'disabled'}>⬆ ارفع مرفق جديد من الجهاز</button><input type="file" id="nrUp" multiple accept=".pdf,.png,.jpg,.jpeg,.xlsx,.docx,.dwg" hidden>${RQ.git()?'':'<span class="note">الرفع محتاج تدخل بمفتاح المالك.</span>'}</div>
+${access===false&&RQ.git()?ACCESS:''}
+<label class="cb"><input type="checkbox" id="nrLink" ${S.link?'checked':''}> خلي المرفقات دي هي الثابتة للبند ده في كل مرة</label></section>`;
+    h+=`<section class="st"><label><span class="lb">ملاحظة ليك (مش بتترفع على ACC)</span><input id="nrNote" value="${esc(S.note)}"></label><div class="row"><button type="button" class="rst" data-a="save"></button><button type="button" class="chip" data-a="reset">ابدأ من الأول</button></div><div class="note" id="nrM" role="status"></div></section></div>`;
+    const fo=(document.activeElement||{}).id;$('newView').innerHTML=h;drawTexts();if(/^nr/.test(fo||'')&&$(fo))$(fo).focus({preventScroll:true});
+  }
+  const ACCESS=`<div class="warn"><b>المفتاح بتاعك لسه ملوش دخول على مستودع المرفقات.</b> بيتعمل مرة واحدة: افتح <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">مفاتيحك على GitHub</a>، ادخل على مفتاح Betco، اضغط Edit، وفي Repository access ضيف <bdi>Betco-Attachments</bdi> جنب Betco، وبعدها Update. المفتاح نفسه مش بيتغير، ومش هتحتاج تكتبه تاني. <button type="button" class="chip" data-a="again">جرّب تاني</button></div>`;
+  function drawTexts(){
+    const e=$('nrTexts'),se=sets();
+    if(e)e.innerHTML=texts.map((x,i)=>`<div><label class="lb" for="nrX${i}">الوصف النهائي${texts.length>1?' · <bdi>'+(se[i].length>1?se[i][0]+'–'+se[i][se[i].length-1]:se[i][0])+'</bdi>':''}</label><textarea id="nrX${i}" data-i="${i}">${esc(x)}</textarea><div id="nrK${i}">${checkLine(i)}</div></div>`).join('')||(villas().length?'':'<div class="note">اختار المكان علشان الوصف يتكتب بالأرقام.</div>');
+    foot();
+  }
+  function foot(){const b=$('newView').querySelector('[data-a=save]'),p=problems();b.disabled=busy||p.length>0;b.textContent=texts.length>1?'احفظ '+texts.length+' ريكوستات':'احفظ الريكوست';if(!busy)$('nrM').textContent=p.length?'ناقص: '+p.join('، '):RQ.git()?'هيتحفظ في قايمة الرفع. مفيش حاجة بتترفع على ACC دلوقت.':'هيتحفظ على الجهاز ده بس، لأنك مش داخل بمفتاح المالك.'}
+  const say=t=>{const e=$('nrM');if(e)e.textContent=t};
+  async function save(){
+    if(busy||problems().length)return;busy=true;foot();
+    try{
+      const pk=S.pk,se=sets(),out=texts.map(x=>x.replace(/\s+/g,' ').trim()),fresh=isNew();
+      // each step is remembered, so pressing save again after an error does not repeat what already went through
+      for(const [i,u] of S.up.entries())if(!u.ok){say(`جاري رفع ${u.file.name} (${i+1} من ${S.up.length})… سيب الصفحة مفتوحة`);u.name=await GH.putAttachment(pk,u.file);u.ok=true}
+      const files=[...S.files,...S.up.map(u=>u.name)].filter((x,i,a)=>a.indexOf(x)===i);
+      say('جاري الحفظ…');
+      let t=item();const p=S.w==='+'||!wordings().length?ownPattern():'',keepP=p&&(S.keepW)?p:'';
+      if(fresh){
+        const sn=S.newName.replace(/\s+/g,' ').trim(),same=items().find(x=>x.sn.toLowerCase()===sn.toLowerCase());
+        if(same)throw new Error('البند ده موجود في القايمة: '+sn);
+        t={id:'c'+Date.now().toString(36),sn,pk};
+      }
+      const id=t.id;
+      if(fresh||keepP)await RQ.saveCustom(c=>{if(fresh&&!c.items.some(x=>x.id===id))c.items.push({id,sn:t.sn,pk});if(keepP)c.texts[id]=uniq([keepP,...(c.texts[id]||[])]);return c},fresh?'New item: '+t.sn:'New wording: '+t.sn);
+      if(fresh){S.t=id;S.newName='';if(keepP)S.w=0}
+      if(S.link||S.up.length)await RQ.saveAttachments(a=>{const all=(a[pk]||[]).map(f=>f.n);
+        if(S.link)a[id]=files.filter(n=>!all.includes(n)).map(n=>({n}));
+        else{a._library=a._library||[];for(const u of S.up)if(!a._library.some(f=>f.n===u.name))a._library.push({n:u.name,pk})}return a},'Attachments: '+t.sn);
+      const at=new Date().toISOString(),I=fresh||t.custom?{}:RQ.gen().info(t);
+      await RQ.add(out.map((ds,i)=>({id:Date.now().toString(36)+i,kind:'new',t:id,sn:t.sn,pk:fresh||t.custom?pk:I.pk,v:se[i],cl:D.V[se[i][0]].c,ds,note:S.note.trim(),at,cpr:!!I.cpr,files})),'Request ready: '+t.sn);
+      const c=S.c;S=blank();S.pk=pk;S.c=c;busy=false;pick(id);done=`${out.length>1?'اتحفظوا '+out.length+' ريكوستات':'الريكوست اتحفظ'} في قايمة الرفع: ${t.sn}`;render();$('newView').scrollIntoView({block:'start'});
+    }catch(e){busy=false;
+      if(e.noAccess){access=false;render();say('⚠ ما اتحفظش: المفتاح ملوش دخول على مستودع المرفقات. الخطوات فوق في جزء المرفقات.')}
+      else{render();say('⚠ ما اتحفظش: '+(e.message||e))}}
+  }
+  async function look(){if(!RQ.git())return;try{moreFiles=await GH.listAttachments();access=true}catch(e){moreFiles=[];if(e.noAccess)access=false}render()}
+  function show(){if(!window.OWNER)return;setTab('new');render();if(access!==true)look()}
+  const V=$('newView');
+  V.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b||busy)return;const a=b.dataset.a;
+    if(a==='list')return RQ.list();if(a==='save')return save();if(a==='up')return $('nrUp').click();if(a==='again'){b.textContent='بجرّب…';return look()}
+    if(a==='delItem'||a==='delText'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='متأكد؟ اضغط تاني';return}
+      const id=S.t,w=wordings()[S.w];busy=true;try{await RQ.saveCustom(c=>{if(a==='delItem'){c.items=c.items.filter(x=>x.id!==id);delete c.texts[id]}else c.texts[id]=(c.texts[id]||[]).filter(x=>x!==w);return c},a==='delItem'?'Item removed':'Wording removed');busy=false;if(a==='delItem'){S.t=null;S.files=[];texts=[]}else{S.w=wordings().length?0:'+';make()}render()}catch(x){busy=false;render();say('⚠ '+(x.message||x))}return}
+    done=null;
+    if(a==='reset'){S=blank();texts=[]}
+    if(a==='plot'){const p=+b.dataset.p;if(S.plots.includes(p)){S.plots=S.plots.filter(x=>x!==p);S.off=S.off.filter(n=>!D.plots[p].v.includes(n))}else S.plots.push(p);if(S.plots.length<2&&S.scope==='all')S.scope='plot';make()}
+    if(a==='v'){const n=+b.dataset.v;S.off=S.off.includes(n)?S.off.filter(x=>x!==n):[...S.off,n];make()}
+    if(a==='scope'){S.scope=b.dataset.s;make()}
+    if(a==='rmF')S.files.splice(+b.dataset.i,1);
+    if(a==='rmU')S.up.splice(+b.dataset.i,1);
+    render()});
+  V.addEventListener('input',e=>{const x=e.target;if(x.dataset.i!=null&&x.id.startsWith('nrX')){texts[+x.dataset.i]=x.value;$('nrK'+x.dataset.i).innerHTML=checkLine(+x.dataset.i);return foot()}
+    if(x.id==='nrOwn'){S.own=x.value;make();drawTexts()}
+    if(x.id==='nrNew'){S.newName=x.value;foot()}
+    if(x.id==='nrNote')S.note=x.value});
+  V.addEventListener('change',e=>{const x=e.target;
+    if(x.id==='nrKeep'){S.keepW=x.checked;return}if(x.id==='nrLink'){S.link=x.checked;return}
+    if(!['nrPk','nrT','nrC','nrW','nrF','nrUp'].includes(x.id))return;done=null;
+    if(x.id==='nrPk'){S.pk=x.value;S.t=null;S.files=[];S.up=[];texts=[]}
+    if(x.id==='nrT')pick(x.value==='+'?'+':/^\d+$/.test(x.value)?+x.value:x.value);
+    if(x.id==='nrC'){S.c=+x.value;S.plots=[];S.off=[];if(S.scope==='all')S.scope='plot';make()}
+    if(x.id==='nrW'){S.w=x.value==='+'?'+':+x.value;make()}
+    if(x.id==='nrF'&&x.value)S.files.push(x.value);
+    if(x.id==='nrUp'){const big=[];for(const f of x.files)if(f.size>35*1048576)big.push(f.name);else if(!S.up.some(u=>u.file.name===f.name&&u.file.size===f.size))S.up.push({file:f});render();if(big.length)say('⚠ أكبر من 35 ميجا: '+big.join('، ')+'. ابعته في المحادثة وهيترفع من هناك.');return}
+    render()});
+  $('tabNew').onclick=show;
+  return {init(){if(location.hash==='#new')show()},dirty:()=>!$('newView').hidden&&(S.t!=null||busy),refresh:render};
+})();
+window.NR=NR;
+
+const VIEWS={map:['mapView','tabMap'],gap:['gapView','tabGap'],done:['doneView','tabDone'],plan:['planView','tabPlan'],cmp:['cmpView','tabCmp'],new:['newView','tabNew']};
 function setTab(n){for(const k in VIEWS){$(VIEWS[k][0]).hidden=k!==n;$(VIEWS[k][1]).setAttribute('aria-selected',k===n)}try{history.replaceState(null,'',n==='map'?location.pathname+location.search:'#'+n)}catch(_){}}
 function save(){try{localStorage.setItem('betco-ui',JSON.stringify({pk,mode,tsel,grp,mv:2}))}catch(e){}}
 
@@ -1593,7 +1781,7 @@ load().then(d=>{
     let o=false;
     try{if(window.claude&&claude.use){const u=await claude.use('user');o=!!(u&&await u.isOwner())}else o=!!(window.GH&&await GH.check())}catch(e){o=false}
     window.OWNER=o;document.documentElement.classList.toggle('owner',o);
-    if(o)RQ.load().then(()=>qCard());
+    if(o)RQ.load().then(()=>{qCard();NR.init()});
     try{NOTES.refresh()}catch(e){}
   }
 
