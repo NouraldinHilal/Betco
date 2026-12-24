@@ -129,9 +129,10 @@ function make(D){
     if(r.status==='Closed')st=r.fr!=null&&String(r.fr).trim()!==''?String(r.fr).trim():'A';
     if(!st)st=String(r.status||'').trim()||'SB';
     const P=parse(desc);
-    const [sc,bt]=best(desc,String(r.pk));
-    const ts=rules(desc,sc>=0.4?bt:-1);
-    const k=norm(desc).join(' ');if(!(k in KEYS))KEYS[k]=Object.keys(KEYS).length;
+    const k=norm(desc).join(' '),mine=D.own&&D.own.get(k);
+    const [sc,bt]=mine!=null?[1,mine]:best(desc,String(r.pk));
+    const ts=mine!=null?[mine]:rules(desc,sc>=0.4?bt:-1);
+    if(!(k in KEYS))KEYS[k]=Object.keys(KEYS).length;
     const o={k:KEYS[k],fx:P.fixed,no:String(r.no),st,rv:+r.rv||0,pk:String(r.pk),ds:desc.replace(/\s+/g,' ').trim(),v:P.v,t:ts.length?ts[0]:-1,ts,q:seq(r.no),cl:P.cl,how:P.how};
     if(r.sd)o.sd=r.sd;if(r.rd)o.rd=r.rd;if(r.dd)o.dd=r.dd;
     return o;
@@ -197,6 +198,27 @@ function stats(D,reqs){
   const SHO={};for(const k in sh)SHO[k]=r3(sh[k].d/sh[k].t);
   return {n:reqs.length,st,all:r3(done/tot),cl:CL,sh:SHO};
 }
-const API={make,rowsFromAOA,toISO,norm,stats};
+/* items the owner added in the app: they join the item list, and a request belongs to one when its text is the item's own wording
+   (villa and cluster numbers aside). custom = {items:[{id,sn,pk}], texts:{id:[wording with {V} and {C}]}} */
+const wkey=s=>norm(String(s).replace(/\{[VC]\}/g,' ')).join(' ');
+function addItems(D,custom){
+  const M=new Map(),items=((custom&&custom.items)||[]).filter(x=>Number.isInteger(x.id)&&!D.tpl.some(t=>t.id===x.id));
+  for(const x of items){
+    const L=(custom.texts&&custom.texts[x.id])||[];
+    /* a group of its own, so it never makes another item look skipped */
+    D.tpl.push({id:x.id,pk:x.pk,g:x.sn,sh:x.pk==='Survey'?'Structure':x.pk,sn:x.sn,tx:L,ds:(L[0]||x.sn).replace(/\{[VC]\}/g,'_____'),custom:true});
+    for(const w of L){const k=wkey(w);if(k&&!M.has(k))M.set(k,x.id)}
+  }
+  /* the two logs shipped with the app carry ready-made percentages: the new items had no request then */
+  if(items.length){
+    const n=D.tpl.length,k=(n-items.length)/n,r3=x=>Math.round(x*1000)/1000,c=sh=>D.tpl.filter(t=>t.sh===sh);
+    for(const h of D.hist||[]){const s=h.stats;s.all=r3(s.all*k);for(const x in s.cl)s.cl[x][0]=r3(s.cl[x][0]*k);
+      for(const x in s.sh){const T=c(x);s.sh[x]=r3(s.sh[x]*T.filter(t=>!t.custom).length/T.length)}}
+  }
+  D.own=M;D.ownKey=[...M].map(x=>x.join('=')).join('|')+'#'+items.map(x=>x.id).join();
+  if(M.size)for(const r of D.reqs){const id=M.get(wkey(r.ds));if(id!=null){r.ts=[id];r.t=id}}
+  return D;
+}
+const API={make,addItems,wkey,rowsFromAOA,toISO,norm,stats};
 if(typeof module!=='undefined')module.exports=API;else root.PROC=API;
 })(this);

@@ -39,7 +39,7 @@ function make(D,M){
       o.n+=1+((r.v.length===1)===(v.length===1)?2:0)+(r.ts.length===1?2:0)}
     const alts=[];for(const o of [...c1.values()].sort((a,b)=>b.n-a.n)){const ds=fill(o.p,v,c),k=check(ds,t,v,I.pk);if(k.okV&&k.okT)alts.push({ds,from:o.no,...k});if(alts.length===5)break}
     if(alts.length)return {...I,...alts[0],alts};
-    const ds=fill(fromTemplate(t),v,c);return {ds,from:null,alts:[],...I,...check(ds,t,v,I.pk)};
+    const ds=fill((t.tx&&t.tx.find(x=>x.includes('{V}')&&x.includes('{C}')))||fromTemplate(t),v,c);return {ds,from:null,alts:[],...I,...check(ds,t,v,I.pk)};
   }
   return {info,describe,check,pattern,fill};
 }

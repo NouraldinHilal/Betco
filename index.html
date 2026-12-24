@@ -583,10 +583,10 @@ footer.credit b{color:#d9a874}
 <script src="three.min.js"></script>
 <script src="OrbitControls.js"></script>
 <script src="v3d.js?v=4ad60557"></script>
-<script src="proc.js?v=72cc322d"></script>
-<script src="gdb.js?v=72cc322d"></script>
-<script src="pwa.js?v=72cc322d"></script>
-<script src="raise.js?v=51fe488f"></script>
+<script src="proc.js?v=b2e554c4"></script>
+<script src="gdb.js?v=b2e554c4"></script>
+<script src="pwa.js?v=b2e554c4"></script>
+<script src="raise.js?v=a3bd4e63"></script>
 <script>
 {
 const PK=['Structure','Architecture','Mechanical','Electrical','Survey'];
@@ -1154,7 +1154,7 @@ const DONE=(()=>{
 
 // ---- raising requests from the map (owner only): gray = new request, red = revision -> review the text -> saved list -> uploaded to ACC
 const RQ=(()=>{
-  let M=null,G=null,Q=[],A={},C={items:[],texts:{}},cur=null,ready=false,busy=false;
+  let M=null,G=null,Q=[],A={},C={items:[],texts:{},next:5000},cur=null,ready=false,busy=false;
   const LS='betco-raise';
   const gen=()=>{if(!G){M=PROC.make(D);G=RAISE.make(D,M)}return G};
   const tpl=id=>D.tpl.find(t=>t.id===id);
@@ -1166,7 +1166,7 @@ const RQ=(()=>{
     catch(e){$('upN').textContent='⚠ ما قدرتش أفتح قايمة الريكوستات: '+(e.message||e)}
     badge();
   }
-  const cust=c=>({items:(c&&c.items)||[],texts:(c&&c.texts)||{}});
+  const cust=c=>({items:(c&&c.items)||[],texts:(c&&c.texts)||{},next:(c&&c.next)||5000});
   const item=id=>tpl(id)||(x=>x&&{...x,g:'',ds:x.sn,custom:true})(C.items.find(x=>x.id===id));
   async function saveCustom(change,msg){if(git())C=await GH.saveData('custom.json',c=>change(cust(c)),msg);else{C=change(C);localStorage.setItem(LS+'-custom',JSON.stringify(C))}}
   async function saveAttachments(change,msg){if(git())A=await GH.saveData('attachments.json',c=>change(c||{}),msg);else{A=change(A);localStorage.setItem(LS+'-files',JSON.stringify(A))}}
@@ -1297,7 +1297,7 @@ Attachments: ${qFiles(q).join('; ')||'none listed'}`).join('\n\n')}`;
 const NR=(()=>{
   const PKS=Object.keys(PKA),blank=()=>({pk:'Architecture',t:null,newName:'',c:null,plots:[],off:[],scope:null,w:0,own:'',keepW:true,files:[],up:[],link:false,note:''});
   let S=blank(),texts=[],edited={},done=null,busy=false,moreFiles=[],access=null;
-  const items=()=>[...D.tpl.filter(t=>t.pk===S.pk),...RQ.custom().items.filter(t=>t.pk===S.pk)];
+  const items=()=>[...D.tpl.filter(t=>t.pk===S.pk),...RQ.custom().items.filter(t=>t.pk===S.pk&&!D.tpl.some(x=>x.id===t.id)).map(t=>RQ.item(t.id))];
   const item=()=>RQ.item(S.t);
   const isNew=()=>S.t==='+';
   const villas=()=>S.plots.flatMap(i=>D.plots[i].v).filter(n=>!S.off.includes(n)).sort((a,b)=>a-b);
@@ -1325,10 +1325,10 @@ const NR=(()=>{
   const library=()=>{const m=new Map();for(const [k,L] of Object.entries(RQ.attachments())){const t=RQ.item(k),pk=t?t.pk:PKA[k]?k:'';for(const f of L)if(!m.has(f.n))m.set(f.n,f.pk||pk)}
     for(const f of moreFiles)if(!m.has(f.n)||!m.get(f.n))m.set(f.n,f.pk);return m};
   function checkLine(i){
-    const v=sets()[i],t=item(),c=RQ.gen().check(texts[i],t||{id:-1},v,t?t.pk:S.pk),other=RQ.item(c.ts[0]);
+    const v=sets()[i],t=item(),c=RQ.gen().check(texts[i],t||{id:-1},v,t?t.pk:S.pk),k=PROC.wkey(texts[i]),used=D.reqs.filter(r=>r.ts.length&&!r.ts.includes(t?t.id:-1)&&PROC.wkey(r.ds)===k),other=used.length&&RQ.item(used[0].ts[0]);
     if(!c.okV)return `<span class="ck no">⚠ الفلل في الوصف مش هي الفلل المختارة: ${c.villas.length>8?c.villas.length+' فيلا':c.villas.join(', ')||'مفيش أرقام مقروءة'}.</span>`;
     if(t&&!t.custom&&!c.okT)return `<span class="ck no">⚠ الوصف بيتقري كبند تاني: ${esc(other?other.sn:'غير معروف')}.</span>`;
-    if((!t||t.custom)&&other)return `<span class="ck no">⚠ الفلل صح، بس اللوج ممكن يقرا الوصف ده كبند موجود: <bdi>${esc(other.sn)}</bdi>. لو هو نفس البند اختاره من القايمة.</span>`;
+    if((!t||t.custom)&&other)return `<span class="ck no">⚠ الوصف ده مستخدم في اللوج لبند موجود: <bdi>${esc(other.sn)}</bdi> (${used.length} ريكوست). لو هو نفس البند اختاره من القايمة، لأنك لو حفظت هنا الريكوستات دي هتتحسب على البند الجديد.</span>`;
     return '<span class="ck ok">✓ الفلل والكلاستر مطابقين</span>';
   }
   const size=b=>b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
@@ -1404,17 +1404,20 @@ ${access===false&&RQ.git()?ACCESS:''}
       if(fresh){
         const sn=S.newName.replace(/\s+/g,' ').trim(),same=items().find(x=>x.sn.toLowerCase()===sn.toLowerCase());
         if(same)throw new Error('البند ده موجود في القايمة: '+sn);
-        t={id:'c'+Date.now().toString(36),sn,pk};
+        t={id:null,sn,pk};
       }
-      const id=t.id;
-      if(fresh||keepP)await RQ.saveCustom(c=>{if(fresh&&!c.items.some(x=>x.id===id))c.items.push({id,sn:t.sn,pk});if(keepP)c.texts[id]=uniq([keepP,...(c.texts[id]||[])]);return c},fresh?'New item: '+t.sn:'New wording: '+t.sn);
-      if(fresh){S.t=id;S.newName='';if(keepP)S.w=0}
+      // the log is matched to a new item by its wording, so the final text of every request is kept with it
+      const learn=fresh||t.custom?uniq([...(keepP?[keepP]:[]),...out.map(x=>RQ.gen().pattern(x)||x)]):keepP?[keepP]:[];
+      if(learn.length)await RQ.saveCustom(c=>{if(fresh){t.id=c.next;c.next++;c.items.push({id:t.id,sn:t.sn,pk})}c.texts[t.id]=uniq([...learn,...(c.texts[t.id]||[])]);return c},fresh?'New item: '+t.sn:'New wording: '+t.sn);
+      const id=t.id;if(fresh){S.t=id;S.newName='';S.w=0}
       if(S.link||S.up.length)await RQ.saveAttachments(a=>{const all=(a[pk]||[]).map(f=>f.n);
         if(S.link)a[id]=files.filter(n=>!all.includes(n)).map(n=>({n}));
         else{a._library=a._library||[];for(const u of S.up)if(!a._library.some(f=>f.n===u.name))a._library.push({n:u.name,pk})}return a},'Attachments: '+t.sn);
       const at=new Date().toISOString(),I=fresh||t.custom?{}:RQ.gen().info(t);
       await RQ.add(out.map((ds,i)=>({id:Date.now().toString(36)+i,kind:'new',t:id,sn:t.sn,pk:fresh||t.custom?pk:I.pk,v:se[i],cl:D.V[se[i][0]].c,ds,note:S.note.trim(),at,cpr:!!I.cpr,files})),'Request ready: '+t.sn);
-      const c=S.c;S=blank();S.pk=pk;S.c=c;busy=false;pick(id);done=`${out.length>1?'اتحفظوا '+out.length+' ريكوستات':'الريكوست اتحفظ'} في قايمة الرفع: ${t.sn}`;render();$('newView').scrollIntoView({block:'start'});
+      const c=S.c;S=blank();S.pk=pk;S.c=c;busy=false;pick(id);done=`${out.length>1?'اتحفظوا '+out.length+' ريكوستات':'الريكوست اتحفظ'} في قايمة الرفع: ${t.sn}`;
+      if(fresh||t.custom){sessionStorage.setItem('nr-done',done+(fresh?'. البند الجديد دخل في الخريطة والنسب.':''));history.replaceState(null,'','#new');return location.reload()}
+      render();$('newView').scrollIntoView({block:'start'});
     }catch(e){busy=false;
       if(e.noAccess){access=false;render();say('⚠ ما اتحفظش: المفتاح ملوش دخول على مستودع المرفقات. الخطوات فوق في جزء المرفقات.')}
       else{render();say('⚠ ما اتحفظش: '+(e.message||e))}}
@@ -1425,7 +1428,7 @@ ${access===false&&RQ.git()?ACCESS:''}
   V.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b||busy)return;const a=b.dataset.a;
     if(a==='list')return RQ.list();if(a==='save')return save();if(a==='up')return $('nrUp').click();if(a==='again'){b.textContent='بجرّب…';return look()}
     if(a==='delItem'||a==='delText'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='متأكد؟ اضغط تاني';return}
-      const id=S.t,w=wordings()[S.w];busy=true;try{await RQ.saveCustom(c=>{if(a==='delItem'){c.items=c.items.filter(x=>x.id!==id);delete c.texts[id]}else c.texts[id]=(c.texts[id]||[]).filter(x=>x!==w);return c},a==='delItem'?'Item removed':'Wording removed');busy=false;if(a==='delItem'){S.t=null;S.files=[];texts=[]}else{S.w=wordings().length?0:'+';make()}render()}catch(x){busy=false;render();say('⚠ '+(x.message||x))}return}
+      const id=S.t,w=wordings()[S.w];busy=true;try{await RQ.saveCustom(c=>{if(a==='delItem'){c.items=c.items.filter(x=>x.id!==id);delete c.texts[id]}else c.texts[id]=(c.texts[id]||[]).filter(x=>x!==w);return c},a==='delItem'?'Item removed':'Wording removed');busy=false;if(a==='delItem'){sessionStorage.setItem('nr-done','البند اتشال من القايمة والخريطة.');history.replaceState(null,'','#new');return location.reload()}else{S.w=wordings().length?0:'+';make()}render()}catch(x){busy=false;render();say('⚠ '+(x.message||x))}return}
     done=null;
     if(a==='reset'){S=blank();texts=[]}
     if(a==='plot'){const p=+b.dataset.p;if(S.plots.includes(p)){S.plots=S.plots.filter(x=>x!==p);S.off=S.off.filter(n=>!D.plots[p].v.includes(n))}else S.plots.push(p);if(S.plots.length<2&&S.scope==='all')S.scope='plot';make()}
@@ -1449,7 +1452,7 @@ ${access===false&&RQ.git()?ACCESS:''}
     if(x.id==='nrUp'){const big=[];for(const f of x.files)if(f.size>35*1048576)big.push(f.name);else if(!S.up.some(u=>u.file.name===f.name&&u.file.size===f.size))S.up.push({file:f});render();if(big.length)say('⚠ أكبر من 35 ميجا: '+big.join('، ')+'. ابعته في المحادثة وهيترفع من هناك.');return}
     render()});
   $('tabNew').onclick=show;
-  return {init(){if(location.hash==='#new')show()},dirty:()=>!$('newView').hidden&&(S.t!=null||busy),refresh:render};
+  return {init(){try{done=sessionStorage.getItem('nr-done');sessionStorage.removeItem('nr-done')}catch(e){}if(location.hash==='#new'&&window.OWNER){show();history.replaceState(null,'',location.pathname+location.search)}},dirty:()=>!$('newView').hidden&&(S.t!=null||busy),refresh:render};
 })();
 window.NR=NR;
 
@@ -1457,7 +1460,13 @@ const VIEWS={map:['mapView','tabMap'],gap:['gapView','tabGap'],done:['doneView',
 function setTab(n){for(const k in VIEWS){$(VIEWS[k][0]).hidden=k!==n;$(VIEWS[k][1]).setAttribute('aria-selected',k===n)}try{history.replaceState(null,'',n==='map'?location.pathname+location.search:'#'+n)}catch(_){}}
 function save(){try{localStorage.setItem('betco-ui',JSON.stringify({pk,mode,tsel,grp,mv:2}))}catch(e){}}
 
-load().then(d=>{
+/* items the owner added join the list before anything is counted; a slow answer must not hold the page */
+async function withItems(d){
+  let c=null;
+  try{c=window.GH&&GH.readCustom?await Promise.race([GH.readCustom(),new Promise(ok=>setTimeout(()=>ok(JSON.parse(localStorage.getItem('betco-custom')||'null')),6000))]):JSON.parse(localStorage.getItem('betco-raise-custom')||'null')}catch(e){}
+  try{return PROC.addItems(d,c)}catch(e){console.warn(e);return d}
+}
+load().then(withItems).then(d=>{
   D=d; D.V={}; for(const v of D.villas) D.V[v.n]=v;
   for(const t of D.tpl) TG[t.id]=gk(t);
   for(const r of D.reqs) for(const n of r.v) (byV[n]||(byV[n]=[])).push(r);

@@ -30,7 +30,7 @@ async function getBuf(f){
 const loadX=()=>window.XLSX?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='xlsx.mini.min.js';sc.onload=ok;sc.onerror=()=>no(new Error('xlsx'));document.head.appendChild(sc)});
 let M=null;
 async function readOne(f,D){
-  const ck='f:'+f.path+'@'+f.sha;const c=await cget(ck);if(c)return c;
+  const ck='f:'+f.path+'@'+f.sha+(D.ownKey&&D.ownKey!=='#'?'@'+D.ownKey:'');const c=await cget(ck);if(c)return c;
   await loadX();
   const wb=XLSX.read(await getBuf(f),{cellDates:true});
   let got=null,err=null;
@@ -145,6 +145,14 @@ const GH={
   async readData(name){const r=await gh('contents/'+name+'?ref=requests&t='+Date.now());if(r.status===404)return null;if(!r.ok)throw new Error('GitHub '+r.status);
     const j=await r.json();GH.sha[name]=j.sha;return JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\s/g,'')))))},
   sha:{},
+  /* items the owner added: everyone needs them to draw the map. The owner reads them fresh, the others through GitHub's file server */
+  async readCustom(){
+    const lk='betco-custom';
+    try{let c;
+      if(tok()&&await GH.check())c=await GH.readData('custom.json');
+      else{const r=await fetch(`https://raw.githubusercontent.com/${OWNER_GH}/${REPO}/requests/custom.json`);if(!r.ok&&r.status!==404)throw new Error('HTTP '+r.status);c=r.ok?await r.json():null}
+      try{localStorage.setItem(lk,JSON.stringify(c))}catch(e){}return c;
+    }catch(e){try{return JSON.parse(localStorage.getItem(lk)||'null')}catch(_){return null}}},
   async saveData(name,change,msg){
     for(let k=0;;k++){
       delete GH.sha[name];const next=change(await GH.readData(name)),sha=GH.sha[name];
