@@ -173,6 +173,15 @@ const GH={
     const j=await r.json();if(!j.private)throw new Error('أصبح مستودع المرفقات عامًا، وتم إيقاف الرفع حتى يعود خاصًا');return j},
   async listAttachments(){await GH.attRepo();const r=await GH.att('/git/trees/main?recursive=1&t='+Date.now());if(!r.ok)throw new Error('GitHub '+r.status);
     return (await r.json()).tree.filter(x=>x.type==='blob'&&/\//.test(x.path)&&!/(^|\/)\./.test(x.path)).map(x=>({n:x.path.split('/').pop(),pk:x.path.split('/')[0],path:x.path,sha:x.sha}))},
+  /* short-lived download links for stored attachments, by file name */
+  async attLinks(names,pk){
+    const have=await GH.listAttachments(),out=[];
+    for(const n of names){
+      const L=have.filter(f=>f.n===n),f=L.find(f=>f.pk===pk)||L[0];if(!f)throw new Error('الملف '+n+' غير موجود في مستودع المرفقات');
+      const r=await GH.att('/contents/'+f.path.split('/').map(encodeURIComponent).join('/')+'?t='+Date.now());if(!r.ok)throw new Error('GitHub '+r.status);
+      const j=await r.json();if(!j.download_url)throw new Error('تعذر الحصول على رابط الملف '+n);out.push({name:n,url:j.download_url,size:j.size});
+    }
+    return out},
   /* returns the name the file was stored under; the same file is not stored twice and a different one never replaces an old one */
   async putAttachment(pk,file){
     const have=await GH.listAttachments(),buf=await file.arrayBuffer(),head=new TextEncoder().encode('blob '+buf.byteLength+'\0'),all=new Uint8Array(head.length+buf.byteLength);

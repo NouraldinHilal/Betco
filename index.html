@@ -688,9 +688,9 @@ return {open:()=>{if(WEL.fill)WEL.fill();open()},close,fill:null}})();
 <script src="three.min.js"></script>
 <script src="OrbitControls.js"></script>
 <script src="v3d.js?v=51d2e17d"></script>
-<script src="proc.js?v=a2a1b802"></script>
-<script src="gdb.js?v=a2a1b802"></script>
-<script src="pwa.js?v=a2a1b802"></script>
+<script src="proc.js?v=5a63c8cd"></script>
+<script src="gdb.js?v=5a63c8cd"></script>
+<script src="pwa.js?v=5a63c8cd"></script>
 <script src="raise.js?v=a3bd4e63"></script>
 <script>
 {
@@ -1411,6 +1411,17 @@ const RQ=(()=>{
   }
   /* direct upload: the "Betco ACC Upload" Chrome extension does the steps in ACC. Only a C whose revision is already open can go this way. */
   const ACC={err:{},run:{},ext:()=>!!document.documentElement.dataset.accExt,can:q=>q.kind==='rev'&&q.was==='C',old:()=>parseFloat(document.documentElement.dataset.accExt)<2,post:m=>window.postMessage({betco:'app',...m},location.origin)};
+  /* ACC has no file for this item: hand over the item's own attachment from the private repository. The links expire within minutes and the key stays here */
+  const ONLY={'PC C 76 TO 81.pdf':[76,77,78,79,81]};
+  async function accFiles(id){
+    try{
+      const q=Q.find(q=>q.id===id);if(!q)throw new Error('الطلب غير موجود في القائمة');
+      if(!git()||!GH.attLinks)throw new Error('يلزم الدخول بمفتاح المالك');
+      const N=qFiles(q);if(!N.length)throw new Error('ولا يوجد مرفق مسجل لهذا البند في التطبيق');
+      const bad=N.find(n=>ONLY[n]&&!ONLY[n].includes(q.cl));if(bad)throw new Error(`والمرفق المخزّن ${bad} لا يغطي مجموعة ${q.cl}`);
+      ACC.post({files:{id,list:await GH.attLinks(N,q.pk)}});
+    }catch(e){ACC.post({files:{id,error:e.message||String(e)}})}
+  }
   let accQ=Promise.resolve();
   function accStart(L){
     if(!L.length)return;L.forEach(q=>{ACC.run[q.id]=1;delete ACC.err[q.id]});list();
@@ -1426,12 +1437,13 @@ const RQ=(()=>{
   window.addEventListener('message',e=>{
     if(e.source!==window||e.origin!==location.origin||!e.data||e.data.betco!=='ext'||!window.OWNER)return;
     if(e.data.started&&e.data.started.error){ACC.run={};list();const m=$('rqM');if(m)m.textContent='⚠ '+e.data.started.error}
+    if(e.data.files)accFiles(e.data.files);
     for(const x of e.data.results||[])accQ=accQ.then(()=>accResult(x)).catch(er=>{ACC.err[x.id]=(x.ok?'قُدّم على ACC، ولم تُحفظ الحالة هنا: ':'')+(er.message||er);if(!$('rq').hidden&&!cur)list()});
   });
   function accTop(){
     const L=waiting().filter(q=>ACC.can(q)&&!(ACC.ext()&&ACC.old(q)));if(!L.length)return '';
     if(!ACC.ext())return '<p class="note">زر الرفع المباشر على ACC يعمل على Chrome في اللابتوب بعد تثبيت إضافة Betco ACC Upload مرة واحدة.</p>';
-    return L.length>1?`<button type="button" class="rst" data-a="accAll">رفع ${L.length} مراجعات على ACC</button>`:'';
+    return (L.length>1?`<button type="button" class="rst" data-a="accAll">رفع ${L.length} مراجعات على ACC</button>`:'')+(parseFloat(document.documentElement.dataset.accExt)<2.1?'<small class="note">يتوفر الإصدار 2.1 من الإضافة، ويأخذ المرفق المخزّن عند عدم وجود مرفق داخل الطلب.</small>':'');
   }
   function accBtn(q){
     if(state(q)==='sent'&&q.aw)return `<small class="note">${esc(q.aw)}</small>`;
