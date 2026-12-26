@@ -164,9 +164,9 @@ function toISO(x){
 /* aoa: array of arrays (first non-empty row with "Number"/"Description" is the header) */
 function rowsFromAOA(aoa){
   let hi=aoa.findIndex(r=>r&&r.some(c=>/^number$/i.test(String(c||'').trim()))&&r.some(c=>/description|title/i.test(String(c||''))));
-  if(hi<0)throw new Error('مش لاقي صف العناوين (Number و Description) في الملف');
+  if(hi<0)throw new Error('لم يُعثر على صف العناوين (Number و Description) في الملف');
   const m=mapHeaders(aoa[hi]);
-  for(const k of ['no','status','ds'])if(m[k]==null)throw new Error('عمود ناقص في الملف: '+{no:'Number',status:'Status',ds:'Description'}[k]);
+  for(const k of ['no','status','ds'])if(m[k]==null)throw new Error('عمود غير موجود في الملف: '+{no:'Number',status:'Status',ds:'Description'}[k]);
   const out=[];
   for(const r of aoa.slice(hi+1)){
     if(!r||r[m.no]==null||String(r[m.no]).trim()==='')continue;

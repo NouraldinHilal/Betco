@@ -25,7 +25,7 @@ async function list(dir){
 async function getBuf(f){
   for(const u of [f.path.split('/').map(encodeURIComponent).join('/')+'?v='+f.sha.slice(0,8),f.download_url]){
     if(!u)continue;try{const r=await fetch(u);if(r.ok)return await r.arrayBuffer()}catch(e){}}
-  throw new Error('ما قدرتش أنزّل '+f.name);
+  throw new Error('تعذر تنزيل '+f.name);
 }
 const loadX=()=>window.XLSX?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='xlsx.mini.min.js';sc.onload=ok;sc.onerror=()=>no(new Error('xlsx'));document.head.appendChild(sc)});
 let M=null;
@@ -35,7 +35,7 @@ async function readOne(f,D){
   const wb=XLSX.read(await getBuf(f),{cellDates:true});
   let got=null,err=null;
   for(const nm of wb.SheetNames){try{got=PROC.rowsFromAOA(XLSX.utils.sheet_to_json(wb.Sheets[nm],{header:1,raw:true,defval:null}));break}catch(e){err=e}}
-  if(!got)throw err||new Error('الملف فاضي');
+  if(!got)throw err||new Error('الملف فارغ');
   if(!M)M=PROC.make(D);
   const reqs=got.rows.map(M.one);
   let date='';for(const r of got.rows){for(const x of [r.rd,r.sd])if(x&&/^\d{4}-\d\d-\d\d/.test(x)&&x>date)date=String(x).slice(0,10)}
@@ -59,7 +59,7 @@ function older(xs,newest){
 }
 async function build(){
   const D=window.__D;if(!D)throw new Error('no data');
-  let files=[];try{files=await list('logs')}catch(e){note('⚠ ما قدرتش أقرا فولدر اللوجات دلوقتي، ظاهر آخر نسخة مدمجة.');return}
+  let files=[];try{files=await list('logs')}catch(e){note('⚠ تعذرت قراءة مجلد السجلات حاليًا، والمعروض آخر نسخة مدمجة.');return}
   const cur=files.find(f=>/^current\.txt$/i.test(f.name));
   const xs=files.filter(f=>f.type==='file'&&/\.(xlsx|xlsm|xls|csv)$/i.test(f.name)).map(f=>({f,day:nameDay(f.name)}))
     .sort((a,b)=>a.day.localeCompare(b.day)||a.f.name.localeCompare(b.f.name));
@@ -79,7 +79,7 @@ async function build(){
     }catch(e){console.warn(f.name,e)}};
   const link=()=>{got.sort((a,b)=>(a.m.date+a.m.at).localeCompare(b.m.date+b.m.at));let pk=builtK;
     for(const g of got){if(g.m.date>=curD.date){g.m.diff=JSON.stringify(Object.assign(diff(pk,g.k),{at:g.m.asof}));pk=g.k}}};
-  let i=0;for(const x of first){note(`جاري قراءة اللوجات… ${++i} من ${first.size}`);await take(x)}
+  let i=0;for(const x of first){note(`جارٍ قراءة السجلات… ${++i} من ${first.size}`);await take(x)}
   link();
   cols.logs=got.map(g=>({id:g.m.ver,data:()=>g.m}));
   let curVer=got.length?got[got.length-1].m.ver:null;
@@ -105,8 +105,8 @@ const tok=()=>{try{return localStorage.getItem(TK)||''}catch(e){return ''}};
 const b64txt=s=>btoa(unescape(encodeURIComponent(s)));
 const b64buf=buf=>{const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
 async function gh(path,opt){opt=opt||{};const base=API.replace(/\/contents\/$/,'');const r=await fetch(path?base+'/'+path:base,Object.assign({},opt,{headers:Object.assign({Accept:'application/vnd.github+json',Authorization:'Bearer '+tok()},opt.headers||{})}));
-  if(r.status===401)throw new Error('المفتاح مش شغال أو انتهى، ادخل بمفتاح جديد');
-  if(r.status===403)throw new Error('المفتاح ملوش صلاحية كتابة على المستودع');
+  if(r.status===401)throw new Error('المفتاح غير صالح أو منتهٍ، يُرجى الدخول بمفتاح جديد');
+  if(r.status===403)throw new Error('المفتاح لا يملك صلاحية الكتابة على المستودع');
   return r}
 async function shaOf(path){const r=await gh('contents/'+path.split('/').map(encodeURIComponent).join('/')+'?ref=main');if(r.status===404)return null;if(!r.ok)throw new Error('GitHub '+r.status);return (await r.json()).sha}
 async function put(path,b64,msg){
@@ -130,11 +130,11 @@ const GH={
   async setCurrent(ver){
     const D=window.__D;let name=null;
     const b=D.hist.find(h=>h.ver===ver);if(b)name=b.date;else{const m=fmap[ver];if(m)name=m}
-    if(!name)throw new Error('النسخة دي مش لاقيها');
+    if(!name)throw new Error('لم يُعثر على هذه النسخة');
     await put('logs/current.txt',b64txt(name+'\n'),'Current log: '+name);
   },
   async setNote(pid,t){
-    const D=window.__D;const p=D.plots.find(x=>x.id===pid);if(!p)throw new Error('بلوت مش معروف');
+    const D=window.__D;const p=D.plots.find(x=>x.id===pid);if(!p)throw new Error('قطعة غير معروفة');
     let txt='';try{const r=await gh('contents/notes.txt?ref=main',{headers:{Accept:'application/vnd.github.raw'}});if(r.ok)txt=await r.text()}catch(e){}
     const lines=txt.split(/\r?\n/).filter(ln=>{const m=ln.match(/^\s*(\d{4})/);return !(m&&p.v.includes(+m[1]))});
     while(lines.length&&!lines[lines.length-1].trim())lines.pop();
@@ -164,11 +164,11 @@ const GH={
   /* attachments live in a separate private repository: the owner's key must be allowed on it too */
   async att(path,opt){
     opt=opt||{};const r=await fetch(`https://api.github.com/repos/${OWNER_GH}/Betco-Attachments${path}`,Object.assign({},opt,{headers:Object.assign({Accept:'application/vnd.github+json',Authorization:'Bearer '+tok()},opt.headers||{})}));
-    if(r.status===401)throw new Error('المفتاح مش شغال أو انتهى، ادخل بمفتاح جديد');
-    if(r.status===403)throw Object.assign(new Error('المفتاح ملوش صلاحية على مستودع المرفقات'),{noAccess:true});
+    if(r.status===401)throw new Error('المفتاح غير صالح أو منتهٍ، يُرجى الدخول بمفتاح جديد');
+    if(r.status===403)throw Object.assign(new Error('المفتاح لا يملك صلاحية على مستودع المرفقات'),{noAccess:true});
     return r},
-  async attRepo(){const r=await GH.att('');if(r.status===404)throw Object.assign(new Error('المفتاح ملوش دخول على مستودع المرفقات'),{noAccess:true});if(!r.ok)throw new Error('GitHub '+r.status);
-    const j=await r.json();if(!j.private)throw new Error('مستودع المرفقات بقى عام، وقفت الرفع لحد ما يرجع خاص');return j},
+  async attRepo(){const r=await GH.att('');if(r.status===404)throw Object.assign(new Error('المفتاح لا يملك صلاحية الوصول إلى مستودع المرفقات'),{noAccess:true});if(!r.ok)throw new Error('GitHub '+r.status);
+    const j=await r.json();if(!j.private)throw new Error('أصبح مستودع المرفقات عامًا، وتم إيقاف الرفع حتى يعود خاصًا');return j},
   async listAttachments(){await GH.attRepo();const r=await GH.att('/git/trees/main?recursive=1&t='+Date.now());if(!r.ok)throw new Error('GitHub '+r.status);
     return (await r.json()).tree.filter(x=>x.type==='blob'&&/\//.test(x.path)&&!/(^|\/)\./.test(x.path)).map(x=>({n:x.path.split('/').pop(),pk:x.path.split('/')[0],path:x.path,sha:x.sha}))},
   /* returns the name the file was stored under; the same file is not stored twice and a different one never replaces an old one */
@@ -180,8 +180,8 @@ const GH={
     const same=have.find(f=>f.sha===sha&&f.n===name);if(same)return same.n;
     if(have.some(f=>f.n===name))name=name.replace(/(\.[^.]+)?$/,m=>' '+new Date().toISOString().slice(0,19).replace(/[T:]/g,'-')+m);
     const r=await GH.att('/contents/'+encodeURIComponent(pk)+'/'+encodeURIComponent(name),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'Attachment: '+name,content:b64buf(buf),branch:'main'})});
-    if(r.status===404)throw Object.assign(new Error('المفتاح ملوش صلاحية كتابة على مستودع المرفقات'),{noAccess:true});
-    if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}throw new Error('الملف '+name+' ما اترفعش (GitHub '+r.status+' '+m+')')}
+    if(r.status===404)throw Object.assign(new Error('المفتاح لا يملك صلاحية الكتابة على مستودع المرفقات'),{noAccess:true});
+    if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}throw new Error('الملف '+name+' لم يُرفع (GitHub '+r.status+' '+m+')')}
     return name},
   login(){showLogin()},
   logout(){try{localStorage.removeItem(TK)}catch(e){}location.hash='';location.reload()}
@@ -193,17 +193,17 @@ function showLogin(){
   w.style.cssText='position:fixed;inset:0;z-index:80;background:rgba(3,8,18,.78);display:flex;align-items:center;justify-content:center;padding:16px';
   w.innerHTML=`<div style="background:var(--bg,#0b1426);color:var(--ink,#e6edf7);border:1px solid var(--line,#22324d);border-radius:14px;max-width:520px;width:100%;padding:20px;font:inherit;direction:rtl">
    <h2 style="margin:0 0 8px;font-size:22px">🔑 دخول المالك</h2>
-   <p style="margin:0 0 12px;color:var(--mut,#9fb0c8);font-size:14px">حط مفتاح GitHub بتاعك (بيبدأ بـ github_pat_). بيتحفظ في المتصفح ده بس، ومحدش غيرك يقدر يعدّل من غيره.</p>
+   <p style="margin:0 0 12px;color:var(--mut,#9fb0c8);font-size:14px">أدخل مفتاح GitHub الخاص بك (يبدأ بـ github_pat_). يُحفظ المفتاح في هذا المتصفح فقط، ولا يمكن التعديل بدونه.</p>
    <input id="ghK" type="password" autocomplete="off" placeholder="github_pat_…" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid var(--line,#22324d);background:var(--card,#13213a);color:inherit;font:inherit;direction:ltr">
    <div style="display:flex;gap:8px;margin-top:12px;align-items:center"><button type="button" id="ghOK" class="chip">دخول</button><button type="button" id="ghNo" class="chip">إلغاء</button><span id="ghM" style="color:var(--mut,#9fb0c8);font-size:13px"></span></div></div>`;
   document.body.appendChild(w);
   const close=()=>{w.remove();if(location.hash==='#owner')history.replaceState(null,'',location.pathname)};
   w.querySelector('#ghNo').onclick=close;
   w.querySelector('#ghOK').onclick=async()=>{const k=w.querySelector('#ghK').value.trim();const m=w.querySelector('#ghM');if(!k)return;
-    m.textContent='بتأكد من المفتاح…';
+    m.textContent='جارٍ التحقق من المفتاح…';
     try{localStorage.setItem(TK,k)}catch(e){}okP=null;
-    if(await GH.check()){m.textContent='تمام ✓';history.replaceState(null,'',location.pathname);setTimeout(()=>location.reload(),400)}
-    else{try{localStorage.removeItem(TK)}catch(e){}okP=null;m.textContent='المفتاح ده مش شغال أو ملوش صلاحية كتابة على Betco-'}};
+    if(await GH.check()){m.textContent='تم ✓';history.replaceState(null,'',location.pathname);setTimeout(()=>location.reload(),400)}
+    else{try{localStorage.removeItem(TK)}catch(e){}okP=null;m.textContent='المفتاح غير صالح أو لا يملك صلاحية الكتابة على Betco-'}};
 }
 const wantLogin=location.hash==='#owner';
 window.addEventListener('DOMContentLoaded',()=>{
@@ -225,7 +225,7 @@ window.addEventListener('DOMContentLoaded',()=>{
     try{const r=await fetch('index.html',{method:'HEAD',cache:'no-store'});const v=r.ok&&r.headers.get('last-modified');
       if(v){if(!seen)seen=v;else if(v!==seen){
         if(!open()&&Date.now()-last>60000)return location.reload();
-        if(!document.getElementById('newB')){const h=document.querySelector('.htools');if(h){const b=document.createElement('button');b.type='button';b.id='newB';b.className='chip';b.style.borderColor='var(--A)';b.textContent='⬇ نزل تحديث جديد، اضغط لعرضه';b.onclick=()=>location.reload();h.prepend(b)}}
+        if(!document.getElementById('newB')){const h=document.querySelector('.htools');if(h){const b=document.createElement('button');b.type='button';b.id='newB';b.className='chip';b.style.borderColor='var(--A)';b.textContent='⬇ يتوفر تحديث جديد، اضغط لعرضه';b.onclick=()=>location.reload();h.prepend(b)}}
       }}
     }catch(e){}finally{busy=false}
   }
@@ -235,10 +235,10 @@ window.addEventListener('DOMContentLoaded',()=>{
 let ready=null;
 window.LDB={
   doc(p){return {get:async()=>{if(p.startsWith('log'))await (ready||(ready=build()));const v=docs.get(p);return {exists:v!==undefined,data:()=>v}},
-    set:async v=>{if(!GH.on)throw new Error('التعديل للمالك بس');
+    set:async v=>{if(!GH.on)throw new Error('التعديل متاح للمالك فقط');
       if(p==='log/meta')return GH.setCurrent(v.cur);
       const m=p.match(/^notes\/p(\d+)$/);if(m)return GH.setNote(+m[1],v.t||'');
-      throw new Error('مش مدعوم')}}},
+      throw new Error('غير مدعوم')}}},
   collection(c){return {get:async()=>{
     if(c==='logs'){await (ready||(ready=build()));return {docs:cols.logs||[]}}
     if(c==='notes')return {docs:await notes()};

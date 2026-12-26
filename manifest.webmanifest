@@ -1,7 +1,7 @@
 {
-  "name": "متابعة ريكوستات Betco",
+  "name": "متابعة طلبات الفحص - Betco",
   "short_name": "Betco",
-  "description": "متابعة ريكوستات الفحص لمشروع Betco على المخطط · تطوير Nouraldin Hilal",
+  "description": "متابعة طلبات الفحص لمشروع Betco على المخطط · تطوير Nouraldin Hilal",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
