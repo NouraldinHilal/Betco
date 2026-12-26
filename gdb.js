@@ -192,7 +192,7 @@ function showLogin(){
   const w=document.createElement('div');w.id='ghL';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
   w.style.cssText='position:fixed;inset:0;z-index:80;background:rgba(3,8,18,.78);display:flex;align-items:center;justify-content:center;padding:16px';
   w.innerHTML=`<div style="background:var(--bg,#0b1426);color:var(--ink,#e6edf7);border:1px solid var(--line,#22324d);border-radius:14px;max-width:520px;width:100%;padding:20px;font:inherit;direction:rtl">
-   <h2 style="margin:0 0 8px;font-size:22px">🔑 دخول المالك</h2>
+   <h2 style="margin:0 0 8px;font-size:22px">دخول المالك</h2>
    <p style="margin:0 0 12px;color:var(--mut,#9fb0c8);font-size:14px">أدخل مفتاح GitHub الخاص بك (يبدأ بـ github_pat_). يُحفظ المفتاح في هذا المتصفح فقط، ولا يمكن التعديل بدونه.</p>
    <input id="ghK" type="password" autocomplete="off" placeholder="github_pat_…" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid var(--line,#22324d);background:var(--card,#13213a);color:inherit;font:inherit;direction:ltr">
    <div style="display:flex;gap:8px;margin-top:12px;align-items:center"><button type="button" id="ghOK" class="chip">دخول</button><button type="button" id="ghNo" class="chip">إلغاء</button><span id="ghM" style="color:var(--mut,#9fb0c8);font-size:13px"></span></div></div>`;
@@ -212,7 +212,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   let taps=0,tt=0;const h1=document.querySelector('h1');
   if(h1)h1.addEventListener('click',()=>{const n=Date.now();taps=n-tt<700?taps+1:1;tt=n;if(taps>=5){taps=0;if(!tok())showLogin();}});
   GH.check().then(ok=>{if(!ok)return;const h=document.querySelector('.htools');if(!h)return;
-    const b=document.createElement('button');b.type='button';b.className='chip';b.textContent='🔓 خروج المالك';b.onclick=()=>GH.logout();h.appendChild(b)});
+    const b=document.createElement('button');b.type='button';b.className='chip';b.id='outB';b.title='خروج المالك';b.textContent='خروج المالك';b.onclick=()=>GH.logout();h.before(b)});
 });
 
 /* a page left open picks up a new log by itself: every push republishes the site, which changes Last-Modified */
