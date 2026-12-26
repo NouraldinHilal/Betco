@@ -27,6 +27,20 @@ window.V3D = (function () {
     m.castShadow = true; m.receiveShadow = true;
     return m;
   }
+  // u runs 0..1 across the villa, so a 1px-high texture paints it in side-by-side bands
+  function alongUV(g, P) {
+    let a = [(P[0][0] + P[3][0]) / 2, (P[0][1] + P[3][1]) / 2], b = [(P[1][0] + P[2][0]) / 2, (P[1][1] + P[2][1]) / 2];
+    if (a[0] > b[0]) [a, b] = [b, a];
+    const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy, p = g.attributes.position, uv = g.attributes.uv;
+    for (let i = 0; i < p.count; i++) uv.setXY(i, Math.min(.999, Math.max(.001, ((p.getX(i) / S - a[0]) * dx + (p.getZ(i) / S - a[1]) * dy) / L)), .5);
+  }
+  // parts: [[css colour, share], ...] or null for one plain colour
+  function bands(o, parts) {
+    const key = JSON.stringify(parts); if (o.key === key) return; o.key = key;
+    const d = o.tex.image.data; if (!parts) d.fill(255);
+    else { let x = 0; for (const [c, w] of parts) { const k = new THREE.Color(c), e = Math.round((x + w) * 64); for (let i = Math.round(x * 64); i < e && i < 64; i++) d.set([k.r * 255, k.g * 255, k.b * 255, 255], i * 4); x += w; } }
+    o.tex.needsUpdate = true;
+  }
   function wallTexture() {
     const c = document.createElement('canvas'); c.width = 128; c.height = 128;
     const x = c.getContext('2d');
@@ -103,14 +117,17 @@ window.V3D = (function () {
       const B = shrink(v.poly, 0.93);
       const g = new THREE.Group(); g.userData.n = v.n;
       const body = prism(B, 0.5, 3.0, [capMat, wallMat]);
-      const roofMat = new THREE.MeshStandardMaterial({ color: '#888', roughness: 0.6, transparent: true });
+      const tex = new THREE.DataTexture(new Uint8Array(64 * 4).fill(255), 64, 1, THREE.RGBAFormat);
+      tex.encoding = THREE.sRGBEncoding; tex.needsUpdate = true;
+      const roofMat = new THREE.MeshStandardMaterial({ map: tex, color: '#888', roughness: 0.6, transparent: true });
       const roof = prism(shrink(B, 1.03), 3.5, 0.28, roofMat);
       const annexB = shrink(B, 0.5);
       const annex = prism(annexB, 3.78, 1.5, [capMat, wallMat]);
       const annexRoof = prism(shrink(annexB, 1.06), 5.28, 0.22, roofMat);
+      for (const m of [roof, annexRoof]) alongUV(m.geometry, v.poly);
       for (const m of [body, roof, annex, annexRoof]) { m.userData.n = v.n; g.add(m); }
       scene.add(g);
-      villaObjs[v.n] = { g, roofMat, c: cen(v.poly) };
+      villaObjs[v.n] = { g, roofMat, tex, c: cen(v.poly) };
     }
     // white pins over the selected villa(s)
     const pinGeo = new THREE.ConeGeometry(0.9, 2.4, 4); pinGeo.rotateX(Math.PI);
@@ -190,10 +207,11 @@ window.V3D = (function () {
     anim = { t0: performance.now(), d: 700, ft: ctl.target.clone(), tt, fp: cam.position.clone(), tp };
   }
   // sel: villa numbers to mark, dim(n): villas to fade
-  function paint(fill, sel, dim) {
+  function paint(fill, sel, dim, mix) {
     if (!R) return;
     for (const [n, o] of Object.entries(villaObjs)) {
-      o.roofMat.color.copy(resolve(fill(+n)));
+      const parts = mix && mix(+n); bands(o, parts || null);
+      o.roofMat.color.copy(resolve(parts ? '#ffffff' : fill(+n)));
       const isSel = sel.includes(+n), off = dim(+n);
       o.roofMat.opacity = off ? 0.3 : 1;
       o.g.position.y = isSel ? 0.6 : 0;
