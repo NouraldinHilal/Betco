@@ -38,26 +38,5 @@
   "no": "01110-ZFP-WIR-ST-01983",
   "rv": 1,
   "was": "C"
- },
- {
-  "id": "my4b63ew0",
-  "kind": "rev",
-  "t": 58,
-  "sn": "Formwork + Steel - Parapet",
-  "pk": "Structure",
-  "v": [
-   1141,
-   1142,
-   1143,
-   1144
-  ],
-  "cl": 76,
-  "ds": "Formwork and reinforcement for parapet at the roof and upper roof of Villa 1141,1142,1143,1144 at cluster 76",
-  "note": "",
-  "at": "2026-12-26T11:00:34.376Z",
-  "no": "01110-ZFP-WIR-ST-04250-01",
-  "rv": 2,
-  "was": "C",
-  "sent": "2026-12-26T11:05:00.000Z"
  }
 ]
