@@ -1282,7 +1282,7 @@ const RQ=(()=>{
   const git=()=>!!(window.GH&&GH.on);
   async function load(){
     try{if(git()){Q=(await GH.readData('queue.json'))||[];A=(await GH.readData('attachments.json'))||{};C=cust(await GH.readData('custom.json'))}
-      else{Q=JSON.parse(localStorage.getItem(LS)||'[]');A=JSON.parse(localStorage.getItem(LS+'-files')||'{}');C=cust(JSON.parse(localStorage.getItem(LS+'-custom')||'null'))}ready=true}
+      else{Q=JSON.parse(localStorage.getItem(LS)||'[]');A=JSON.parse(localStorage.getItem(LS+'-files')||'{}');C=cust(JSON.parse(localStorage.getItem(LS+'-custom')||'null'))}ready=true;if(window.OWNER)ACC.post({hello:1})}
     catch(e){$('upN').textContent='⚠ تعذر فتح قائمة الطلبات: '+(e.message||e)}
     badge();
   }
@@ -1381,13 +1381,43 @@ const RQ=(()=>{
 <div class="row"><button type="button" class="rst" data-a="save" ${cur.texts.length?'':'disabled'}>اعتماد وحفظ${cur.texts.length>1?' '+cur.texts.length+' طلبات':''}</button><button type="button" class="chip" data-a="close">إلغاء</button><span class="note" id="rqM">${git()?'':'سيُحفظ على هذا الجهاز فقط لعدم تسجيل الدخول بمفتاح المالك.'}</span></div>`;
     $('rqD').innerHTML=h;$('rq').hidden=false;
   }
+  /* direct upload: the "Betco ACC Upload" Chrome extension does the steps in ACC. Only a C whose revision is already open can go this way. */
+  const ACC={err:{},run:{},ext:()=>!!document.documentElement.dataset.accExt,can:q=>q.kind==='rev'&&q.was==='C'&&q.rv>0&&!/unspecified/i.test(q.no),post:m=>window.postMessage({betco:'app',...m},location.origin)};
+  let accQ=Promise.resolve();
+  function accStart(L){
+    if(!L.length)return;L.forEach(q=>{ACC.run[q.id]=1;delete ACC.err[q.id]});list();
+    ACC.post({run:L.map(q=>({id:q.id,no:q.no,rv:q.rv,ds:q.ds}))});
+  }
+  async function accResult(x){
+    delete ACC.run[x.id];const q=Q.find(q=>q.id===x.id);
+    if(!q){ACC.post({saved:x.id});return}
+    if(x.ok){if(!q.sent)await commit(L=>L.map(q=>q.id===x.id?{...q,sent:new Date().toISOString()}:q),'Submitted on ACC: '+x.no);ACC.post({saved:x.id})}
+    else{ACC.err[x.id]=(x.sure?'لم يُقدَّم: ':'غير مؤكد: ')+x.msg;ACC.post({saved:x.id})}
+    if(!$('rq').hidden&&!cur)list();
+  }
+  window.addEventListener('message',e=>{
+    if(e.source!==window||e.origin!==location.origin||!e.data||e.data.betco!=='ext'||!window.OWNER)return;
+    if(e.data.started&&e.data.started.error){ACC.run={};list();const m=$('rqM');if(m)m.textContent='⚠ '+e.data.started.error}
+    for(const x of e.data.results||[])accQ=accQ.then(()=>accResult(x)).catch(er=>{ACC.err[x.id]=(x.ok?'قُدّم على ACC، ولم تُحفظ الحالة هنا: ':'')+(er.message||er);if(!$('rq').hidden&&!cur)list()});
+  });
+  function accTop(){
+    const L=waiting().filter(ACC.can);if(!L.length)return '';
+    if(!ACC.ext())return '<p class="note">زر الرفع المباشر على ACC يعمل على Chrome في اللابتوب بعد تثبيت إضافة Betco ACC Upload مرة واحدة.</p>';
+    return L.length>1?`<button type="button" class="rst" data-a="accAll">رفع ${L.length} مراجعات على ACC</button>`:'';
+  }
+  function accBtn(q){
+    if(state(q)!=='wait')return '';
+    if(ACC.run[q.id])return '<div class="note">جارٍ الرفع في نافذة ACC… لا تُغلقها.</div>';
+    const e=ACC.err[q.id]?`<div class="warn">⚠ ${esc(ACC.err[q.id])}</div>`:'';
+    return e+(ACC.can(q)?(ACC.ext()?`<div class="row"><button type="button" class="rst" data-a="acc" data-id="${q.id}">رفع على ACC الآن</button></div>`:''):'<small class="note">يُرفع عن طريق Claude، فالرفع المباشر للمراجعات المفتوحة بكود C فقط.</small>');
+  }
   function list(){
     cur=null;$('rqT').textContent='طلبات جاهزة للرفع';$('rqN').textContent=waiting().length+' بانتظار الرفع';
     const L=Q.slice().reverse();
-    $('rqD').innerHTML=(waiting().length?`<div class="row"><button type="button" class="rst" data-a="copy">نسخ تعليمات الرفع لـ Claude في Chrome</button><span class="note" id="rqM"></span></div>`:'')+(L.map(q=>{const s=state(q),l=inLog(q);
+    $('rqD').innerHTML=(waiting().length?`<div class="row">${accTop()}<button type="button" class="${ACC.ext()?'chip':'rst'}" data-a="copy">نسخ تعليمات الرفع لـ Claude في Chrome</button><span class="note" id="rqM"></span></div>`:'')+(L.map(q=>{const s=state(q),l=inLog(q);
       return `<div class="it" style="--q:${ST[s][1]}"><div class="row"><span class="stt">${ST[s][0]}</span><b>${q.kind==='rev'?'مراجعة (Rev)':'جديد'}</b><small>مجموعة ${q.cl} · <bdi>${vtxt(q.v)}</bdi> · ${esc(PKA[q.pk]||q.pk)} · ${q.at.slice(0,10)}</small></div>
 <div class="en"><b>${esc(q.sn)}</b>${q.kind==='rev'?` <small>${esc(q.no)}</small>`:''}</div><div class="en">${esc(q.ds)}</div>${qFiles(q).length?`<small class="en">📎 ${esc(qFiles(q).join(' · '))}</small>`:''}${l?`<small class="en">${esc(l.no)} · ${esc(l.st)}</small>`:''}${q.note?`<small>${esc(q.note)}</small>`:''}
-${s==='log'?'':`<div class="row">${s==='wait'?`<button type="button" class="chip" data-a="sent" data-id="${q.id}">تحديد كمرفوع</button>`:`<button type="button" class="chip" data-a="unsent" data-id="${q.id}">إعادة إلى الانتظار</button>`}<button type="button" class="chip" data-a="del" data-id="${q.id}">حذف من القائمة</button></div>`}</div>`}).join('')||'<p class="note">القائمة فارغة. اضغط على فيلا أو قطعة في المخطط، ثم اختر البند من اللون الرمادي أو الأحمر لتقديمه.</p>');
+${accBtn(q)}${s==='log'?'':`<div class="row">${s==='wait'?`<button type="button" class="chip" data-a="sent" data-id="${q.id}">تحديد كمرفوع</button>`:`<button type="button" class="chip" data-a="unsent" data-id="${q.id}">إعادة إلى الانتظار</button>`}<button type="button" class="chip" data-a="del" data-id="${q.id}">حذف من القائمة</button></div>`}</div>`}).join('')||'<p class="note">القائمة فارغة. اضغط على فيلا أو قطعة في المخطط، ثم اختر البند من اللون الرمادي أو الأحمر لتقديمه.</p>');
     $('rq').hidden=false;
   }
   /* the text for Claude in Chrome. In ACC a "C" is already open as a new revision that waits for submission; only D and R need "Create new revision".
@@ -1429,6 +1459,8 @@ Attachments: ${q.kind==='rev'&&!(/unspecified/i.test(q.no)&&!+q.rv)?"the PDF of 
     if(a==='gscope'){cur.g.find(g=>g.t===+b.dataset.t).scope=b.dataset.s;const y=$('rqD').scrollTop;spread();reviewBulk();$('rqD').scrollTop=y;return}
     if(a==='drop'){cur.drop[cur.L[+b.dataset.i].k]=1;const y=$('rqD').scrollTop;spread();reviewBulk();$('rqD').scrollTop=y;return}
     if(a==='copy'){try{await navigator.clipboard.writeText(prompt());m('تم النسخ ✓ افتح ACC في Chrome والصقها لـ Claude')}catch(e){m('النسخ غير متاح في هذا المتصفح')}return}
+    if(a==='acc')return accStart(waiting().filter(q=>q.id===b.dataset.id));
+    if(a==='accAll')return accStart(waiting().filter(ACC.can));
     if(busy)return;busy=true;b.disabled=true;
     try{
       if(a==='saveAll'){
