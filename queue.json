@@ -160,5 +160,25 @@
   "no": "01110-ZFP-WIR-ST-014417",
   "rv": 1,
   "was": "C"
+ },
+ {
+  "id": "my4fhv5x0",
+  "kind": "rev",
+  "t": 4,
+  "sn": "Bottom Steel - RC Raft",
+  "pk": "Structure",
+  "v": [
+   1161,
+   1162,
+   1163,
+   1164
+  ],
+  "cl": 78,
+  "ds": "Bottom reinforcement of RC Raft for villas 1161,1162,1163,1164 at cluster 78",
+  "note": "",
+  "at": "2026-12-26T13:01:42.021Z",
+  "no": "01110-Unspecified",
+  "rv": 0,
+  "was": "C"
  }
 ]
