@@ -1382,11 +1382,11 @@ const RQ=(()=>{
     $('rqD').innerHTML=h;$('rq').hidden=false;
   }
   /* direct upload: the "Betco ACC Upload" Chrome extension does the steps in ACC. Only a C whose revision is already open can go this way. */
-  const ACC={err:{},run:{},ext:()=>!!document.documentElement.dataset.accExt,can:q=>q.kind==='rev'&&q.was==='C'&&q.rv>0&&!/unspecified/i.test(q.no),post:m=>window.postMessage({betco:'app',...m},location.origin)};
+  const ACC={err:{},run:{},ext:()=>!!document.documentElement.dataset.accExt,can:q=>q.kind==='rev'&&q.was==='C',old:q=>!+q.rv&&parseFloat(document.documentElement.dataset.accExt)<1.1,post:m=>window.postMessage({betco:'app',...m},location.origin)};
   let accQ=Promise.resolve();
   function accStart(L){
     if(!L.length)return;L.forEach(q=>{ACC.run[q.id]=1;delete ACC.err[q.id]});list();
-    ACC.post({run:L.map(q=>({id:q.id,no:q.no,rv:q.rv,ds:q.ds}))});
+    ACC.post({run:L.map(q=>({id:q.id,no:q.no,rv:+q.rv||0,ds:q.ds}))});
   }
   async function accResult(x){
     delete ACC.run[x.id];const q=Q.find(q=>q.id===x.id);
@@ -1401,7 +1401,7 @@ const RQ=(()=>{
     for(const x of e.data.results||[])accQ=accQ.then(()=>accResult(x)).catch(er=>{ACC.err[x.id]=(x.ok?'قُدّم على ACC، ولم تُحفظ الحالة هنا: ':'')+(er.message||er);if(!$('rq').hidden&&!cur)list()});
   });
   function accTop(){
-    const L=waiting().filter(ACC.can);if(!L.length)return '';
+    const L=waiting().filter(q=>ACC.can(q)&&!(ACC.ext()&&ACC.old(q)));if(!L.length)return '';
     if(!ACC.ext())return '<p class="note">زر الرفع المباشر على ACC يعمل على Chrome في اللابتوب بعد تثبيت إضافة Betco ACC Upload مرة واحدة.</p>';
     return L.length>1?`<button type="button" class="rst" data-a="accAll">رفع ${L.length} مراجعات على ACC</button>`:'';
   }
@@ -1409,7 +1409,7 @@ const RQ=(()=>{
     if(state(q)!=='wait')return '';
     if(ACC.run[q.id])return '<div class="note">جارٍ الرفع في نافذة ACC… لا تُغلقها.</div>';
     const e=ACC.err[q.id]?`<div class="warn">⚠ ${esc(ACC.err[q.id])}</div>`:'';
-    return e+(ACC.can(q)?(ACC.ext()?`<div class="row"><button type="button" class="rst" data-a="acc" data-id="${q.id}">رفع على ACC الآن</button></div>`:''):'<small class="note">يُرفع عن طريق Claude، فالرفع المباشر للمراجعات المفتوحة بكود C فقط.</small>');
+    return e+(ACC.can(q)?(ACC.ext()?ACC.old(q)?'<small class="note">يلزم تحديث إضافة Betco ACC Upload إلى الإصدار 1.1 لرفع هذا الطلب.</small>':`<div class="row"><button type="button" class="rst" data-a="acc" data-id="${q.id}">رفع على ACC الآن</button></div>`:''):'<small class="note">يُرفع عن طريق Claude، فالرفع المباشر للمراجعات المفتوحة بكود C فقط.</small>');
   }
   function list(){
     cur=null;$('rqT').textContent='طلبات جاهزة للرفع';$('rqN').textContent=waiting().length+' بانتظار الرفع';
@@ -1441,6 +1441,7 @@ Rules:
 - Attachments are added in that window, under "attach from". Choose "Project Files" and search for the file by its name. If it is not there, leave the window open and ask me to add the file from my computer, then continue when I say so. Do not skip the item.
 - For a revision, the attachment is the file of the previous revision that got code C: open the previous Rev tab in the item and, on the "Review step" row, download the PDF directly with its download icon (no need to open or read it), then add that same file in the submit window. If you can not add it yourself, leave the window open and tell me its name so I add it from my Downloads folder.
 - Revisions of existing items: I reviewed and approved them, so submit each one without asking me again. Before pressing Done, check that the number, description and villas match the item below and that the attachment is there. If anything does not match, or the item is already submitted, do not submit it: skip it and tell me at the end.
+- If the submit window already shows a PDF, keep it and do not add another.
 - New items: stop before each submit, show me the filled item, and submit only after I approve.
 - If a button or field is missing or greyed out, stop and tell me its name and what the page shows.
 - At the end, list the ACC number and new status of every item.
@@ -1460,7 +1461,7 @@ Attachments: ${q.kind==='rev'&&!(/unspecified/i.test(q.no)&&!+q.rv)?"the PDF of 
     if(a==='drop'){cur.drop[cur.L[+b.dataset.i].k]=1;const y=$('rqD').scrollTop;spread();reviewBulk();$('rqD').scrollTop=y;return}
     if(a==='copy'){try{await navigator.clipboard.writeText(prompt());m('تم النسخ ✓ افتح ACC في Chrome والصقها لـ Claude')}catch(e){m('النسخ غير متاح في هذا المتصفح')}return}
     if(a==='acc')return accStart(waiting().filter(q=>q.id===b.dataset.id));
-    if(a==='accAll')return accStart(waiting().filter(ACC.can));
+    if(a==='accAll')return accStart(waiting().filter(q=>ACC.can(q)&&!ACC.old(q)));
     if(busy)return;busy=true;b.disabled=true;
     try{
       if(a==='saveAll'){
