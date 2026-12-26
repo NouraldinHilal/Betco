@@ -1382,7 +1382,7 @@ const RQ=(()=>{
     $('rqD').innerHTML=h;$('rq').hidden=false;
   }
   /* direct upload: the "Betco ACC Upload" Chrome extension does the steps in ACC. Only a C whose revision is already open can go this way. */
-  const ACC={err:{},run:{},ext:()=>!!document.documentElement.dataset.accExt,can:q=>q.kind==='rev'&&q.was==='C',old:q=>!+q.rv&&parseFloat(document.documentElement.dataset.accExt)<1.1,post:m=>window.postMessage({betco:'app',...m},location.origin)};
+  const ACC={err:{},run:{},ext:()=>!!document.documentElement.dataset.accExt,can:q=>q.kind==='rev'&&q.was==='C',old:()=>parseFloat(document.documentElement.dataset.accExt)<2,post:m=>window.postMessage({betco:'app',...m},location.origin)};
   let accQ=Promise.resolve();
   function accStart(L){
     if(!L.length)return;L.forEach(q=>{ACC.run[q.id]=1;delete ACC.err[q.id]});list();
@@ -1391,7 +1391,7 @@ const RQ=(()=>{
   async function accResult(x){
     delete ACC.run[x.id];const q=Q.find(q=>q.id===x.id);
     if(!q){ACC.post({saved:x.id});return}
-    if(x.ok){if(!q.sent)await commit(L=>L.map(q=>q.id===x.id?{...q,sent:new Date().toISOString()}:q),'Submitted on ACC: '+x.no);ACC.post({saved:x.id})}
+    if(x.ok){if(!q.sent)await commit(L=>L.map(q=>q.id===x.id?{...q,sent:new Date().toISOString(),...(x.msg?{aw:x.msg}:{})}:q),'Submitted on ACC: '+x.no);ACC.post({saved:x.id})}
     else{ACC.err[x.id]=(x.sure?'لم يُقدَّم: ':'غير مؤكد: ')+x.msg;ACC.post({saved:x.id})}
     if(!$('rq').hidden&&!cur)list();
   }
@@ -1406,10 +1406,11 @@ const RQ=(()=>{
     return L.length>1?`<button type="button" class="rst" data-a="accAll">رفع ${L.length} مراجعات على ACC</button>`:'';
   }
   function accBtn(q){
+    if(state(q)==='sent'&&q.aw)return `<small class="note">${esc(q.aw)}</small>`;
     if(state(q)!=='wait')return '';
     if(ACC.run[q.id])return '<div class="note">جارٍ الرفع في نافذة ACC… لا تُغلقها.</div>';
     const e=ACC.err[q.id]?`<div class="warn">⚠ ${esc(ACC.err[q.id])}</div>`:'';
-    return e+(ACC.can(q)?(ACC.ext()?ACC.old(q)?'<small class="note">يلزم تحديث إضافة Betco ACC Upload إلى الإصدار 1.1 لرفع هذا الطلب.</small>':`<div class="row"><button type="button" class="rst" data-a="acc" data-id="${q.id}">رفع على ACC الآن</button></div>`:''):'<small class="note">يُرفع عن طريق Claude، فالرفع المباشر للمراجعات المفتوحة بكود C فقط.</small>');
+    return e+(ACC.can(q)?(ACC.ext()?ACC.old(q)?'<small class="note">يلزم تحديث إضافة Betco ACC Upload إلى الإصدار 2.0.</small>':`<div class="row"><button type="button" class="rst" data-a="acc" data-id="${q.id}">رفع على ACC الآن</button></div>`:''):'<small class="note">يُرفع عن طريق Claude، فالرفع المباشر للمراجعات المفتوحة بكود C فقط.</small>');
   }
   function list(){
     cur=null;$('rqT').textContent='طلبات جاهزة للرفع';$('rqN').textContent=waiting().length+' بانتظار الرفع';
