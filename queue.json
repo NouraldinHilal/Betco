@@ -18,25 +18,5 @@
   "no": "01110-ZFP-WIR-SUR-02232",
   "rv": 1,
   "was": "C"
- },
- {
-  "id": "my473cxg0",
-  "kind": "rev",
-  "t": 54,
-  "sn": "Survey - SOG",
-  "pk": "Survey",
-  "v": [
-   1285,
-   1286,
-   1287,
-   1288
-  ],
-  "cl": 85,
-  "ds": "Surveying Works SOG at level (-0.05) for villa 1285,1286,1287,1288 at cluster 85",
-  "note": "",
-  "at": "2026-12-26T09:06:28.276Z",
-  "no": "01110-ZFP-WIR-SUR-04559",
-  "rv": 1,
-  "was": "C"
  }
 ]
