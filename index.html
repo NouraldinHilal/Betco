@@ -1480,7 +1480,7 @@ const RQ=(()=>{
   const free=()=>waiting().filter(q=>ACC.can(q)&&(ACC.ext()?!ACC.old(q)&&!ACC.run[q.id]:git()&&!q.go&&!(q.run&&ago(q.run)<60)));
   function accTop(){
     if(!waiting().some(ACC.can))return '';
-    const L=free(),n=L.filter(q=>ACC.sel[q.id]).length,note=ACC.ver()<2.4?'<small class="note">يتوفر الإصدار 2.4 من الإضافة، ويمنع سكون اللابتوب أثناء استقبال الطلبات من الهاتف.</small>':'';
+    const L=free(),n=L.filter(q=>ACC.sel[q.id]).length,note=ACC.ver()<2.5?'<small class="note">يلزم الإصدار 2.5 من الإضافة لتقديم الطلبات الجديدة على ACC.</small>':'';
     if(!ACC.ext())return git()&&L.length?`<button type="button" class="rst" data-a="farAll" ${n?'':'disabled'}>رفع المحدد من اللابتوب (${n})</button><button type="button" class="chip" data-a="accSel">${n===L.length?'إلغاء التحديد':'تحديد الكل ('+L.length+')'}</button>`:'';
     if(L.length+Object.keys(ACC.run).length<2)return note;
     return `<button type="button" class="rst" data-a="accAll" ${n?'':'disabled'}>${Object.keys(ACC.run).length?'إضافة المحدد إلى الدور':'رفع المحدد على ACC بالترتيب'} (${n})</button>${L.length?`<button type="button" class="chip" data-a="accSel">${n===L.length?'إلغاء التحديد':'تحديد الكل ('+L.length+')'}</button>`:''}${note}`;
