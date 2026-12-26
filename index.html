@@ -1449,7 +1449,7 @@ const RQ=(()=>{
   const free=()=>waiting().filter(q=>ACC.can(q)&&ACC.ext()&&!ACC.old(q)&&!ACC.run[q.id]);
   function accTop(){
     if(!waiting().some(ACC.can))return '';
-    const L=free(),n=L.filter(q=>ACC.sel[q.id]).length,note=ACC.ver()<2.2?'<small class="note">يتوفر الإصدار 2.2 من الإضافة، ويضيف تقديم الطلبات الجديدة وإضافة طلبات أثناء الرفع.</small>':'';
+    const L=free(),n=L.filter(q=>ACC.sel[q.id]).length,note=ACC.ver()<2.3?'<small class="note">يتوفر الإصدار 2.3 من الإضافة، ويتابع الطلبات المحددة بدون توقف.</small>':'';
     if(!ACC.ext())return '<p class="note">زر الرفع المباشر على ACC يعمل على Chrome في اللابتوب بعد تثبيت إضافة Betco ACC Upload مرة واحدة.</p>';
     if(L.length+Object.keys(ACC.run).length<2)return note;
     return `<button type="button" class="rst" data-a="accAll" ${n?'':'disabled'}>${Object.keys(ACC.run).length?'إضافة المحدد إلى الدور':'رفع المحدد على ACC بالترتيب'} (${n})</button>${L.length?`<button type="button" class="chip" data-a="accSel">${n===L.length?'إلغاء التحديد':'تحديد الكل ('+L.length+')'}</button>`:''}${note}`;
