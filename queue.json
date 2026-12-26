@@ -38,25 +38,5 @@
   "no": "01110-ZFP-WIR-SUR-04559",
   "rv": 1,
   "was": "C"
- },
- {
-  "id": "my47oizz0",
-  "kind": "rev",
-  "t": 63,
-  "sn": "Survey - Masonry Axes",
-  "pk": "Survey",
-  "v": [
-   1145,
-   1146,
-   1147,
-   1148
-  ],
-  "cl": 76,
-  "ds": "Surveying works - Masonry axes for ground floor, first floor, roof floor, upper roof floor for villas 1145,1146,1147,1148 at cluster 76",
-  "note": "",
-  "at": "2026-12-26T09:22:55.919Z",
-  "no": "01110-ZFP-WIR-SUR-04905",
-  "rv": 1,
-  "was": "C"
  }
 ]
