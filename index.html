@@ -1390,21 +1390,32 @@ const RQ=(()=>{
 ${s==='log'?'':`<div class="row">${s==='wait'?`<button type="button" class="chip" data-a="sent" data-id="${q.id}">تحديد كمرفوع</button>`:`<button type="button" class="chip" data-a="unsent" data-id="${q.id}">إعادة إلى الانتظار</button>`}<button type="button" class="chip" data-a="del" data-id="${q.id}">حذف من القائمة</button></div>`}</div>`}).join('')||'<p class="note">القائمة فارغة. اضغط على فيلا أو قطعة في المخطط، ثم اختر البند من اللون الرمادي أو الأحمر لتقديمه.</p>');
     $('rq').hidden=false;
   }
+  /* the text for Claude in Chrome. In ACC a "C" is already open as a new revision that waits for submission; only D and R need "Create new revision".
+     Items ACC has not numbered yet all share "…-Unspecified", so those are found by their description. */
   function prompt(){
     const W=waiting();
-    return `In Autodesk Construction Cloud (Submittals), enter the ${W.length} request(s) below for this project.
+    const how=q=>{
+      if(q.kind!=='rev')return 'NEW'+(q.cpr?' (concrete pouring request, CPR)':'')+'\nAction: create a new item in this package.';
+      const un=/unspecified/i.test(q.no),r=D.reqs.find(r=>r.no===q.no&&(!un||(r.ts.includes(q.t)&&q.v.every(n=>r.v.includes(n)))));
+      const st=r?r.st:q.was,rv=r?r.rv:q.rv,old=r&&r.ds&&r.ds.trim()!==q.ds.trim()?r.ds.trim():'';
+      return (un?`EXISTING ITEM WITHOUT A NUMBER (shown as ${q.no}, many items share it)\nFind it: do not search by number. Filter by this package and status "Required - Waiting for submission", then search for the description: ${old||q.ds}`:`EXISTING ITEM ${q.no}\nFind it: search the Submittals list for this number.`)
+        +(st==='C'?`\nAction: Rev ${rv} is already open and waiting for submission. Open it and submit that revision. Do NOT create a new revision or a new item.`:`\nAction: Rev ${rv} is closed (code ${st}). Open it, create a new revision, then submit that revision.`)
+        +(old?'\nThe description in ACC has a mistake: replace it with the one below.':'');
+    };
+    return `Work in the Autodesk Construction Cloud tab that is open in this browser: Build > Submittals, this project. Do the ${W.length} item(s) below, one at a time.
 Rules:
+- If you are signed out or on another project, stop and tell me. I will sign in myself.
 - Copy each Description exactly as written. Do not change villa or cluster numbers.
-- NEW: create a new item in the given package. Before you start, open the latest existing item of the same package and use the same settings (type, spec section, manager, reviewers).
-- REVISION: open the existing item by its number and submit its next revision. Do not create a new item.
-- Attach the files listed for the item. If a file is missing, skip that item and tell me.
-- Fill in the first item, then stop and show it to me before you submit it. Continue only after I approve.
-- At the end, list the ACC number of every item.
+- For a new item, first open the latest existing item of the same package and use the same settings (type, spec section, responsible contractor, manager, reviewers).
+- Attachments are added in the submit window. Choose "Project Files" and search for the file by its name. If it is not there, leave the window open and ask me to add the file from my computer, then continue when I say so. Do not skip the item.
+- Before each submit, stop and show me the filled item. Submit only after I approve.
+- If a button or field is missing or greyed out, stop and tell me its name and what the page shows.
+- At the end, list the ACC number and new status of every item.
 
-${W.map((q,i)=>`${i+1}. ${q.kind==='rev'?'REVISION of '+q.no+' (current status '+q.was+', Rev '+q.rv+')':'NEW'+(q.cpr?' (concrete pouring request, CPR)':'')}
+${W.map((q,i)=>`${i+1}. ${how(q)}
 Package: ${q.pk}
 Description: ${q.ds}
-Attachments: ${qFiles(q).join('; ')||'none listed'}`).join('\n\n')}`;
+Attachments: ${qFiles(q).join('; ')||'none registered, ask me before you submit'}`).join('\n\n')}`;
   }
   async function act(b){
     const a=b.dataset.a,m=t=>{const e=$('rqM');if(e)e.textContent=t};

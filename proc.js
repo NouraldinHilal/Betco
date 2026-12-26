@@ -122,7 +122,7 @@ function make(D){
     }
     return out;
   }
-  const ST={'Required - Waiting for submission':'C','Open - In review':'IR','Open - Submitted':'SB','Open - Reviewed':'IR'};
+  const ST={'Required - Waiting for submission':'C','Open - In review':'IR','Open - Submitted':'SB'};
   const seq=n=>{const m=/(\d+)\s*$/.exec(String(n));return m?+m[1]:0};
   const KEYS={};
   /* row: {no,status,rv,pk,fr,ds,sd,rd,dd} -> request */
