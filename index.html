@@ -1398,16 +1398,18 @@ ${s==='log'?'':`<div class="row">${s==='wait'?`<button type="button" class="chip
       if(q.kind!=='rev')return 'NEW'+(q.cpr?' (concrete pouring request, CPR)':'')+'\nAction: create a new item in this package.';
       const un=/unspecified/i.test(q.no),r=D.reqs.find(r=>r.no===q.no&&(!un||(r.ts.includes(q.t)&&q.v.every(n=>r.v.includes(n)))));
       const st=r?r.st:q.was,rv=r?r.rv:q.rv,old=r&&r.ds&&r.ds.trim()!==q.ds.trim()?r.ds.trim():'';
-      return (un?`EXISTING ITEM WITHOUT A NUMBER (shown as ${q.no}, many items share it)\nFind it: do not search by number. Filter by this package and status "Required - Waiting for submission", then search for the description: ${old||q.ds}`:`EXISTING ITEM ${q.no}\nFind it: search the Submittals list for this number.`)
+      return (un?`EXISTING ITEM WITHOUT A NUMBER (shown as ${q.no}, many items share it)\nFind it: do not search by number. Filter by this package and status "Required - Waiting for submission", then search for the description: ${old||q.ds}`:`EXISTING ITEM ${q.no}\nFind it: search the Submittals list for the last part only, ${q.no.split('-').slice(-2).join('-')} (the list writes the number with spaces). Check that the description and villas match.`)
         +(st==='C'?`\nAction: Rev ${rv} is already open and waiting for submission. Open it and submit that revision. Do NOT create a new revision or a new item.`:`\nAction: Rev ${rv} is closed (code ${st}). Open it, create a new revision, then submit that revision.`)
         +(old?'\nThe description in ACC has a mistake: replace it with the one below.':'');
     };
-    return `Work in the Autodesk Construction Cloud tab that is open in this browser: Build > Submittals, this project. Do the ${W.length} item(s) below, one at a time.
+    return `Work in Autodesk Construction Cloud (Autodesk Forma) in this browser, at https://acc.autodesk.eu/projects (the EU site: acc.autodesk.com shows only a sample project). Open the BANAN Residential Villas project > Build > Submittals > Items. Clear any old search or filter first. Do the ${W.length} item(s) below, one at a time.
 Rules:
 - If you are signed out or on another project, stop and tell me. I will sign in myself.
 - Copy each Description exactly as written. Do not change villa or cluster numbers.
 - For a new item, first open the latest existing item of the same package and use the same settings (type, spec section, responsible contractor, manager, reviewers).
-- Attachments are added in the submit window. Choose "Project Files" and search for the file by its name. If it is not there, leave the window open and ask me to add the file from my computer, then continue when I say so. Do not skip the item.
+- Submit opens the window "Submit to manager". Leave the manager as it is. "Done" in that window is what really submits, so do not press it before I approve.
+- Attachments are added in that window, under "attach from". Choose "Project Files" and search for the file by its name. If it is not there, leave the window open and ask me to add the file from my computer, then continue when I say so. Do not skip the item.
+- For a revision, the attachment is the file of the previous revision that got code C: open the previous Rev tab in the item and, on the "Review step" row, download the PDF directly with its download icon (no need to open or read it), then add that same file in the submit window. If you can not add it yourself, leave the window open and tell me its name so I add it from my Downloads folder.
 - Before each submit, stop and show me the filled item. Submit only after I approve.
 - If a button or field is missing or greyed out, stop and tell me its name and what the page shows.
 - At the end, list the ACC number and new status of every item.
@@ -1415,7 +1417,7 @@ Rules:
 ${W.map((q,i)=>`${i+1}. ${how(q)}
 Package: ${q.pk}
 Description: ${q.ds}
-Attachments: ${qFiles(q).join('; ')||'none registered, ask me before you submit'}`).join('\n\n')}`;
+Attachments: ${q.kind==='rev'&&!(/unspecified/i.test(q.no)&&!+q.rv)?"the PDF of the previous revision that came back with the consultant's code (see the rule above)"+(qFiles(q).length?'. If it is missing, use: '+qFiles(q).join('; '):''):qFiles(q).join('; ')||'none registered, ask me before you submit'}`).join('\n\n')}`;
   }
   async function act(b){
     const a=b.dataset.a,m=t=>{const e=$('rqM');if(e)e.textContent=t};
