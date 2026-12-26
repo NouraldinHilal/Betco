@@ -688,9 +688,9 @@ return {open:()=>{if(WEL.fill)WEL.fill();open()},close,fill:null}})();
 <script src="three.min.js"></script>
 <script src="OrbitControls.js"></script>
 <script src="v3d.js?v=51d2e17d"></script>
-<script src="proc.js?v=62bdafed"></script>
-<script src="gdb.js?v=62bdafed"></script>
-<script src="pwa.js?v=62bdafed"></script>
+<script src="proc.js?v=a2a1b802"></script>
+<script src="gdb.js?v=a2a1b802"></script>
+<script src="pwa.js?v=a2a1b802"></script>
 <script src="raise.js?v=a3bd4e63"></script>
 <script>
 {
@@ -1272,6 +1272,34 @@ const DONE=(()=>{
   return {show,openCl(c){cl=c;pl=null;show();$('tabDone').scrollIntoView({block:'start'})},refresh(){C=GAP.data();if(!$('doneView').hidden)render()},open(pid){cl=D.plots[pid].c;pl=pid;show();$('tabDone').scrollIntoView({block:'start'});setTimeout(()=>{const k=$('kDet').querySelector('.kpl');k&&k.scrollIntoView({block:'start'})},50)},init(){if(location.hash==='#done')show()}};
 })();
 
+/* ---- revisions already submitted on ACC that the log does not show yet: they count as "in review" at once, for everyone.
+   An entry only holds while the log is not newer than the day it was submitted; after that the log is the truth. */
+const SENT=(()=>{
+  let L=[];
+  const n=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]+/g,''),un=no=>/unspecified/i.test(no),day=at=>new Date(Date.parse(at)+108e5).toISOString().slice(0,10);
+  const key=x=>[x.no,+x.rv||0,un(x.no)?n(x.ds):''].join('|');
+  const iso=a=>String(a).split('-').reverse().join('-');
+  const entry=q=>({no:q.no,rv:+q.rv||0,was:q.was,ds:q.ds,t:q.t,v:q.v,at:q.sent||new Date().toISOString()});
+  function clear(reqs){for(const r of reqs)if(r.was){Object.assign(r,r.was);for(const k of ['sd','rd','dd'])if(r.was[k]===undefined)delete r[k];delete r.was}}
+  function apply(reqs,asof){
+    clear(reqs);const a=iso(asof);
+    for(const e of L){
+      const d=day(e.at);if(a>d)continue;
+      const C=reqs.filter(r=>!r.was&&r.no===e.no&&(+r.rv||0)===e.rv&&r.st===e.was);
+      const r=un(e.no)?C.find(r=>n(r.ds)===n(e.ds))||C.find(r=>r.ts.includes(e.t)&&r.v.length===e.v.length&&e.v.every(x=>r.v.includes(x))):C[0];
+      if(r){r.was={st:r.st,sd:r.sd,rd:r.rd,dd:r.dd};r.st='IR';r.sd=d;delete r.rd;delete r.dd}
+    }
+  }
+  const put=(M,q)=>[...M.filter(x=>key(x)!==key(q)&&Date.now()-Date.parse(x.at)<45*864e5),entry(q)],drop=(M,q)=>M.filter(x=>key(x)!==key(q));
+  return {apply,clear,set:x=>{L=Array.isArray(x)?x:[]},
+    /* entries marked in the saved list but missing here (a save that was cut off) */
+    heal(Q){const m=Q.filter(q=>q.kind==='rev'&&q.sent&&!L.some(x=>key(x)===key(q)));for(const q of m)L=put(L,q);return m.length},
+    async mark(q,on){
+      if(q.kind!=='rev')return;const f=M=>(on?put:drop)(Array.isArray(M)?M:[],q);L=f(L);if(window.relog)relog();
+      if(RQ.git())L=await GH.saveData('sent.json',f,(on?'Submitted: ':'Not submitted: ')+q.no);else localStorage.setItem('betco-raise-sent',JSON.stringify(L));
+    }};
+})();
+
 // ---- raising requests from the map (owner only): gray = new request, red = revision -> review the text -> saved list -> uploaded to ACC
 const RQ=(()=>{
   let M=null,G=null,Q=[],A={},C={items:[],texts:{},next:5000},cur=null,ready=false,busy=false;
@@ -1282,7 +1310,7 @@ const RQ=(()=>{
   const git=()=>!!(window.GH&&GH.on);
   async function load(){
     try{if(git()){Q=(await GH.readData('queue.json'))||[];A=(await GH.readData('attachments.json'))||{};C=cust(await GH.readData('custom.json'))}
-      else{Q=JSON.parse(localStorage.getItem(LS)||'[]');A=JSON.parse(localStorage.getItem(LS+'-files')||'{}');C=cust(JSON.parse(localStorage.getItem(LS+'-custom')||'null'))}ready=true;if(window.OWNER)ACC.post({hello:1})}
+      else{Q=JSON.parse(localStorage.getItem(LS)||'[]');A=JSON.parse(localStorage.getItem(LS+'-files')||'{}');C=cust(JSON.parse(localStorage.getItem(LS+'-custom')||'null'))}ready=true;if(SENT.heal(Q)&&window.relog)relog();if(window.OWNER)ACC.post({hello:1})}
     catch(e){$('upN').textContent='⚠ تعذر فتح قائمة الطلبات: '+(e.message||e)}
     badge();
   }
@@ -1299,9 +1327,9 @@ const RQ=(()=>{
   const base=no=>String(no).replace(/-0\d$/,'');
   // the daily log shows it: nothing to tick by hand
   function inLog(q){
-    if(q.kind==='rev'&&!/unspecified/i.test(q.no))return D.reqs.find(r=>base(r.no)===base(q.no)&&!(r.no===q.no&&r.st===q.was&&r.rv===q.rv));
-    if(!tpl(q.t)){const n=x=>x.toLowerCase().replace(/[^a-z0-9]+/g,'');return D.reqs.find(r=>r.sd&&r.sd>=q.at.slice(0,10)&&r.st!=='C'&&n(r.ds)===n(q.ds))}
-    return D.reqs.find(r=>r.ts.includes(q.t)&&q.v.every(n=>r.v.includes(n))&&r.sd&&r.sd>=q.at.slice(0,10)&&r.st!=='C');
+    if(q.kind==='rev'&&!/unspecified/i.test(q.no))return D.reqs.find(r=>base(r.no)===base(q.no)&&!(r.no===q.no&&(r.was||r).st===q.was&&r.rv===q.rv));
+    if(!tpl(q.t)){const n=x=>x.toLowerCase().replace(/[^a-z0-9]+/g,'');return D.reqs.find(r=>!r.was&&r.sd&&r.sd>=q.at.slice(0,10)&&r.st!=='C'&&n(r.ds)===n(q.ds))}
+    return D.reqs.find(r=>!r.was&&r.ts.includes(q.t)&&q.v.every(n=>r.v.includes(n))&&r.sd&&r.sd>=q.at.slice(0,10)&&r.st!=='C');
   }
   const state=q=>inLog(q)?'log':q.sent?'sent':'wait';
   const ST={wait:['بانتظار الرفع على ACC','#f7c600'],sent:['رُفع على ACC','#4c8bf5'],log:['ظهر في السجل ✓','#22a447']};
@@ -1391,7 +1419,7 @@ const RQ=(()=>{
   async function accResult(x){
     delete ACC.run[x.id];const q=Q.find(q=>q.id===x.id);
     if(!q){ACC.post({saved:x.id});return}
-    if(x.ok){if(!q.sent)await commit(L=>L.map(q=>q.id===x.id?{...q,sent:new Date().toISOString(),...(x.msg?{aw:x.msg}:{})}:q),'Submitted on ACC: '+x.no);ACC.post({saved:x.id})}
+    if(x.ok){if(!q.sent){await commit(L=>L.map(q=>q.id===x.id?{...q,sent:new Date().toISOString(),...(x.msg?{aw:x.msg}:{})}:q),'Submitted on ACC: '+x.no);await SENT.mark(Q.find(q=>q.id===x.id)||q,true)}ACC.post({saved:x.id})}
     else{ACC.err[x.id]=(x.sure?'لم يُقدَّم: ':'غير مؤكد: ')+x.msg;ACC.post({saved:x.id})}
     if(!$('rq').hidden&&!cur)list();
   }
@@ -1478,7 +1506,7 @@ Attachments: ${q.kind==='rev'&&!(/unspecified/i.test(q.no)&&!+q.rv)?"the PDF of 
       }else{
         const id=b.dataset.id;m('جارٍ الحفظ…');
         if(a==='del'&&b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='للتأكيد اضغط مرة أخرى';return}
-        await commit(L=>a==='del'?L.filter(q=>q.id!==id):L.map(q=>q.id===id?{...q,sent:a==='sent'?new Date().toISOString():undefined}:q),'Requests list updated');list();
+        await commit(L=>a==='del'?L.filter(q=>q.id!==id):L.map(q=>q.id===id?{...q,sent:a==='sent'?new Date().toISOString():undefined}:q),'Requests list updated');const q=Q.find(q=>q.id===id);if(q&&a!=='del')await SENT.mark(q,a==='sent');list();
       }
     }catch(e){m('⚠ لم يُحفظ: '+(e.message||e))}finally{busy=false;b.disabled=false}
   }
@@ -1664,7 +1692,9 @@ function save(){try{localStorage.setItem('betco-ui',JSON.stringify({pk,mode,tsel
 async function withItems(d){
   let c=null;
   try{c=window.GH&&GH.readCustom?await Promise.race([GH.readCustom(),new Promise(ok=>setTimeout(()=>ok(JSON.parse(localStorage.getItem('betco-custom')||'null')),6000))]):JSON.parse(localStorage.getItem('betco-raise-custom')||'null')}catch(e){}
-  try{return PROC.addItems(d,c)}catch(e){console.warn(e);return d}
+  try{d=PROC.addItems(d,c)}catch(e){console.warn(e)}
+  try{SENT.set(window.GH&&GH.readSent?await Promise.race([GH.readSent(),new Promise(ok=>setTimeout(()=>ok(JSON.parse(localStorage.getItem('betco-sent')||'null')),4000))]):JSON.parse(localStorage.getItem('betco-raise-sent')||'null'));SENT.apply(d.reqs,d.asof)}catch(e){console.warn(e)}
+  return d;
 }
 load().then(withItems).then(d=>{
   D=d; D.V={}; for(const v of D.villas) D.V[v.n]=v;
@@ -2046,10 +2076,11 @@ load().then(withItems).then(d=>{
     const toRow=a=>({no:a[0],status:a[1],rv:a[2],pk:a[3],fr:a[4],ds:a[5],sd:a[6],rd:a[7],dd:a[8]});
     const toArr=r=>[r.no,r.status,r.rv==null?null:r.rv,r.pk,r.fr==null?null:String(r.fr),r.ds==null?null:String(r.ds),r.sd||null,r.rd||null,r.dd||null];
     function diff(oldR,newR){const m=new Map(oldR.map(r=>[KEY(r),r]));const nw=[],ch=[],seen=new Set();
-      for(const r of newR){const k=KEY(r);seen.add(k);const o=m.get(k);if(!o)nw.push(r);else if(o.st!==r.st||o.rv!==r.rv)ch.push({o:o.st,orv:o.rv,r})}
+      for(const r of newR){const k=KEY(r);seen.add(k);const o=m.get(k);if(!o)nw.push(r);else if((o.was||o).st!==r.st||o.rv!==r.rv)ch.push({o:(o.was||o).st,orv:o.rv,r})}
       return {nw,ch:ch,rm:oldR.filter(r=>!seen.has(KEY(r)))};}
     const slim=d=>({nw:d.nw.slice(0,1500).map(r=>[r.no,r.st,r.ds]),ch:d.ch.slice(0,1500).map(x=>[x.r.no,x.o,x.r.st,x.r.ds]),rm:d.rm.slice(0,500).map(r=>[r.no,r.st,r.ds]),n:[d.nw.length,d.ch.length,d.rm.length]});
-    function apply(reqs,asof){
+    function apply(reqs,asof,old){
+      if(old)SENT.clear(reqs);else SENT.apply(reqs,asof);
       D.reqs=reqs;D.asof=asof;for(const k in byV)delete byV[k];
       for(const r of reqs)for(const n of r.v)(byV[n]||(byV[n]=[])).push(r);
       $('asof').textContent='Log '+asof;
@@ -2057,6 +2088,8 @@ load().then(withItems).then(d=>{
       if(sel)villaPanel(sel);else if(selC)clusterPanel(selC);else intro();
       try{dSugg()}catch(e){}try{window.__fxT()}catch(e){}
     }
+    /* a revision was marked as submitted, or back: count again without a reload */
+    window.relog=()=>{if(!viewing)apply(D.reqs,D.asof)};
     const fmt=d=>`${String(d.getDate()).padStart(2,'0')}-${String(d.getMonth()+1).padStart(2,'0')}-${d.getFullYear()}`;
     function chg(dz){if(!dz){$('chgB').hidden=true;lastDiff=null;return}lastDiff=dz;$('chgB').hidden=false;$('chgB').textContent=`آخر تحديث: ${dz.n[0]} جديد · ${dz.n[1]} محدَّث`;}
     function showDiff(d,confirm){
@@ -2130,7 +2163,7 @@ load().then(withItems).then(d=>{
       if(!quiet)$('upN').textContent='جارٍ فتح نسخة '+v.asof+' …';
       try{
         const rows=await rowsOf(v);if(!M)M=PROC.make(D);
-        apply(rows.map(toRow).map(M.one),v.asof);
+        apply(rows.map(toRow).map(M.one),v.asof,v.ver!==cur);
         viewing=v.ver===cur?null:v;banner();
         chg(v.diff?parse(v.diff):(v.ver===D.curVer?D.diff:null));
         if(!quiet)$('upN').textContent='';

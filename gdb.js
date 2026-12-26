@@ -115,6 +115,12 @@ async function put(path,b64,msg){
   if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}throw new Error('GitHub '+r.status+' '+m)}
 }
 let okP=null;
+async function readShared(name,lk){
+  try{let c;
+    if(tok()&&await GH.check())c=await GH.readData(name);
+    else{const r=await fetch(`https://raw.githubusercontent.com/${OWNER_GH}/${REPO}/requests/${name}`);if(!r.ok&&r.status!==404)throw new Error('HTTP '+r.status);c=r.ok?await r.json():null}
+    try{localStorage.setItem(lk,JSON.stringify(c))}catch(e){}return c;
+  }catch(e){try{return JSON.parse(localStorage.getItem(lk)||'null')}catch(_){return null}}}
 const GH={
   get on(){return !!tok()&&GH.ok},ok:false,
   check(){if(!tok())return Promise.resolve(false);
@@ -146,13 +152,9 @@ const GH={
     const j=await r.json();GH.sha[name]=j.sha;return JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\s/g,'')))))},
   sha:{},
   /* items the owner added: everyone needs them to draw the map. The owner reads them fresh, the others through GitHub's file server */
-  async readCustom(){
-    const lk='betco-custom';
-    try{let c;
-      if(tok()&&await GH.check())c=await GH.readData('custom.json');
-      else{const r=await fetch(`https://raw.githubusercontent.com/${OWNER_GH}/${REPO}/requests/custom.json`);if(!r.ok&&r.status!==404)throw new Error('HTTP '+r.status);c=r.ok?await r.json():null}
-      try{localStorage.setItem(lk,JSON.stringify(c))}catch(e){}return c;
-    }catch(e){try{return JSON.parse(localStorage.getItem(lk)||'null')}catch(_){return null}}},
+  readCustom:()=>readShared('custom.json','betco-custom'),
+  /* revisions submitted on ACC since the last log */
+  readSent:()=>readShared('sent.json','betco-sent'),
   async saveData(name,change,msg){
     for(let k=0;;k++){
       delete GH.sha[name];const next=change(await GH.readData(name)),sha=GH.sha[name];
