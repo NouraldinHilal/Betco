@@ -19,5 +19,25 @@
   "rv": 1,
   "was": "C",
   "sent": "2026-12-26T12:28:56.289Z"
+ },
+ {
+  "id": "my4ecb6h0",
+  "kind": "rev",
+  "t": 7,
+  "sn": "Formwork - Marginal Beams",
+  "pk": "Structure",
+  "v": [
+   1301,
+   1302,
+   1303,
+   1304
+  ],
+  "cl": 85,
+  "ds": "Formwork of marginal beams for villas 1301,1302,1303,1304 at cluster 85",
+  "note": "",
+  "at": "2026-12-26T12:29:23.224Z",
+  "no": "01110-ZFP-WIR-ST-01300",
+  "rv": 1,
+  "was": "C"
  }
 ]
