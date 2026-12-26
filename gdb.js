@@ -219,7 +219,7 @@ window.addEventListener('DOMContentLoaded',()=>{
 (function(){
   let seen='',last=Date.now(),busy=false;
   for(const e of ['pointerdown','keydown','wheel','touchmove'])addEventListener(e,()=>{last=Date.now()},{passive:true});
-  const open=()=>['ud','kd','hs','rep','rq'].some(i=>{const e=document.getElementById(i);return e&&!e.hidden})||!!document.getElementById('ghL')||!!(window.NR&&NR.dirty())||/^(TEXTAREA|INPUT)$/.test((document.activeElement||{}).tagName||'');
+  const open=()=>['ud','kd','hs','rep','rq','mg'].some(i=>{const e=document.getElementById(i);return e&&!e.hidden})||!!document.getElementById('ghL')||!!(window.NR&&NR.dirty())||/^(TEXTAREA|INPUT)$/.test((document.activeElement||{}).tagName||'');
   async function look(){
     if(busy||document.hidden||!/^https?:$/.test(location.protocol))return;busy=true;
     try{const r=await fetch('index.html',{method:'HEAD',cache:'no-store'});const v=r.ok&&r.headers.get('last-modified');
