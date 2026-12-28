@@ -14,7 +14,7 @@
 <meta name="author" content="Nouraldin Hilal">
 <meta name="copyright" content="© 2026 Nouraldin Hilal. All rights reserved.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Betco - Quality Control Portal</title>
+<title>Betco - Site Pulse</title>
 <meta name="claude:search" content="نظام لمتابعة طلبات الفحص لمشروع فلل على مخطط الموقع. اضغط على أي فيلا لعرض طلباتها حسب القسم والحالة، ولوّن المخطط حسب الحالة أو نسبة الإنجاز أو بند محدد. Site layout map, inspection request tracker, WIR log viewer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
@@ -680,6 +680,9 @@ select{-webkit-appearance:none;appearance:none;line-height:1.5;padding-block:8px
 @media(max-width:760px){#wel .wm:before{background:linear-gradient(to top,#0b0b0d 42%,#0b0b0dd9 50%,#0b0b0d8c 58%,#0b0b0d00 72%),linear-gradient(to bottom,#0b0b0db0,#0b0b0d00 16%)!important}}@media(min-width:761px) and (max-aspect-ratio:1/1){#wel .wm img{object-position:22% 50%}}
 #wel .q1{filter:drop-shadow(0 2px 10px #0b0b0dcc)}
 @media(max-height:560px) and (min-width:761px){#wel .q1{font-size:46px}#wel .q2{font-size:16px}}
+#wel .q1{font-size:clamp(60px,7.8vw,124px);line-height:1.02}#wel .qp{display:block;width:100%;height:auto;margin-top:-.2em;filter:drop-shadow(0 0 7px #d6b98155)}
+@media(max-width:760px){#wel .q1{font-size:min(18.5vw,88px)}#wel .qp{width:min(100%,340px)}}
+@media(max-height:560px) and (min-width:761px){#wel .q1{font-size:54px}}
 @media print{#wel .q1{color:#000}}
 #wel .wi{margin-top:18px!important}
 #wel .wi{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}#wel #welB{margin:0}#wel #welO{min-height:54px;padding:8px 26px;font-size:17px;font-weight:600;color:var(--al);border:1px solid var(--ac);border-radius:var(--rd);background:#0b0b0d99}#wel #welO[hidden]{display:none}#wel #welO:hover{background:#d6b98126;color:#fff}
@@ -707,7 +710,7 @@ header #devB{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 <div id="wel" role="dialog" aria-modal="true" aria-labelledby="welT" hidden>
 <div class="wm" aria-hidden="true"><img src="wel.webp" alt=""></div>
 <div class="wh"><div class="wl"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 1.5 42.5 22 22 42.5 1.5 22Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M13 23.5V20l9-7.5 9 7.5v3.5M16 21v9.5h12V21M22 30.5V25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><bdi>Betco Villas</bdi></div><bdi id="welD"></bdi></div>
-<div class="wc"><div class="wt" id="welT" role="heading" aria-level="1" aria-label="Quality Control Portal" lang="en" dir="ltr"><span class="q1">Quality Control</span><span class="q2">Portal</span></div>
+<div class="wc"><div class="wt" id="welT" role="heading" aria-level="1" aria-label="Site Pulse" lang="en" dir="ltr"><span class="q1">Site Pulse</span><svg class="qp" viewBox="0 0 420 44" aria-hidden="true"><defs><linearGradient id="qpg" x1="0" x2="420" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#d6b981" stop-opacity="0"/><stop offset=".22" stop-color="#d6b981"/><stop offset=".5" stop-color="#fff3d6"/><stop offset=".78" stop-color="#d6b981"/><stop offset="1" stop-color="#d6b981" stop-opacity="0"/></linearGradient></defs><path d="M0 26H158l9-7 9 7h12l7 6 13-29 13 38 9-15h13l10-8 10 8H420" fill="none" stroke="url(#qpg)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
 <div class="wi"><button type="button" id="welB">دخول</button><button type="button" id="welO" hidden>تسجيل دخول المالك</button></div>
 <div class="wq" id="welQ"></div></div>
 <div class="wb"><div class="ws" id="welS" aria-live="polite">جارٍ تحميل أحدث سجل…</div>
@@ -716,7 +719,7 @@ header #devB{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 <script>/*! (c) 2026 Nouraldin Hilal. All rights reserved. Unauthorised copying, modification or use is prohibited. */window.WEL=function(){const e=document.getElementById("wel"),t=document.documentElement,o=document.getElementById("welB");let n=!1,c=0;try{n="1"===sessionStorage.getItem("betco-in")}catch(e){}const d=t=>{for(const o of document.body.children)o!==e&&"ghL"!==o.id&&"SCRIPT"!==o.tagName&&(o.inert=t)};function l(){clearTimeout(c),e.classList.remove("out"),e.hidden=!1,e.scrollTop=0,t.style.overflow="hidden",d(!0),o.focus({preventScroll:!0,focusVisible:!1})}function i(){try{sessionStorage.setItem("betco-in","1")}catch(e){}d(!1),t.style.overflow="",e.classList.add("out"),c=setTimeout(()=>{e.hidden=!0},300)}n||"#owner"===location.hash||(l(),document.addEventListener("DOMContentLoaded",()=>{e.hidden||d(!0)})),o.onclick=i,document.addEventListener("DOMContentLoaded",()=>{document.getElementById("homeB").onclick=()=>WEL.open()});let s=0,m=0;return document.getElementById("welT").onclick=()=>{const e=Date.now();s=e-m<700?s+1:1,m=e,s>=5&&(s=0,window.GH&&!window.OWNER&&GH.login())},{open:()=>{WEL.fill&&WEL.fill(),l()},close:i,fill:null}}();</script>
 <header>
 <button type="button" id="homeB" title="العودة إلى الواجهة الرئيسية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h4.5v-5.5h3V20H18V9.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>الرئيسية</span></button>
-<div class="hd"><h1><bdi lang="en">Quality Control Portal</bdi><span id="asof">Log 13-12</span></h1><div class="sub0">مشروع <bdi>Betco</bdi><span class="cn"> · 300 فيلا · 75 قطعة · 16 مجموعة</span> <span class="by"><span class="cn">· </span><bdi dir="ltr" style="display:inline-block;white-space:nowrap">Developed by <b>ENG Nouraldin Hilal</b></bdi></span></div></div>
+<div class="hd"><h1><bdi lang="en">Site Pulse</bdi><span id="asof">Log 13-12</span></h1><div class="sub0">مشروع <bdi>Betco</bdi><span class="cn"> · 300 فيلا · 75 قطعة · 16 مجموعة</span> <span class="by"><span class="cn">· </span><bdi dir="ltr" style="display:inline-block;white-space:nowrap">Developed by <b>ENG Nouraldin Hilal</b></bdi></span></div></div>
 <div class="htools"><button type="button" class="chip own" id="upB">تحديث السجل (Excel)</button><button type="button" class="chip own" id="rqB">طلبات جاهزة للرفع</button><button type="button" class="chip own" id="mgDay">ملخص آخر سجل</button><button type="button" class="chip own" id="mgLate">متابعة الاستشاري</button><button type="button" class="chip own" id="ipB">كشف المستخلص</button><button type="button" class="chip own" id="cmB">مقارنة الشهور</button><button type="button" class="chip own" id="enB">أداء المهندسين</button><button type="button" class="chip own" id="erB">أخطاء السجل</button><button type="button" class="chip" id="hsBtn">أرشيف السجلات</button><input type="file" id="upF" accept=".xlsx,.xls,.xlsm,.csv" hidden><button type="button" class="chip" id="repB">التقرير الأسبوعي</button><button type="button" class="chip" id="chgB" hidden></button><span class="note" id="upN"></span></div>
 <div id="oldB" hidden></div>
 <div class="kpis" id="kpis"></div>
