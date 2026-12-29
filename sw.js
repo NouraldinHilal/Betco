@@ -14,4 +14,4 @@ self.addEventListener('push',e=>{let m={};try{m=e.data.json()}catch(x){}
   e.waitUntil(self.registration.showNotification(m.title||'Betco',{body:m.body||'',tag:m.tag,renotify:!!m.tag,icon:'icon-192.png',badge:'icon-192.png',dir:'rtl',lang:'ar',data:m.url||'./'}))});
 self.addEventListener('notificationclick',e=>{e.notification.close();const u=new URL(e.notification.data||'./',self.registration.scope),dev=u.hash==='#dev';
   e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(L=>{const c=L.find(c=>c.url.startsWith(self.registration.scope));
-    if(!c)return self.clients.openWindow(u.href);if(dev)c.postMessage('dev');return c.focus()}))});
+    if(!c)return self.clients.openWindow(u.href);if(dev)c.postMessage('dev');if(u.hash==='#sch')c.postMessage('sch');return c.focus()}))});
